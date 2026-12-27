@@ -15,7 +15,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        viewModel.handleLaunchDestination(intent?.getStringExtra("dest"))
+        if (savedInstanceState == null) {
+            viewModel.handleLaunchDestination(intent?.getStringExtra("dest"))
+        }
         setContent {
             CantorPitchAppRoot(
                 viewModel = viewModel,

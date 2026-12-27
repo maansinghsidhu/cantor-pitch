@@ -126,6 +126,7 @@ fun PitchLabScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PitchLabHeaderBar(
     uiState: CantorUiState,
@@ -137,12 +138,12 @@ private fun PitchLabHeaderBar(
     val prefs = uiState.prefs
     val isPro = uiState.billing.effectiveTier == AppTier.PRO
 
-    Row(
+    FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Column(modifier = Modifier.weight(1f)) {
+        Column(modifier = Modifier.padding(end = 8.dp)) {
             Text(
                 text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.headlineSmall,
@@ -155,7 +156,10 @@ private fun PitchLabHeaderBar(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
             FilterChip(
                 selected = stage.isLiveMicActive,
                 onClick = {
@@ -169,6 +173,7 @@ private fun PitchLabHeaderBar(
                             stringResource(R.string.stage_mode_demo)
                         },
                         maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 },
                 leadingIcon = {
@@ -494,7 +499,7 @@ private fun MetricMiniTile(
                 text = label,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(

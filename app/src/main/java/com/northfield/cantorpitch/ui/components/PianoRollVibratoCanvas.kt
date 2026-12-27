@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -54,6 +55,8 @@ fun PianoRollVibratoCanvas(
     val borderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)
     val gridLineColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f)
     val laneLabelColor = MaterialTheme.colorScheme.onSurfaceVariant
+    val targetLabelColor = MaterialTheme.colorScheme.tertiary
+    val leftPadPx = with(LocalDensity.current) { 52.dp.toPx() }
 
     Column(
         modifier = modifier
@@ -76,7 +79,7 @@ fun PianoRollVibratoCanvas(
                 val rollHeight = size.height * 0.68f
                 val vibratoTop = rollHeight + 12f
                 val vibratoHeight = size.height - vibratoTop
-                val leftPad = 56f
+                val leftPad = leftPadPx
                 val plotWidth = (size.width - leftPad - 8f).coerceAtLeast(1f)
 
                 val minLaneMidi = targetMidi - 2
@@ -196,7 +199,7 @@ fun PianoRollVibratoCanvas(
             Column(
                 modifier = Modifier
                     .padding(start = 2.dp)
-                    .height(148.dp),
+                    .height(146.dp),
             ) {
                 for (offset in 2 downTo -2) {
                     val note = PitchMath.midiToNoteName(targetMidi + offset)
@@ -207,7 +210,7 @@ fun PianoRollVibratoCanvas(
                         Text(
                             text = note,
                             style = TabularCaptionStyle,
-                            color = if (offset == 0) CanvasStageBrass else laneLabelColor,
+                            color = if (offset == 0) targetLabelColor else laneLabelColor,
                         )
                     }
                 }

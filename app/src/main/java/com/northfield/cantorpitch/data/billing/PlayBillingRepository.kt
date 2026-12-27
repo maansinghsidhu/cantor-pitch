@@ -12,6 +12,7 @@ import com.android.billingclient.api.ProductDetails
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
+import com.northfield.cantorpitch.BuildConfig
 import com.northfield.cantorpitch.domain.model.AppTier
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -77,6 +78,7 @@ class PlayBillingRepository(
     }
 
     fun setDebugProPreview(enabled: Boolean) {
+        if (!BuildConfig.DEBUG) return
         _state.update { it.copy(debugProPreview = enabled) }
     }
 
@@ -277,11 +279,20 @@ class PlayBillingRepository(
         }
 
         _state.update { current ->
-            val nextSub = if (isSubType == true || isSubType == null) foundSub else current.hasActiveSub
-            val nextInApp = if (isSubType == false || isSubType == null) foundInApp else current.hasLifetimePurchase
+            val nextSub = when (isSubType) {
+                true -> foundSub
+                false -> current.hasActiveSub
+                null -> current.hasActiveSub || foundSub
+            }
+            val nextInApp = when (isSubType) {
+                false -> foundInApp
+                true -> current.hasLifetimePurchase
+                null -> current.hasLifetimePurchase || foundInApp
+            }
             val nextNotice = when {
                 hasPending -> BillingNotice.PENDING_CONFIRMATION
                 notifyRestore && (nextSub || nextInApp) -> BillingNotice.PURCHASE_RESTORED
+                foundSub || foundInApp -> BillingNotice.NONE
                 else -> current.notice
             }
             current.copy(

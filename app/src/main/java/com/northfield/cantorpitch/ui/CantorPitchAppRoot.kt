@@ -23,6 +23,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,6 +36,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.northfield.cantorpitch.R
 import com.northfield.cantorpitch.data.export.ExportResult
@@ -59,6 +63,20 @@ fun CantorPitchAppRoot(
             ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
                 PackageManager.PERMISSION_GRANTED,
         )
+    }
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                hasMicPermission = ContextCompat.checkSelfPermission(
+                    context,
+                    Manifest.permission.RECORD_AUDIO,
+                ) == PackageManager.PERMISSION_GRANTED
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
     val micPermissionLauncher = rememberLauncherForActivityResult(
@@ -161,6 +179,7 @@ private fun AppEffectsHost(
 
     LaunchedEffect(pendingExport) {
         if (pendingExport != null) {
+            onConsumeExport()
             if (pendingExport.contentUri != null) {
                 val shareIntent = Intent(Intent.ACTION_SEND).apply {
                     type = pendingExport.mimeType
@@ -176,7 +195,6 @@ private fun AppEffectsHost(
             snackbarHostState.showSnackbar(
                 context.getString(R.string.vault_export_ready, pendingExport.fileName),
             )
-            onConsumeExport()
         }
     }
 }
