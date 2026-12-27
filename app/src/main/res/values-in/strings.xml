@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CantorPitch</string>
+    <string name="app_subtitle">Konservatorium Nada &amp; Getar Vokal</string>
+
+    <!-- Navigation -->
+    <string name="nav_pitch_lab">Lab Pitch</string>
+    <string name="nav_fach_range">Fach &amp; Rentang</string>
+    <string name="nav_takes_coach">Sesi &amp; AI</string>
+    <string name="nav_studio">Studio</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_pitch_short">Lab Pitch</string>
+    <string name="shortcut_pitch_long">Buka Lab Pitch Langsung</string>
+    <string name="shortcut_range_short">Rentang Fach</string>
+    <string name="shortcut_range_long">Kalibrasi Rentang Vokal</string>
+    <string name="shortcut_coach_short">Pemanasan AI</string>
+    <string name="shortcut_coach_long">Pelatih Vokal AI 5 Menit</string>
+    <string name="widget_title">Streak CantorPitch</string>
+    <string name="widget_description">Streak latihan, akurasi sen, dan tingkat getar dalam sekilas.</string>
+    <string name="widget_streak_days">Streak %1$d hari</string>
+    <string name="widget_last_accuracy" formatted="false">%1$d%% selaras</string>
+    <string name="widget_open_lab">Buka Lab</string>
+
+    <!-- Pitch Lab Stage HUD -->
+    <string name="stage_mode_demo">Sinyal Demo</string>
+    <string name="stage_mode_live_mic">Mikrofon Langsung</string>
+    <string name="stage_mic_permission_needed">Akses mikrofon diperlukan untuk perekaman suara langsung</string>
+    <string name="stage_grant_mic">Aktifkan Mikrofon</string>
+    <string name="stage_preset_label">Latihan Vokal</string>
+    <string name="preset_belted_sustain">Sustain A4 Tertahan</string>
+    <string name="preset_passaggio_glide">Meluncur Passaggio C4–G4</string>
+    <string name="preset_operatic_vibrato">Getar Operake 5.8 Hz</string>
+    <string name="preset_scoop_onset">Pemeriksaan Awalan Scoop</string>
+    <string name="stage_canvas_description">Kanvas kontur pitch gulir piano-roll dan telemetri getar</string>
+    <string name="stage_cent_readout_fmt">%1$s sen</string>
+    <string name="stage_hz_readout_fmt">%1$.1f Hz</string>
+    <string name="stage_vibrato_rate_label">Tingkat Getar</string>
+    <string name="stage_vibrato_extent_label">Cakupan Getar</string>
+    <string name="stage_stability_label">Stabilitas Dalam Band</string>
+    <string name="stage_tolerance_label">Band Toleransi Telinga Manusia</string>
+    <string name="stage_tolerance_value_fmt">±%1$d sen</string>
+    <string name="stage_drone_title">Drone Referensi</string>
+    <string name="stage_drone_start">Putar Drone</string>
+    <string name="stage_drone_stop">Hentikan Drone</string>
+    <string name="stage_drone_note_down">Turunkan nada target</string>
+    <string name="stage_drone_note_up">Naikkan nada target</string>
+    <string name="stage_save_take">Simpan Sesi</string>
+    <string name="stage_reset_contour">Bersihkan Pita</string>
+    <string name="stage_take_saved_toast">Sesi disimpan ke Vault Konservatorium</string>
+    <string name="stage_status_locked">Selaras</string>
+    <string name="stage_status_sharp">Tinggi (Sharp)</string>
+    <string name="stage_status_flat">Rendah (Flat)</string>
+    <string name="stage_status_listening">Mendengarkan</string>
+    <string name="stage_transposition_label">Transposisi Kunci</string>
+    <string name="stage_transposition_fmt">%1$s semitonal</string>
+
+    <!-- Fach & Vocal Range Mapper -->
+    <string name="range_title">Pemetaan Tessitura &amp; Fach</string>
+    <string name="range_subtitle">Kalibrasi rentang vokal penuh dari C1 hingga B7 dan petakan transisi passaggio Anda.</string>
+    <string name="range_lowest_note">Nota Terendah Dinyanyikan</string>
+    <string name="range_highest_note">Nota Tertinggi Dinyanyikan</string>
+    <string name="range_comfort_center">Tessitura Nyaman</string>
+    <string name="range_detected_fach">Fach Terklasifikasi</string>
+    <string name="range_passaggio_zones">Jembatan Passaggio</string>
+    <string name="range_passaggio_fmt">Primo %1$s · Secondo %2$s</string>
+    <string name="range_span_semitones_fmt">%1$d semitonal (%2$.1f oktaf)</string>
+    <string name="range_capture_lowest">Kunci Saat Ini sebagai Rendah</string>
+    <string name="range_capture_highest">Kunci Saat Ini sebagai Tinggi</string>
+    <string name="range_play_boundary_drone">Dengarkan Nota Batas</string>
+    <string name="range_save_profile">Simpan Profil Vokal</string>
+    <string name="range_export_summary">Ekspor Ringkasan Teks</string>
+    <string name="range_profile_saved">Profil vokal diperbarui</string>
+    <string name="range_decrement_note">Turunkan nota satu semitonal</string>
+    <string name="range_increment_note">Naikkan nota satu semitonal</string>
+    <string name="range_voice_preset_apply">Muat Fach Referensi</string>
+
+    <!-- Takes Vault & AI Coach -->
+    <string name="vault_title">Vault Sesi &amp; Pelatih AI</string>
+    <string name="vault_empty_title">Belum Ada Sesi Vokal Tercatat</string>
+    <string name="vault_empty_body">Jalankan frasa di Lab Pitch dan ketuk Simpan Sesi untuk melacak stabilitas sen dan keteraturan getar dari waktu ke waktu.</string>
+    <string name="vault_empty_cta">Ke Lab Pitch</string>
+    <string name="vault_trend_title">Tren Keteraturan Getar &amp; Intonasi</string>
+    <string name="vault_export_csv">Ekspor CSV</string>
+    <string name="vault_export_json">Ekspor JSON</string>
+    <string name="vault_import_json">Impor Cadangan</string>
+    <string name="vault_export_pdf">Dofier Audisi PDF</string>
+    <string name="vault_delete_take">Hapus sesi</string>
+    <string name="vault_delete_confirm_title">Hapus Sesi Vokal?</string>
+    <string name="vault_delete_confirm_body">Hapus sesi %1$s dari vault latihan lokal Anda?</string>
+    <string name="vault_ai_coach_title">Pelatih Frasa Vokal AI</string>
+    <string name="vault_ai_coach_subtitle">Mendiagnosis scoop pitch, patahan passaggio, dan goyangan getar dengan latihan 5 menit tertarget.</string>
+    <string name="vault_ai_analyze_cta">Buat Pemanasan 5 Menit</string>
+    <string name="vault_ai_analyzing">Menganalisis kontur sen &amp; getar…</string>
+    <string name="vault_ai_error_retry">Coba Ulang Diagnostik</string>
+    <string name="vault_ai_pro_badge">Pelatih AI Pro</string>
+    <string name="vault_ai_preview_note">Mesin diagnostik offline/pratinjau aktif</string>
+    <string name="vault_import_success">Berhasil mengimpor %1$d sesi</string>
+    <string name="vault_import_error">File cadangan tidak valid atau melebihi batas ukuran</string>
+    <string name="vault_export_ready">Ekspor siap: %1$s</string>
+
+    <!-- Studio Settings, Auth, Sync & Play Billing -->
+    <string name="studio_title">Studio Konservatorium</string>
+    <string name="studio_tuning_section">Kalibrasi Akustik</string>
+    <string name="studio_reference_a4">Referensi Pitch Konser</string>
+    <string name="studio_temperament">Temperamen Skala</string>
+    <string name="temperament_equal">Equal (12-TET)</string>
+    <string name="temperament_just">Just Intonation</string>
+    <string name="temperament_pythagorean">Pythagorean</string>
+    <string name="studio_appearance_section">Tampilan Konservatorium</string>
+    <string name="studio_theme_mode">Mode Tema</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="studio_dynamic_color">Warna Dinamis Material You</string>
+    <string name="studio_dynamic_color_desc">Padukan palet wallpaper di atas token kuningan Velvet Stage</string>
+    <string name="studio_pro_card_title">Konservatorium Pro CantorPitch</string>
+    <string name="studio_pro_active">Pro Terbuka</string>
+    <string name="studio_pro_free">Tingkat Konservatorium Gratis</string>
+    <string name="studio_upgrade_cta">Jelajahi Paket Pro</string>
+    <string name="studio_restore_purchases">Pulihkan Pembelian</string>
+    <string name="studio_pro_preview_toggle">Pratinjau Pro Debug / QA</string>
+    <string name="studio_pro_preview_desc">Simulasikan hak istimewa Pro secara lokal untuk verifikasi QA offline</string>
+    <string name="studio_cloud_section">Sinkronisasi Vault Cloud Opsional</string>
+    <string name="studio_cloud_desc" formatted="false">Masuk dengan Google untuk menyinkronkan profil vokal, sesi, dan latihan AI di berbagai perangkat. Lab pitch inti bekerja 100% offline.</string>
+    <string name="studio_sign_in_google">Masuk dengan Google</string>
+    <string name="studio_sign_out">Keluar</string>
+    <string name="studio_sync_now">Sinkronkan Vault Sekarang</string>
+    <string name="studio_signed_in_as">Masuk sebagai: %1$s</string>
+    <string name="studio_sync_status_idle">Siap disinkronkan</string>
+    <string name="studio_sync_status_done">Vault disinkronkan</string>
+    <string name="studio_sync_unavailable">Offline atau klien otentikasi Firebase tidak dikonfigurasi</string>
+    <string name="studio_privacy_note">Audio diproses secara ketat di dalam memori perangkat dan tidak pernah diunggah sebagai audio mentah.</string>
+
+    <!-- Paywall Dialog / Sheet -->
+    <string name="paywall_title">Buka Kunci CantorPitch Pro</string>
+    <string name="paywall_subtitle">Diagnostik frasa AI kelas studio, dosier audisi PDF, sinkronisasi vault cloud tanpa batas, dan temperamen kustom.</string>
+    <string name="paywall_plan_monthly">Studio Bulanan</string>
+    <string name="paywall_plan_yearly">Konservatorium Tahunan (Nilai Terbaik)</string>
+    <string name="paywall_plan_lifetime">Patron Seumur Hidup</string>
+    <string name="paywall_price_monthly_fallback">$4.99 / bulan</string>
+    <string name="paywall_price_yearly_fallback">$29.99 / tahun</string>
+    <string name="paywall_price_lifetime_fallback">$54.99 sekali bayar</string>
+    <string name="paywall_subscribe_cta">Lanjutkan dengan Paket</string>
+    <string name="paywall_billing_pending">Pembelian menunggu konfirmasi di Google Play</string>
+    <string name="paywall_billing_unavailable">Penagihan Google Play tidak tersedia di perangkat ini</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">Batal</string>
+    <string name="action_confirm">Konfirmasi</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_retry">Coba Lagi</string>
+    <string name="action_share">Bagikan</string>
+</resources>

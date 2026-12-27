@@ -1,0 +1,1 @@
+Rilis komersial perdana CantorPitch: Lab Pitch Vokal yang menampilkan HUD telemetri piano-roll & getar bergulir 60 FPS, pelacak YIN/pYIN tahan lompat oktaf, pemeta Fach & passaggio C1-B7, drone referensi latensi rendah, widget streak latihan Glance, dan pelatih pemanasan AI Pro opsional.

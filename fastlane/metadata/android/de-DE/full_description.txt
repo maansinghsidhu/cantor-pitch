@@ -1,0 +1,17 @@
+CantorPitch ist ein präziser Gesangstonhöhen-Monitor, Vibrato-Telemetrie-Studio und Tessitur-Umfangs-Mapper, entwickelt für Sänger, die ruhiges, zuverlässiges Intonations-Feedback ohne Werbung, erzwungene Konten oder zittrige Nadelmesser wünschen.
+
+HAUPTMERKMALE
+- Scrollendes 60-FPS-Notenrollen- & Vibrato-HUD: Visualisieren Sie ein nach Savitzky-Golay geglättetes Cent-Konturband neben einer Live-Vibrato-Sinuswellen-Hüllkurve (Rate in Hz und Ausdehnung in ±Cent).
+- Oktavsprung-resistenter YIN/pYIN-DSP: Harmonische-Produkt-Spektrum-Verifizierung stabilisiert Belted Chest-, Mix- und Head-Voice-Messungen.
+- Menschliches Toleranzband (±10 bis ±25 Cent): Trainieren Sie stetige Atemunterstützung und saubere Vokalansätze ohne spannungsförderndes Mikrozittern.
+- Tessitur- & Fach-Umfangs-Mapper (C1-B7): Kalibrieren Sie Ihre tiefsten und höchsten Töne, erkennen Sie Ihr klassisches Stimmfach und orten Sie Ihre Primo- und Secondo-Passaggio-Brücken.
+- Latenzarmer Referenzton-Drone: Üben Sie gegen warme harmonische Orgel-/Bläser-Drones in gleichschwebender, reiner oder Pythagoreischer Stimmung bei A4 = 432, 440 oder 442 Hz.
+- Startbildschirm-Serien-Widget & Schnellverknüpfungen: Verfolgen Sie Ihre tägliche Intonationsgenauigkeit und springen Sie direkt in das Tonhöhen-Lab oder die Umfangs-Kalibrierung.
+
+CANTORPITCH PRO
+- KI-Gesangsphasen-Coach (Gemini 2.5 Flash): Diagnostiziert flache Ansatz-Scoops oder Vibrato-Wackeln aus Ihrer Telemetrie und generiert eine gezielte 5-Minuten-Aufwärmübung.
+- Markeneigenens Vortrags-PDF-Dossier & CSV/JSON-Tresor-Export.
+- Optionale Multi-Device-Cloud-Synchronisierung über Google-Anmeldung.
+
+DATENSCHUTZVERSPRECHEN
+Kern-Tonhöhenverfolgung und Umfangs-Kalibrierung funktionieren zu 100% offline ohne Werbung und ohne erzwungene Anmeldung. Rohes Mikrofon-Audio verbleibt streng im Speicher auf Ihrem Gerät.

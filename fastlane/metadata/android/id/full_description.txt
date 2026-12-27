@@ -1,0 +1,17 @@
+CantorPitch adalah monitor pitch vokal presisi, studio telemetri getar, dan pemeta rentang tessitura yang dirancang untuk penyanyi yang menginginkan umpan balik intonasi yang tenang dan andal tanpa iklan, akun paksa, atau meteran goyah.
+
+FITUR UTAMA
+- Rolling 60 FPS Piano-Roll & Vibrato HUD: Visualisasikan pita kontur pitch cent yang dihaluskan Savitzky-Golay di samping amplop sinusoid getar langsung (laju dalam Hz dan cakupan dalam +/-sen).
+- YIN/pYIN DSP Tahan Lompat Oktaf: Verifikasi spektrum produk harmonik menstabilkan pembacaan dada, campuran, dan kepala yang bertenaga.
+- Koridor Toleransi Telinga Manusia (+/-10 hingga +/-25 sen): Latih dukungan pernapasan yang stabil dan awalan vokal yang bersih tanpa jitter mikro penyebab ketegangan.
+- Pemeta Rentang Tessitura & Fach (C1-B7): Kalibrasi nota terendah dan tertinggi Anda, deteksi Fach suara klasik, dan temukan jembatan passaggio primo dan secondo.
+- Drone Pitch Referensi Latensi Rendah: Latihan melawan drone organ/kuningan harmonik yang hangat dalam temperamen Equal, Just, atau Pythagorean pada A4 = 432, 440, atau 442 Hz.
+- Widget Streak Layar Utama & Pintasan Cepat: Lacak akurasi intonasi harian Anda dan langsung lompat ke Lab Pitch atau Kalibrasi Rentang.
+
+CANTORPITCH PRO
+- Pelatih Frasa Vokal AI (Gemini 2.5 Flash): Mendiagnosis scoop awalan datar atau goyangan getar dari telemetri Anda dan menghasilkan latihan pemanasan 5 menit yang ditargetkan.
+- Dosier Audisi PDF Bermerek & Ekspor Vault CSV/JSON.
+- Sinkronisasi Cloud Multi-Perangkat Opsional melalui Masuk Google.
+
+JANJI PRIVASI
+Pelacakan pitch inti dan kalibrasi rentang bekerja 100% offline dengan nol iklan dan nol pendaftaran wajib. Audio mikrofon mentah tetap tersimpan secara ketat di dalam memori perangkat Anda.

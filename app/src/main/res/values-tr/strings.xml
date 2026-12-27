@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CantorPitch</string>
+    <string name="app_subtitle">Vokal Perde &amp; Vibrato Konservatuarı</string>
+
+    <!-- Navigation -->
+    <string name="nav_pitch_lab">Perde Laboratuvarı</string>
+    <string name="nav_fach_range">Fach &amp; Aralık</string>
+    <string name="nav_takes_coach">Kayıtlar &amp; YZ</string>
+    <string name="nav_studio">Stüdyo</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_pitch_short">Perde Lab</string>
+    <string name="shortcut_pitch_long">Canlı Perde Labını Aç</string>
+    <string name="shortcut_range_short">Fach Aralığı</string>
+    <string name="shortcut_range_long">Vokal Aralığını Kalibre Et</string>
+    <string name="shortcut_coach_short">YZ Isınma</string>
+    <string name="shortcut_coach_long">5 Dakikalık YZ Vokal Koçu</string>
+    <string name="widget_title">CantorPitch Serisi</string>
+    <string name="widget_description">Pratik serisi, cent hassasiyeti ve vibrato hızı tek bakışta.</string>
+    <string name="widget_streak_days">%1$d günlük seri</string>
+    <string name="widget_last_accuracy" formatted="false">%1$d%% tam perdede</string>
+    <string name="widget_open_lab">Laboratuvarı Aç</string>
+
+    <!-- Pitch Lab Stage HUD -->
+    <string name="stage_mode_demo">Demo Sinyali</string>
+    <string name="stage_mode_live_mic">Canlı Mikrofon</string>
+    <string name="stage_mic_permission_needed">Canlı ses yakalama için mikrofon erişimi gerekiyor</string>
+    <string name="stage_grant_mic">Mikrofonu Etkinleştir</string>
+    <string name="stage_preset_label">Vokal Egzersizi</string>
+    <string name="preset_belted_sustain">Belted A4 Sürdürme</string>
+    <string name="preset_passaggio_glide">Passaggio Glissando C4–G4</string>
+    <string name="preset_operatic_vibrato">Operatik Vibrato 5.8 Hz</string>
+    <string name="preset_scoop_onset">Scoop Atak Kontrolü</string>
+    <string name="stage_canvas_description">Kayan piyano rulosu perde konturu ve vibrato telemetri tuvali</string>
+    <string name="stage_cent_readout_fmt">%1$s cent</string>
+    <string name="stage_hz_readout_fmt">%1$.1f Hz</string>
+    <string name="stage_vibrato_rate_label">Vibrato Hızı</string>
+    <string name="stage_vibrato_extent_label">Vibrato Genişliği</string>
+    <string name="stage_stability_label">Bant İçi Kararlılık</string>
+    <string name="stage_tolerance_label">İnsan Kulağı Tolerans Bandı</string>
+    <string name="stage_tolerance_value_fmt">±%1$d cent</string>
+    <string name="stage_drone_title">Referans Dron</string>
+    <string name="stage_drone_start">Dronu Çal</string>
+    <string name="stage_drone_stop">Dronu Durdur</string>
+    <string name="stage_drone_note_down">Hedef notayı bir yarım ses alçalt</string>
+    <string name="stage_drone_note_up">Hedef notayı bir yarım ses yükselt</string>
+    <string name="stage_save_take">Kaydı Kaydet</string>
+    <string name="stage_reset_contour">Şeridi Temizle</string>
+    <string name="stage_take_saved_toast">Kayıt Konservatuar Kasasına Kaydedildi</string>
+    <string name="stage_status_locked">Tam Perdede</string>
+    <string name="stage_status_sharp">Tek (İnce)</string>
+    <string name="stage_status_flat">Pes (Kalın)</string>
+    <string name="stage_status_listening">Dinleniyor</string>
+    <string name="stage_transposition_label">Ton Transpozisyonu</string>
+    <string name="stage_transposition_fmt">%1$s yarım ses</string>
+
+    <!-- Fach & Vocal Range Mapper -->
+    <string name="range_title">Tessitura &amp; Fach Eşleyici</string>
+    <string name="range_subtitle">C1\'den B7\'ye kadar tüm şarkı söylenen alanı kalibre edin ve passaggio geçişlerinizi haritalandırın.</string>
+    <string name="range_lowest_note">En Düşük Söylenen Nota</string>
+    <string name="range_highest_note">En Yüksek Söylenen Nota</string>
+    <string name="range_comfort_center">Konfor Tessiturası</string>
+    <string name="range_detected_fach">Sınıflandırılmış Fach</string>
+    <string name="range_passaggio_zones">Passaggio Köprüleri</string>
+    <string name="range_passaggio_fmt">Primo %1$s · Secondo %2$s</string>
+    <string name="range_span_semitones_fmt">%1$d yarım ses (%2$.1f oktav)</string>
+    <string name="range_capture_lowest">Mevcut Notayı En Düşük Olarak Kilitle</string>
+    <string name="range_capture_highest">Mevcut Notayı En Yüksek Olarak Kilitle</string>
+    <string name="range_play_boundary_drone">Sınır Notasını Dinle</string>
+    <string name="range_save_profile">Vokal Profilini Kaydet</string>
+    <string name="range_export_summary">Metin Özetini Dışa Aktar</string>
+    <string name="range_profile_saved">Vokal profili güncellendi</string>
+    <string name="range_decrement_note">Notayı bir yarım ses düşür</string>
+    <string name="range_increment_note">Notayı bir yarım ses yükselt</string>
+    <string name="range_voice_preset_apply">Referans Fach\'ı Yükle</string>
+
+    <!-- Takes Vault & AI Coach -->
+    <string name="vault_title">Kayıt Kasası &amp; YZ Koçu</string>
+    <string name="vault_empty_title">Henüz Kaydedilmiş Vokal Kaydı Yok</string>
+    <string name="vault_empty_body">Perde Laboratuvarında bir melodi söyleyin ve cent kararlılığı ile vibrato düzenliliğini takip etmek için Kaydı Kaydet\'e dokunun.</string>
+    <string name="vault_empty_cta">Perde Labına Git</string>
+    <string name="vault_trend_title">Vibrato Düzenliliği &amp; Entonasyon Eğilimi</string>
+    <string name="vault_export_csv">CSV Dışa Aktar</string>
+    <string name="vault_export_json">JSON Dışa Aktar</string>
+    <string name="vault_import_json">Yedeklemeden İçe Aktar</string>
+    <string name="vault_export_pdf">Seçmeler PDF Dosyası</string>
+    <string name="vault_delete_take">Kaydı sil</string>
+    <string name="vault_delete_confirm_title">Vokal Kaydı Silinsin mi?</string>
+    <string name="vault_delete_confirm_body">%1$s kaydı yerel pratik kasanızdan kaldırılsın mı?</string>
+    <string name="vault_ai_coach_title">YZ Vokal İfadesi Koçu</string>
+    <string name="vault_ai_coach_subtitle">Hedefli 5 dakikalık bir egzersizle perde scoop ataklarını, passaggio kırılmalarını ve vibrato dalgalanmalarını teşhis eder.</string>
+    <string name="vault_ai_analyze_cta">5 Dakikalık Isınma Oluştur</string>
+    <string name="vault_ai_analyzing">Cent konturu &amp; vibrato analiz ediliyor…</string>
+    <string name="vault_ai_error_retry">Teşhisi Tekrar Dene</string>
+    <string name="vault_ai_pro_badge">Pro YZ Koçu</string>
+    <string name="vault_ai_preview_note">Çevrimdışı/Önizleme teşhis motoru aktif</string>
+    <string name="vault_import_success">%1$d kayıt güvenle içe aktarıldı</string>
+    <string name="vault_import_error">Yedekleme dosyası geçersiz veya boyut sınırını aşıyor</string>
+    <string name="vault_export_ready">Dışa aktarım hazır: %1$s</string>
+
+    <!-- Studio Settings, Auth, Sync & Play Billing -->
+    <string name="studio_title">Konservatuar Stüdyosu</string>
+    <string name="studio_tuning_section">Akustik Kalibrasyon</string>
+    <string name="studio_reference_a4">Konser Perdesi Referansı</string>
+    <string name="studio_temperament">Ölçek Temperamandı</string>
+    <string name="temperament_equal">Eşit Temperaman (12-TET)</string>
+    <string name="temperament_just">Saf Akort (Just)</string>
+    <string name="temperament_pythagorean">Pisagor Akordu</string>
+    <string name="studio_appearance_section">Konservatuar Görünümü</string>
+    <string name="studio_theme_mode">Tema Modu</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="studio_dynamic_color">Material You Dinamik Renk</string>
+    <string name="studio_dynamic_color_desc">Duvar kağıdı paletini Velvet Stage pirinç tokenlarına uygula</string>
+    <string name="studio_pro_card_title">CantorPitch Pro Konservatuarı</string>
+    <string name="studio_pro_active">Pro Etkinleştirildi</string>
+    <string name="studio_pro_free">Ücretsiz Konservatuar Seviyesi</string>
+    <string name="studio_upgrade_cta">Pro Planlarını İncele</string>
+    <string name="studio_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="studio_pro_preview_toggle">Hata Ayıklama / QA Pro Önizlemesi</string>
+    <string name="studio_pro_preview_desc">Çevrimdışı QA doğrulaması için Pro yetkilerini yerel olarak simüle et</string>
+    <string name="studio_cloud_section">İsteğe Bağlı Bulut Kasa Senkronizasyonu</string>
+    <string name="studio_cloud_desc" formatted="false">Vokal profillerini, kayıtları ve YZ egzersizlerini cihazlar arasında senkronize etmek için Google ile oturum açın. Ana perde labı %100 çevrimdışı çalışır.</string>
+    <string name="studio_sign_in_google">Google ile Oturum Aç</string>
+    <string name="studio_sign_out">Oturumu Kapat</string>
+    <string name="studio_sync_now">Kasayı Şimdi Senkronize Et</string>
+    <string name="studio_signed_in_as">Oturum açıldı: %1$s</string>
+    <string name="studio_sync_status_idle">Senkronizasyona hazır</string>
+    <string name="studio_sync_status_done">Kasa senkronize edildi</string>
+    <string name="studio_sync_unavailable">Çevrimdışı veya Firebase kimlik doğrulama istemcisi yapılandırılmamış</string>
+    <string name="studio_privacy_note">Ses, cihazda kesinlikle geçici bellekte işlenir ve ham ses olarak asla yüklenmez.</string>
+
+    <!-- Paywall Dialog / Sheet -->
+    <string name="paywall_title">CantorPitch Pro\'yu Kilidini Aç</string>
+    <string name="paywall_subtitle">Stüdyo kalitesinde YZ ifade teşhisi, seçmeler PDF dosyaları, sınırsız bulut kasa senkronizasyonu ve özel akortlar.</string>
+    <string name="paywall_plan_monthly">Aylık Stüdyo</string>
+    <string name="paywall_plan_yearly">Yıllık Konservatuar (En İyi Değer)</string>
+    <string name="paywall_plan_lifetime">Ömür Boyu Destekçi</string>
+    <string name="paywall_price_monthly_fallback">4,99 $ / ay</string>
+    <string name="paywall_price_yearly_fallback">29,99 $ / yıl</string>
+    <string name="paywall_price_lifetime_fallback">54,99 $ tek seferlik</string>
+    <string name="paywall_subscribe_cta">Plan ile Devam Et</string>
+    <string name="paywall_billing_pending">Satın alma Google Play\'de onay bekliyor</string>
+    <string name="paywall_billing_unavailable">Google Play Faturalandırma bu cihazda kullanılamıyor</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">İptal</string>
+    <string name="action_confirm">Onayla</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_retry">Tekrar Dene</string>
+    <string name="action_share">Paylaş</string>
+</resources>

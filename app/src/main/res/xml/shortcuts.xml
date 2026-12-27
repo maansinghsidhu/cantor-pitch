@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_pitch"
+        android:shortcutId="live_pitch_lab"
+        android:shortcutLongLabel="@string/shortcut_pitch_long"
+        android:shortcutShortLabel="@string/shortcut_pitch_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.northfield.cantorpitch.MainActivity"
+            android:targetPackage="com.northfield.cantorpitch">
+            <extra
+                android:name="dest"
+                android:value="stage" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_range"
+        android:shortcutId="calibrate_range"
+        android:shortcutLongLabel="@string/shortcut_range_long"
+        android:shortcutShortLabel="@string/shortcut_range_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.northfield.cantorpitch.MainActivity"
+            android:targetPackage="com.northfield.cantorpitch">
+            <extra
+                android:name="dest"
+                android:value="range" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_coach"
+        android:shortcutId="ai_warmup_coach"
+        android:shortcutLongLabel="@string/shortcut_coach_long"
+        android:shortcutShortLabel="@string/shortcut_coach_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.northfield.cantorpitch.MainActivity"
+            android:targetPackage="com.northfield.cantorpitch">
+            <extra
+                android:name="dest"
+                android:value="vault" />
+        </intent>
+    </shortcut>
+</shortcuts>

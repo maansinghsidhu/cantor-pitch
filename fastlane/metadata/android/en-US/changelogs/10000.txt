@@ -1,0 +1,1 @@
+Initial commercial release of CantorPitch: Vocal Pitch Lab featuring the 60 FPS scrolling piano-roll & vibrato telemetry HUD, octave-jump resistant YIN/pYIN tracker, C1-B7 Fach & passaggio mapper, low-latency reference drone, Glance practice streak widget, and optional Pro AI warmup coach.

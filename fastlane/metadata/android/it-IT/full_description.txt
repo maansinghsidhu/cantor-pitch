@@ -1,0 +1,17 @@
+CantorPitch è un monitor di precisione per l'altezza vocale, uno studio di telemetria del vibrato e un mappatore di tessitura progettato per i cantanti che desiderano un feedback d'intonazione calmo e affidabile senza pubblicità, account obbligatori o indicatori instabili.
+
+CARATTERISTICHE PRINCIPALI
+- HUD Piano-Roll & Vibrato a 60 FPS a scorrimento: Visualizza un nastro di contorno in cent levigato con filtro Savitzky-Golay accanto a un inviluppo sinusoidale del vibrato (velocità in Hz e ampiezza in ±cent).
+- DSP YIN/pYIN resistente ai salti d'ottava: La verifica dello spettro del prodotto armonico stabilizza le letture di voce di petto, mix e testa.
+- Corridoio di tolleranza dell'orecchio umano (da ±10 a ±25 cent): Allena un solido supporto del fiato e attacchi vocali puliti senza micro-vibrazioni che causano tensione.
+- Mappatore di Tessitura & Fach (C1-B7): Calibra le tue note più basse e più alte, rileva il tuo Fach vocale classico e individua i ponti di passaggio primo e secondo.
+- Drone di riferimento a bassa latenza: Pratica contro caldi danj d'organo/ottoni armonici in temperamento equabile, puro o pitagorico a A4 = 432, 440 o 442 Hz.
+- Widget serie schermata iniziale & scorciatoie rapide: Traccia la precisione d'intonazione giornaliera e accedi direttamente al Laboratorio d'altezza o alla calibrazione dell'estensione.
+
+CANTORPITCH PRO
+- Coach di fraseggio vocale IA (Gemini 2.5 Flash): Diagnostica scoop d'attacco o instabilità del vibrato dalla telemetria e genera un esercizio di riscaldamento mirato di 5 minuti.
+- Dossier PDF per audizioni brandizzato & Esportazione Vault CSV/JSON.
+- Sincronizzazione cloud multi-dispositivo opzionale tramite Google Sign-In.
+
+PROMESSA DI PRIVACY
+Il tracciamento principale dell'altezza e la calibrazione dell'estensione funzionano al 100% offline senza pubblicità e senza registrazione obbligatoria. L'audio grezzo del microfono rimane rigorosamente in memoria sul dispositivo.

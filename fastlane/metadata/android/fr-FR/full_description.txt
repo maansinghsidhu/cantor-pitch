@@ -1,0 +1,17 @@
+CantorPitch est un moniteur de hauteur vocale de précision, studio de télémétrie de vibrato et mappeur de tessiture conçu pour les chanteurs recherchant un retour de justesse fiable sans publicité ni compte obligatoire.
+
+CARACTÉRISTIQUES PRINCIPALES
+- HUD Piano-Roll & Vibrato à 60 FPS : Visualisez un ruban de contour de hauteur en cents lissé (Savitzky-Golay) ainsi qu\'une enveloppe de vibrato Hilbert (fréquence en Hz et étendue en +/- cents).
+- DSP YIN/pYIN Résistant aux Sautsd'Octave : La vérification spectrale harmonique stabilise les notes de poitrine, de mix et de tête.
+- Couloir de Tolérance de l'Oreille Humaine (+/-10 à +/-25 cents) : Entraînez un soutien respiratoire stable et des attaques vocales propres.
+- Mappeur de Tessiture & Fach (C1-B7) : Calibrez notes graves et aiguës, détectez votre Fach classique et localisez vos passages.
+- Bourdon de Référence à Faible Latence : Pratiquez sur des bourdons harmoniques d'orgue ou de cuivres en tempéraments Égal, Juste ou Pythagoricien.
+- Widget de Série et Raccourcis : Suivez votre précision quotidienne et lancez le Labo instantanément.
+
+CANTORPITCH PRO
+- Coach Vocal IA (Gemini 2.5 Flash) : Diagnostique les problèmes de justesse à partir de la télémétrie et génère un échauffement de 5 minutes.
+- Dossier PDF d'Audition et Export CSV/JSON.
+- Synchronisation Cloud Facultative via Google.
+
+CONFIDENTIALITÉ
+Le suivi fonctionne 100% hors ligne. L'audio du micro reste strictement en mémoire sur l'appareil.

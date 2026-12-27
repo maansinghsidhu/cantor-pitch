@@ -1,0 +1,17 @@
+CantorPitch, reklamlar, zorunlu hesaplar veya titrek ibreler olmadan sakin, güvenilir entonasyon geri bildirimi isteyen şarkıcılar için tasarlanmış hassas bir vokal perde monitörü, vibrato telemetri stüdyosu ve tessitura aralığı haritalayıcısıdır.
+
+TEMEL ÖZELLİKLER
+- Kayan 60 FPS Piyano Rulosu & Vibrato HUD: Savitzky-Golay ile yumuşatılmış cent kontur şeridini canlı vibrato sinüs zarfı (Hz cinsinden hız ve ±cent cinsinden genişlik) ile birlikte görselleştirin.
+- Oktav Atlamasına Dayanıklı YIN/pYIN DSP: Harmonik ürün spektrumu doğrulaması, göğüs, mix ve baş sesi okumalarını kararlaştırır.
+- İnsan Kulağı Tolerans Koridoru (±10 ila ±25 Cent): Gerginlik yaratan mikro titreşimler olmaksızın sürekli nefes desteğini ve temiz vokal ataklarını eğitin.
+- Tessitura & Fach Aralık Haritalayıcısı (C1-B7): En düşük ve en yüksek notalarınızı kalibre edin, klasik ses Fach'ınızı tespit edin ve primo ile secondo passaggio köprülerinizi bulun.
+- Düşük Gecikmeli Referans Perde Dronu: A4 = 432, 440 veya 442 Hz'de Eşit, Saf veya Pisagor temperartürlerinde sıcak armonik org/pirinç dronlarına karşı pratik yapın.
+- Ana Ekran Seri Widget'ı & Hızlı Kısayollar: Günlük entonasyon doğruluğunuzu takip edin ve doğrudan Perde Labına veya Aralık Kalibrasyonuna atlayın.
+
+CANTORPITCH PRO
+- YZ Vokal İfadesi Koçu (Gemini 2.5 Flash): Telemetrinizden düz scoop ataklarını veya vibrato dalgalanmalarını teşhis eder ve hedefli 5 dakikalık ısınma egzersizi üretir.
+- Markalı Seçmeler PDF Dosyası & CSV/JSON Kasa Dışa Aktarımı.
+- Google ile Oturum Açma via İsteğe Bağlı Çoklu Cihaz Bulut Senkronizasyonu.
+
+GİZLİLİK SÖZÜ
+Ana perde takibi ve aralık kalibrasyonu, reklam yok ve zorunlu oturum açma yok şartıyla %100 çevrimdışı çalışır. Ham mikrofon sesi kesinlikle cihazınızın belleğinde kalır.

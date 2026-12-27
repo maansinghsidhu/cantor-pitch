@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CantorPitch</string>
+    <string name="app_subtitle">声乐音高与颤音艺术学院</string>
+
+    <!-- Navigation -->
+    <string name="nav_pitch_lab">音高实验室</string>
+    <string name="nav_fach_range">声部与音域</string>
+    <string name="nav_takes_coach">录音与AI</string>
+    <string name="nav_studio">工作室</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_pitch_short">音高实验室</string>
+    <string name="shortcut_pitch_long">打开实时音高实验室</string>
+    <string name="shortcut_range_short">声部音域</string>
+    <string name="shortcut_range_long">校准声乐音域</string>
+    <string name="shortcut_coach_short">AI热身</string>
+    <string name="shortcut_coach_long">5分钟AI声乐教练</string>
+    <string name="widget_title">CantorPitch 练习连胜</string>
+    <string name="widget_description">随时查看每日练习连胜、音分精度和颤音速率。</string>
+    <string name="widget_streak_days">连续 %1$d 天</string>
+    <string name="widget_last_accuracy" formatted="false">%1$d%% 音准合格</string>
+    <string name="widget_open_lab">打开实验室</string>
+
+    <!-- Pitch Lab Stage HUD -->
+    <string name="stage_mode_demo">演示信号</string>
+    <string name="stage_mode_live_mic">实时麦克风</string>
+    <string name="stage_mic_permission_needed">实时语音采集需要麦克风权限</string>
+    <string name="stage_grant_mic">启用麦克风</string>
+    <string name="stage_preset_label">声乐练习</string>
+    <string name="preset_belted_sustain">强音 A4 持续发声</string>
+    <string name="preset_passaggio_glide">换声区滑音 C4–G4</string>
+    <string name="preset_operatic_vibrato">歌剧颤音 5.8 Hz</string>
+    <string name="preset_scoop_onset">上滑音起音检查</string>
+    <string name="stage_canvas_description">滚动钢琴卷帘音高轮廓与颤音遥测画布</string>
+    <string name="stage_cent_readout_fmt">%1$s 音分</string>
+    <string name="stage_hz_readout_fmt">%1$.1f Hz</string>
+    <string name="stage_vibrato_rate_label">颤音速率</string>
+    <string name="stage_vibrato_extent_label">颤音幅度</string>
+    <string name="stage_stability_label">音带内稳定性</string>
+    <string name="stage_tolerance_label">人耳容忍带宽</string>
+    <string name="stage_tolerance_value_fmt">±%1$d 音分</string>
+    <string name="stage_drone_title">参考嗡鸣音</string>
+    <string name="stage_drone_start">播放嗡鸣音</string>
+    <string name="stage_drone_stop">停止嗡鸣音</string>
+    <string name="stage_drone_note_down">将目标音降低半音</string>
+    <string name="stage_drone_note_up">将目标音升高半音</string>
+    <string name="stage_save_take">保存录音</string>
+    <string name="stage_reset_contour">清除音轨带</string>
+    <string name="stage_take_saved_toast">录音已保存至声乐资料库</string>
+    <string name="stage_status_locked">音准完美</string>
+    <string name="stage_status_sharp">偏高</string>
+    <string name="stage_status_flat">偏低</string>
+    <string name="stage_status_listening">正在聆听</string>
+    <string name="stage_transposition_label">移调</string>
+    <string name="stage_transposition_fmt">%1$s 半音</string>
+
+    <!-- Fach & Vocal Range Mapper -->
+    <string name="range_title">音色与声部映射</string>
+    <string name="range_subtitle">校准从 C1 到 B7 的完整歌唱跨度并映射您的换声区过渡点。</string>
+    <string name="range_lowest_note">最低发声音符</string>
+    <string name="range_highest_note">最高发声音符</string>
+    <string name="range_comfort_center">舒适音区</string>
+    <string name="range_detected_fach">分类声部</string>
+    <string name="range_passaggio_zones">换声区桥梁</string>
+    <string name="range_passaggio_fmt">第一换声区 %1$s · 第二换声区 %2$s</string>
+    <string name="range_span_semitones_fmt">%1$d 半音 (%2$.1f 八度)</string>
+    <string name="range_capture_lowest">将当前音锁定为最低音</string>
+    <string name="range_capture_highest">将当前音锁定为最高音</string>
+    <string name="range_play_boundary_drone">听边界音符</string>
+    <string name="range_save_profile">保存声乐档案</string>
+    <string name="range_export_summary">导出文本摘要</string>
+    <string name="range_profile_saved">声乐档案已更新</string>
+    <string name="range_decrement_note">将音符降低半音</string>
+    <string name="range_increment_note">将音符升高半音</string>
+    <string name="range_voice_preset_apply">加载参考声部</string>
+
+    <!-- Takes Vault & AI Coach -->
+    <string name="vault_title">录音资料库与 AI 教练</string>
+    <string name="vault_empty_title">尚未录制任何声乐片段</string>
+    <string name="vault_empty_body">在音高实验室中运行乐句并点击保存录音，以随着时间推移跟踪您的音分稳定性和颤音规律性。</string>
+    <string name="vault_empty_cta">前往音高实验室</string>
+    <string name="vault_trend_title">颤音规律性与音准趋势</string>
+    <string name="vault_export_csv">导出 CSV</string>
+    <string name="vault_export_json">导出 JSON</string>
+    <string name="vault_import_json">导入备份</string>
+    <string name="vault_export_pdf">试音 PDF 档案</string>
+    <string name="vault_delete_take">删除录音</string>
+    <string name="vault_delete_confirm_title">删除声乐录音？</string>
+    <string name="vault_delete_confirm_body">从本地练习资料库中移除录音 %1$s？</string>
+    <string name="vault_ai_coach_title">AI 声乐乐句教练</string>
+    <string name="vault_ai_coach_subtitle">根据您的遥测数据诊断起音上滑、换声区断层和颤音晃动，并生成针对性的 5 分钟热身训练。</string>
+    <string name="vault_ai_analyze_cta">生成 5 分钟热身</string>
+    <string name="vault_ai_analyzing">正在分析音分轮廓与颤音…</string>
+    <string name="vault_ai_error_retry">重试诊断</string>
+    <string name="vault_ai_pro_badge">Pro AI 教练</string>
+    <string name="vault_ai_preview_note">离线/预览诊断引擎已激活</string>
+    <string name="vault_import_success">已安全导入 %1$d 个录音</string>
+    <string name="vault_import_error">备份文件无效或超出大小限制</string>
+    <string name="vault_export_ready">导出准备就绪: %1$s</string>
+
+    <!-- Studio Settings, Auth, Sync & Play Billing -->
+    <string name="studio_title">学院工作室</string>
+    <string name="studio_tuning_section">声学校准</string>
+    <string name="studio_reference_a4">音乐会标准音高</string>
+    <string name="studio_temperament">音律系统</string>
+    <string name="temperament_equal">十二平均律 (12-TET)</string>
+    <string name="temperament_just">纯律</string>
+    <string name="temperament_pythagorean">毕达哥拉斯律</string>
+    <string name="studio_appearance_section">学院外观</string>
+    <string name="studio_theme_mode">主题模式</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="studio_dynamic_color">Material You 动态色彩</string>
+    <string name="studio_dynamic_color_desc">将壁纸调色板融合到丝绒舞台黄铜色调中</string>
+    <string name="studio_pro_card_title">CantorPitch Pro 专业学院</string>
+    <string name="studio_pro_active">Pro 已解锁</string>
+    <string name="studio_pro_free">免费工作室层级</string>
+    <string name="studio_upgrade_cta">探索 Pro 方案</string>
+    <string name="studio_restore_purchases">恢复购买</string>
+    <string name="studio_pro_preview_toggle">调试 / QA Pro 预览</string>
+    <string name="studio_pro_preview_desc">在本地模拟 Pro 权益以进行离线 QA 验证</string>
+    <string name="studio_cloud_section">可选云端资料库同步</string>
+    <string name="studio_cloud_desc" formatted="false">使用 Google 账号登录以在多设备间同步声乐档案、录音和 AI 训练。核心音高实验室 100% 离线运行。</string>
+    <string name="studio_sign_in_google">使用 Google 登录</string>
+    <string name="studio_sign_out">登出</string>
+    <string name="studio_sync_now">立即同步资料库</string>
+    <string name="studio_signed_in_as">已登录: %1$s</string>
+    <string name="studio_sync_status_idle">准备同步</string>
+    <string name="studio_sync_status_done">资料库已同步</string>
+    <string name="studio_sync_unavailable">离线或 Firebase 认证客户端未配置</string>
+    <string name="studio_privacy_note">音频严格在设备内存中处理，绝不会上传原始音频。</string>
+
+    <!-- Paywall Dialog / Sheet -->
+    <string name="paywall_title">解锁 CantorPitch Pro</string>
+    <string name="paywall_subtitle">录音室级别的 AI 乐句诊断、试音 PDF 档案、无限云端资料库同步及自定义音律。</string>
+    <string name="paywall_plan_monthly">包月工作室</string>
+    <string name="paywall_plan_yearly">包年学院 (超值推荐)</string>
+    <string name="paywall_plan_lifetime">终身赞助者</string>
+    <string name="paywall_price_monthly_fallback">¥38 / 月</string>
+    <string name="paywall_price_yearly_fallback">¥228 / 年</string>
+    <string name="paywall_price_lifetime_fallback">¥398 买断</string>
+    <string name="paywall_subscribe_cta">以该方案继续</string>
+    <string name="paywall_billing_pending">Google Play 购买确认中</string>
+    <string name="paywall_billing_unavailable">当前设备不可用 Google Play 计费</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">取消</string>
+    <string name="action_confirm">确认</string>
+    <string name="action_close">关闭</string>
+    <string name="action_delete">删除</string>
+    <string name="action_retry">重试</string>
+    <string name="action_share">分享</string>
+</resources>

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CantorPitch</string>
+    <string name="app_subtitle">ボーカルピッチ＆ビブラート conservatory</string>
+
+    <!-- Navigation -->
+    <string name="nav_pitch_lab">ピッチラボ</string>
+    <string name="nav_fach_range">ファッシュ＆音域</string>
+    <string name="nav_takes_coach">テイク＆AI</string>
+    <string name="nav_studio">スタジオ</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_pitch_short">ピッチラボ</string>
+    <string name="shortcut_pitch_long">ライブピッチラボを開く</string>
+    <string name="shortcut_range_short">ファッシュ音域</string>
+    <string name="shortcut_range_long">ボーカル音域をキャリブレート</string>
+    <string name="shortcut_coach_short">AIウォームアップ</string>
+    <string name="shortcut_coach_long">5分間AIボーカルコーチ</string>
+    <string name="widget_title">CantorPitch ストリーク</string>
+    <string name="widget_description">毎日の練習ストリーク、セント精度、ビブラート速度を一目で確認。</string>
+    <string name="widget_streak_days">%1$d日連続</string>
+    <string name="widget_last_accuracy" formatted="false">%1$d%% インチューン</string>
+    <string name="widget_open_lab">ラボを開く</string>
+
+    <!-- Pitch Lab Stage HUD -->
+    <string name="stage_mode_demo">デモ信号</string>
+    <string name="stage_mode_live_mic">ライブマイク</string>
+    <string name="stage_mic_permission_needed">音声のライブキャプチャにはマイクアクセスが必要です</string>
+    <string name="stage_grant_mic">マイクを有効化</string>
+    <string name="stage_preset_label">ボーカルエクササイズ</string>
+    <string name="preset_belted_sustain">ベルテッドA4持続音</string>
+    <string name="preset_passaggio_glide">パッサッジョグライド C4–G4</string>
+    <string name="preset_operatic_vibrato">オペラティックビブラート 5.8 Hz</string>
+    <string name="preset_scoop_onset">スクープ発声チェック</string>
+    <string name="stage_canvas_description">スクロール式ピアノロールピッチ輪郭とビブラートテレメトリーキャンバス</string>
+    <string name="stage_cent_readout_fmt">%1$s セント</string>
+    <string name="stage_hz_readout_fmt">%1$.1f Hz</string>
+    <string name="stage_vibrato_rate_label">ビブラート速度</string>
+    <string name="stage_vibrato_extent_label">ビブラート幅</string>
+    <string name="stage_stability_label">帯域内安定性</string>
+    <string name="stage_tolerance_label">人間の耳の許容帯域</string>
+    <string name="stage_tolerance_value_fmt">±%1$d セント</string>
+    <string name="stage_drone_title">基準ドローン</string>
+    <string name="stage_drone_start">ドローン再生</string>
+    <string name="stage_drone_stop">ドローン停止</string>
+    <string name="stage_drone_note_down">ターゲット音を半音下げる</string>
+    <string name="stage_drone_note_up">ターゲット音を半音上げる</string>
+    <string name="stage_save_take">テイクを保存</string>
+    <string name="stage_reset_contour">リボンをクリア</string>
+    <string name="stage_take_saved_toast">テイクをコンサートホールvaultに保存しました</string>
+    <string name="stage_status_locked">インチューン</string>
+    <string name="stage_status_sharp">シャープ</string>
+    <string name="stage_status_flat">フラット</string>
+    <string name="stage_status_listening">リスニング中</string>
+    <string name="stage_transposition_label">移調</string>
+    <string name="stage_transposition_fmt">%1$s 半音</string>
+
+    <!-- Fach & Vocal Range Mapper -->
+    <string name="range_title">テッシトゥーラ＆ファッシュマッパー</string>
+    <string name="range_subtitle">C1からB7までの全声域をキャリブレートし、パッサッジョの移行部をマッピングします。</string>
+    <string name="range_lowest_note">最低発声音</string>
+    <string name="range_highest_note">最高発声音</string>
+    <string name="range_comfort_center">快適なテッシトゥーラ</string>
+    <string name="range_detected_fach">分類されたファッシュ</string>
+    <string name="range_passaggio_zones">パッサッジョブリッジ</string>
+    <string name="range_passaggio_fmt">プリモ %1$s · セコンド %2$s</string>
+    <string name="range_span_semitones_fmt">%1$d 半音 (%2$.1f オクターブ)</string>
+    <string name="range_capture_lowest">現在音を最低音としてロック</string>
+    <string name="range_capture_highest">現在音を最高音としてロック</string>
+    <string name="range_play_boundary_drone">境界音を聞く</string>
+    <string name="range_save_profile">ボーカルプロファイルを保存</string>
+    <string name="range_export_summary">テキストサマリーをエクスポート</string>
+    <string name="range_profile_saved">ボーカルプロファイルを更新しました</string>
+    <string name="range_decrement_note">音を半音下げる</string>
+    <string name="range_increment_note">音を半音上げる</string>
+    <string name="range_voice_preset_apply">基準ファッシュをロード</string>
+
+    <!-- Takes Vault & AI Coach -->
+    <string name="vault_title">テイクvault ＆ AIコーチ</string>
+    <string name="vault_empty_title">ボーカルテイクはまだ記録されていません</string>
+    <string name="vault_empty_body">ピッチラボでフレーズを実行し、[テイクを保存]をタップして、セントの安定性とビブラートの規則性を長期的に追跡します。</string>
+    <string name="vault_empty_cta">ピッチラボへ行く</string>
+    <string name="vault_trend_title">ビブラートの規則性とイントネーションの傾向</string>
+    <string name="vault_export_csv">CSVエクスポート</string>
+    <string name="vault_export_json">JSONエクスポート</string>
+    <string name="vault_import_json">バックアップをインポート</string>
+    <string name="vault_export_pdf">オーディションPDF資料</string>
+    <string name="vault_delete_take">テイクを削除</string>
+    <string name="vault_delete_confirm_title">ボーカルテイクを削除しますか？</string>
+    <string name="vault_delete_confirm_body">ローカルプラクティスvaultからテイク %1$s を削除しますか？</string>
+    <string name="vault_ai_coach_title">AIボーカルフレーズコーチ</string>
+    <string name="vault_ai_coach_subtitle">ピッチスクープ、パッサッジョの切れ目、ビブラートの揺れを診断し、5分間のターゲットドリルを作成します。</string>
+    <string name="vault_ai_analyze_cta">5分間のウォームアップを生成</string>
+    <string name="vault_ai_analyzing">セントの輪郭とビブラートを分析中…</string>
+    <string name="vault_ai_error_retry">診断をやり直す</string>
+    <string name="vault_ai_pro_badge">Pro AIコーチ</string>
+    <string name="vault_ai_preview_note">オフライン/プレビュー診断エンジンがアクティブです</string>
+    <string name="vault_import_success">%1$d件のテイクを安全にインポートしました</string>
+    <string name="vault_import_error">バックアップファイルが無効か、サイズ制限を超えています</string>
+    <string name="vault_export_ready">エクスポート準備完了: %1$s</string>
+
+    <!-- Studio Settings, Auth, Sync & Play Billing -->
+    <string name="studio_title">コンサートホールスタジオ</string>
+    <string name="studio_tuning_section">音響キャリブレート</string>
+    <string name="studio_reference_a4">コンサートピッチ基準</string>
+    <string name="studio_temperament">音律</string>
+    <string name="temperament_equal">平均律 (12-TET)</string>
+    <string name="temperament_just">純正律</string>
+    <string name="temperament_pythagorean">ピタゴラス音律</string>
+    <string name="studio_appearance_section">コンサートホールの外観</string>
+    <string name="studio_theme_mode">テーマモード</string>
+    <string name="theme_system">システム</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="studio_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="studio_dynamic_color_desc">壁紙のパレットをベルベットステージのブラス要素にブレンド</string>
+    <string name="studio_pro_card_title">CantorPitch Pro コンサートホール</string>
+    <string name="studio_pro_active">Pro ロック解除済み</string>
+    <string name="studio_pro_free">無料スタジオティア</string>
+    <string name="studio_upgrade_cta">Proプランを見る</string>
+    <string name="studio_restore_purchases">購入を復元</string>
+    <string name="studio_pro_preview_toggle">デバッグ / QA Proプレビュー</string>
+    <string name="studio_pro_preview_desc">オフラインQA検証用にProの権利をローカルでシミュレート</string>
+    <string name="studio_cloud_section">オプショナルクラウドVault同期</string>
+    <string name="studio_cloud_desc" formatted="false">Googleでサインインして、ボーカルプロファイル、テイク、AIドリルをデバイス間で同期します。コアピッチラボは100%オフラインで動作します。</string>
+    <string name="studio_sign_in_google">Googleでサインイン</string>
+    <string name="studio_sign_out">サインアウト</string>
+    <string name="studio_sync_now">今すぐVaultを同期</string>
+    <string name="studio_signed_in_as">サインイン中: %1$s</string>
+    <string name="studio_sync_status_idle">同期の準備完了</string>
+    <string name="studio_sync_status_done">Vaultを同期しました</string>
+    <string name="studio_sync_unavailable">オフラインまたはFirebase認証クライアントが未設定です</string>
+    <string name="studio_privacy_note">音声はデバイス上のメモリ内でのみ厳密に処理され、音声の生データがアップロードされることはありません。</string>
+
+    <!-- Paywall Dialog / Sheet -->
+    <string name="paywall_title">CantorPitch Proをアンロック</string>
+    <string name="paywall_subtitle">スタジオ品質のAIフレーズ診断、オーディションPDF資料、無制限のクラウドvault同期、カスタム音律。</string>
+    <string name="paywall_plan_monthly">月額スタジオ</string>
+    <string name="paywall_plan_yearly">年間コンサートホール (一番お得)</string>
+    <string name="paywall_plan_lifetime">永続パトロン</string>
+    <string name="paywall_price_monthly_fallback">¥750 / 月</string>
+    <string name="paywall_price_yearly_fallback">¥4,500 / 年</string>
+    <string name="paywall_price_lifetime_fallback">¥8,500 買い切り</string>
+    <string name="paywall_subscribe_cta">プランで続行</string>
+    <string name="paywall_billing_pending">Google Playでの購入確認待ちです</string>
+    <string name="paywall_billing_unavailable">このデバイスではGoogle Play Billingを利用できません</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_confirm">確認</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_delete">削除</string>
+    <string name="action_retry">再試行</string>
+    <string name="action_share">共有</string>
+</resources>

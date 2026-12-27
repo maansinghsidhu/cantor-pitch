@@ -1,0 +1,1 @@
+Prima versione commerciale di CantorPitch: Vocal Pitch Lab con HUD piano-roll & telemetria vibrato a 60 FPS, tracker YIN/pYIN resistente ai salti d'ottava, mappatore Fach & passaggio C1-B7, drone di riferimento a bassa latenza, widget Glance per serie di pratica e coach di riscaldamento IA Pro opzionale.

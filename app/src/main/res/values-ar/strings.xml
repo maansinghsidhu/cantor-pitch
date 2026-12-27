@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CantorPitch</string>
+    <string name="app_subtitle">معهد طبقة الصوت والاهتزاز الصوتي</string>
+
+    <!-- Navigation -->
+    <string name="nav_pitch_lab">مختبر الطبقة</string>
+    <string name="nav_fach_range">النوع والنطاق</string>
+    <string name="nav_takes_coach">التسجيلات والذكاء الاصطناعي</string>
+    <string name="nav_studio">الاستوديو</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_pitch_short">مختبر الطبقة</string>
+    <string name="shortcut_pitch_long">فتح مختبر طبقة الصوت المباشر</string>
+    <string name="shortcut_range_short">نطاق النوع</string>
+    <string name="shortcut_range_long">معايرة النطاق الصوتي</string>
+    <string name="shortcut_coach_short">الإحماء بالذكاء الاصطناعي</string>
+    <string name="shortcut_coach_long">مدرب صوت بالذكاء الاصطناعي لمدة 5 دقائق</string>
+    <string name="widget_title">سجل التمارين CantorPitch</string>
+    <string name="widget_description">سجل التدريب، ودقة السنت، ومعدل الاهتزاز في لمح البصر.</string>
+    <string name="widget_streak_days">سجل %1$d أيام متتالية</string>
+    <string name="widget_last_accuracy" formatted="false">%1$d%% في النغمة الصحيحة</string>
+    <string name="widget_open_lab">فتح المختبر</string>
+
+    <!-- Pitch Lab Stage HUD -->
+    <string name="stage_mode_demo">إشارة تجريبية</string>
+    <string name="stage_mode_live_mic">ميكروفون مباشر</string>
+    <string name="stage_mic_permission_needed">مطلوب إذن الميكروفون لالتقاط الصوت المباشر</string>
+    <string name="stage_grant_mic">تفعيل الميكروفون</string>
+    <string name="stage_preset_label">تمرين صوتي</string>
+    <string name="preset_belted_sustain">استدامة A4 القوية</string>
+    <string name="preset_passaggio_glide">انزلاق الباساجيو C4–G4</string>
+    <string name="preset_operatic_vibrato">اهتزاز أوبرالي 5.8 هرتز</string>
+    <string name="preset_scoop_onset">فحص بداية الانطلاق (Scoop)</string>
+    <string name="stage_canvas_description">لوحة منحنى طبقة الصوت المتحركة لفة البيانو وتليمتري الاهتزاز</string>
+    <string name="stage_cent_readout_fmt">%1$s سنت</string>
+    <string name="stage_hz_readout_fmt">%1$.1f هرتز</string>
+    <string name="stage_vibrato_rate_label">معدل الاهتزاز</string>
+    <string name="stage_vibrato_extent_label">مدى الاهتزاز</string>
+    <string name="stage_stability_label">الاستقرار داخل النطاق</string>
+    <string name="stage_tolerance_label">نطاق تسامح الأذن البشرية</string>
+    <string name="stage_tolerance_value_fmt">±%1$d سنت</string>
+    <string name="stage_drone_title">طنين مرجعي</string>
+    <string name="stage_drone_start">تشغيل الطنين</string>
+    <string name="stage_drone_stop">إيقاف الطنين</string>
+    <string name="stage_drone_note_down">خفض النغمة المستهدفة</string>
+    <string name="stage_drone_note_up">رفع النغمة المستهدفة</string>
+    <string name="stage_save_take">حفظ التسجيل</string>
+    <string name="stage_reset_contour">مسح الشريط</string>
+    <string name="stage_take_saved_toast">تم حفظ التسجيل في خزن المعهد</string>
+    <string name="stage_status_locked">في النغمة</string>
+    <string name="stage_status_sharp">مرتفع (Sharp)</string>
+    <string name="stage_status_flat">منخفض (Flat)</string>
+    <string name="stage_status_listening">جاري الاستماع</string>
+    <string name="stage_transposition_label">نقل المفتاح الموسيقي</string>
+    <string name="stage_transposition_fmt">%1$s نصف نغمة</string>
+
+    <!-- Fach & Vocal Range Mapper -->
+    <string name="range_title">خريطة التيسيتورا والنوع الصوتي</string>
+    <string name="range_subtitle">معايرة نطاق غنائك الكامل من C1 إلى B7 وتخطيط انتقالات الباساجيو.</string>
+    <string name="range_lowest_note">أدنى نغمة مغناة</string>
+    <string name="range_highest_note">أعلى نغمة مغناة</string>
+    <string name="range_comfort_center">تيسيتورا مريحة</string>
+    <string name="range_detected_fach">النوع الصوتي المصنف</string>
+    <string name="range_passaggio_zones">جسور الباساجيو</string>
+    <string name="range_passaggio_fmt">بريمو %1$s · سيكوندو %2$s</string>
+    <string name="range_span_semitones_fmt">%1$d نصف نغمة (%2$.1f أوكتاف)</string>
+    <string name="range_capture_lowest">قفل الحالي كأدنى</string>
+    <string name="range_capture_highest">قفل الحالي كأعلى</string>
+    <string name="range_play_boundary_drone">سماع نغمة الحد</string>
+    <string name="range_save_profile">حفظ الملف الصوتي</string>
+    <string name="range_export_summary">تصدير ملخص نصي</string>
+    <string name="range_profile_saved">تم تحديث الملف الصوتي</string>
+    <string name="range_decrement_note">خفض النغمة بمقدار نصف نغمة</string>
+    <string name="range_increment_note">رفع النغمة بمقدار نصف نغمة</string>
+    <string name="range_voice_preset_apply">تحميل النوع المرجعي</string>
+
+    <!-- Takes Vault & AI Coach -->
+    <string name="vault_title">خزنة التسجيلات ومدرب الذكاء الاصطناعي</string>
+    <string name="vault_empty_title">لم يتم تسجيل أي مقاطع صوتية بعد</string>
+    <string name="vault_empty_body">قم بتشغيل عبارة في مختبر الطبقة وانقر فوق حفظ التسجيل لتتبع استقرار السنت وانتظام الاهتزاز بمرور الوقت.</string>
+    <string name="vault_empty_cta">الانتقال إلى مختبر الطبقة</string>
+    <string name="vault_trend_title">اتجاه انتظام الاهتزاز ودقة التنغيم</string>
+    <string name="vault_export_csv">تصدير CSV</string>
+    <string name="vault_export_json">تصدير JSON</string>
+    <string name="vault_import_json">استيراد نسخة احتياطية</string>
+    <string name="vault_export_pdf">ملف أداء تجربة الأداء (PDF)</string>
+    <string name="vault_delete_take">حذف التسجيل</string>
+    <string name="vault_delete_confirm_title">حذف التسجيل الصوتي؟</string>
+    <string name="vault_delete_confirm_body">إزالة التسجيل %1$s من خزنة التمرين المحلية الخاصة بك؟</string>
+    <string name="vault_ai_coach_title">مدرب العبارات الصوتية بالذكاء الاصطناعي</string>
+    <string name="vault_ai_coach_subtitle">يشخص انحرافات الطبقة، وفواصل الباساجيو، واهتزاز الصوت بتمرين مستهدف لمدة 5 دقائق.</string>
+    <string name="vault_ai_analyze_cta">إنشاء إحماء لمدة 5 دقائق</string>
+    <string name="vault_ai_analyzing">جاري تحليل منحنى السنت والاهتزاز…</string>
+    <string name="vault_ai_error_retry">إعادة محاولة التشخيص</string>
+    <string name="vault_ai_pro_badge">مدرب الذكاء الاصطناعي الاحترافي</string>
+    <string name="vault_ai_preview_note">محرك التشخيص دون اتصال/المعاينة نشط</string>
+    <string name="vault_import_success">تم استيراد %1$d تسجيلاً بنجاح</string>
+    <string name="vault_import_error">ملف النسخ الاحتياطي غير صالح أو يتجاوز حد الحجم</string>
+    <string name="vault_export_ready">التصدير جاهز: %1$s</string>
+
+    <!-- Studio Settings, Auth, Sync & Play Billing -->
+    <string name="studio_title">استوديو المعهد</string>
+    <string name="studio_tuning_section">المعايرة الصوتية</string>
+    <string name="studio_reference_a4">مرجع طبقة الحفل (A4)</string>
+    <string name="studio_temperament">مزاج السلم الموسيقي</string>
+    <string name="temperament_equal">متساوي (12-TET)</string>
+    <string name="temperament_just">طبيعي (Just Intonation)</string>
+    <string name="temperament_pythagorean">فيثاغوري</string>
+    <string name="studio_appearance_section">مظهر المعهد</string>
+    <string name="studio_theme_mode">وضع السمة</string>
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="studio_dynamic_color">اللون الديناميكي (Material You)</string>
+    <string name="studio_dynamic_color_desc">مزج لوحة خلفية الشاشة فوق رموز النحاس لـ Velvet Stage</string>
+    <string name="studio_pro_card_title">معهد CantorPitch الاحترافي</string>
+    <string name="studio_pro_active">النسخة الاحترافية مفعلة</string>
+    <string name="studio_pro_free">فئة المعهد المجانية</string>
+    <string name="studio_upgrade_cta">استكشاف الخطط الاحترافية</string>
+    <string name="studio_restore_purchases">استعادة المشتريات</string>
+    <string name="studio_pro_preview_toggle">تصحيح / معاينة النسخة الاحترافية</string>
+    <string name="studio_pro_preview_desc">محاكاة استحقاقات النسخة الاحترافية محلياً للتحقق من الجودة دون اتصال</string>
+    <string name="studio_cloud_section">مزامنة سحابية اختيارية للخزنة</string>
+    <string name="studio_cloud_desc" formatted="false">سجل الدخول باستخدام Google لمزامنة الملفات الصوتية، والتسجيلات، وتمارين الذكاء الاصطناعي عبر الأجهزة. مختبر الطبقة الأساسي يعمل دون اتصال بنسبة 100%.</string>
+    <string name="studio_sign_in_google">تسجيل الدخول باستخدام Google</string>
+    <string name="studio_sign_out">تسجيل الخروج</string>
+    <string name="studio_sync_now">مزامنة الخزنة الآن</string>
+    <string name="studio_signed_in_as">مسجل الدخول باسم: %1$s</string>
+    <string name="studio_sync_status_idle">جاهز للمزامنة</string>
+    <string name="studio_sync_status_done">تمت مزامنة الخزنة</string>
+    <string name="studio_sync_unavailable">غير متصل أو عميل مصادقة Firebase غير مهيأ</string>
+    <string name="studio_privacy_note">يتم معالجة الصوت بدقة في الذاكرة على الجهاز ولا يتم تحميله أبداً كصوت خام.</string>
+
+    <!-- Paywall Dialog / Sheet -->
+    <string name="paywall_title">فتح نسخة CantorPitch Pro</string>
+    <string name="paywall_subtitle">تشخيص عبارات بالذكاء الاصطناعي بمستوى الاستوديو، وملفات PDF لأداء تجارب الأداء، ومزامنة سحابية بلا حدود، ومزاجات مخصصة.</string>
+    <string name="paywall_plan_monthly">استوديو شهري</string>
+    <string name="paywall_plan_yearly">معهد سنوي (أفضل قيمة)</string>
+    <string name="paywall_plan_lifetime">راعٍ مدى الحياة</string>
+    <string name="paywall_price_monthly_fallback">$4.99 / شهرياً</string>
+    <string name="paywall_price_yearly_fallback">$29.99 / سنوياً</string>
+    <string name="paywall_price_lifetime_fallback">$54.99 دفعة واحدة</string>
+    <string name="paywall_subscribe_cta">المتابعة مع الخطة</string>
+    <string name="paywall_billing_pending">عملية الشراء في انتظار التأكيد في Google Play</string>
+    <string name="paywall_billing_unavailable">خدمة فوترة Google Play غير متوفرة على هذا الجهاز</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_confirm">تأكيد</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_share">مشاركة</string>
+</resources>
