@@ -258,16 +258,9 @@ class PlayBillingRepository(
 
         purchases.forEach { purchase ->
             when (purchase.purchaseState) {
-                com.android.billingclient.api.Purchase.PurchaseState.PENDING -> {
-                    hasPending = true
-                }
+                com.android.billingclient.api.Purchase.PurchaseState.PENDING -> hasPending = true
                 com.android.billingclient.api.Purchase.PurchaseState.PURCHASED -> {
-                    if (!purchase.isAcknowledged) {
-                        val ack = AcknowledgePurchaseParams.newBuilder()
-                            .setPurchaseToken(purchase.purchaseToken)
-                            .build()
-                        billingClient.acknowledgePurchase(ack) { }
-                    }
+                    acknowledgeIfNeeded(purchase)
                     if (purchase.products.any { it == PRODUCT_MONTHLY || it == PRODUCT_YEARLY }) {
                         foundSub = true
                     }
@@ -279,28 +272,55 @@ class PlayBillingRepository(
         }
 
         _state.update { current ->
-            val nextSub = when (isSubType) {
-                true -> foundSub
-                false -> current.hasActiveSub
-                null -> current.hasActiveSub || foundSub
-            }
-            val nextInApp = when (isSubType) {
-                false -> foundInApp
-                true -> current.hasLifetimePurchase
-                null -> current.hasLifetimePurchase || foundInApp
-            }
-            val nextNotice = when {
-                hasPending -> BillingNotice.PENDING_CONFIRMATION
-                notifyRestore && (nextSub || nextInApp) -> BillingNotice.PURCHASE_RESTORED
-                foundSub || foundInApp -> BillingNotice.NONE
-                else -> current.notice
-            }
-            current.copy(
-                hasActiveSub = nextSub,
-                hasLifetimePurchase = nextInApp,
-                notice = nextNotice,
+            mergePurchaseState(
+                current = current,
+                isSubType = isSubType,
+                foundSub = foundSub,
+                foundInApp = foundInApp,
+                hasPending = hasPending,
+                notifyRestore = notifyRestore,
             )
         }
+    }
+
+    private fun acknowledgeIfNeeded(purchase: com.android.billingclient.api.Purchase) {
+        if (!purchase.isAcknowledged) {
+            val ack = AcknowledgePurchaseParams.newBuilder()
+                .setPurchaseToken(purchase.purchaseToken)
+                .build()
+            billingClient.acknowledgePurchase(ack) { }
+        }
+    }
+
+    private fun mergePurchaseState(
+        current: BillingUiState,
+        isSubType: Boolean?,
+        foundSub: Boolean,
+        foundInApp: Boolean,
+        hasPending: Boolean,
+        notifyRestore: Boolean,
+    ): BillingUiState {
+        val nextSub = when (isSubType) {
+            true -> foundSub
+            false -> current.hasActiveSub
+            null -> current.hasActiveSub || foundSub
+        }
+        val nextInApp = when (isSubType) {
+            false -> foundInApp
+            true -> current.hasLifetimePurchase
+            null -> current.hasLifetimePurchase || foundInApp
+        }
+        val nextNotice = when {
+            hasPending -> BillingNotice.PENDING_CONFIRMATION
+            notifyRestore && (nextSub || nextInApp) -> BillingNotice.PURCHASE_RESTORED
+            foundSub || foundInApp -> BillingNotice.NONE
+            else -> current.notice
+        }
+        return current.copy(
+            hasActiveSub = nextSub,
+            hasLifetimePurchase = nextInApp,
+            notice = nextNotice,
+        )
     }
 }
 
