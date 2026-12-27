@@ -8,14 +8,14 @@ import com.northfield.cantorpitch.domain.dsp.PitchMath
 import com.northfield.cantorpitch.domain.model.AiCoachDiagnostic
 import com.northfield.cantorpitch.domain.model.PracticeTakeRecord
 import com.northfield.cantorpitch.domain.model.RangeAnalysis
+import java.util.Locale
+import java.util.UUID
+import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
-import java.util.Locale
-import java.util.UUID
-import kotlin.math.abs
 
 class VocalCoachRepository(
     context: Context,

@@ -7,14 +7,14 @@ import com.northfield.cantorpitch.domain.export.CsvAndTextSanitizer
 import com.northfield.cantorpitch.domain.model.PracticeTakeRecord
 import com.northfield.cantorpitch.domain.model.ScaleTemperament
 import com.northfield.cantorpitch.domain.range.VocalRangeMapper
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.sin
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import kotlin.math.PI
-import kotlin.math.abs
-import kotlin.math.sin
 
 class VocalEngineUnitTest {
     @Test

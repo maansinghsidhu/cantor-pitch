@@ -37,6 +37,8 @@ import com.northfield.cantorpitch.domain.model.VibratoMetrics
 import com.northfield.cantorpitch.domain.model.VocalExercisePreset
 import com.northfield.cantorpitch.domain.range.VocalRangeMapper
 import com.northfield.cantorpitch.widget.CantorStreakWidget
+import java.util.UUID
+import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -49,8 +51,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.util.UUID
-import kotlin.math.abs
 
 class CantorPitchViewModel(
     application: Application,
