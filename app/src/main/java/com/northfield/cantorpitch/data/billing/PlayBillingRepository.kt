@@ -275,10 +275,12 @@ class PlayBillingRepository(
             mergePurchaseState(
                 current = current,
                 isSubType = isSubType,
-                foundSub = foundSub,
-                foundInApp = foundInApp,
-                hasPending = hasPending,
-                notifyRestore = notifyRestore,
+                summary = PurchaseBatchSummary(
+                    foundSub = foundSub,
+                    foundInApp = foundInApp,
+                    hasPending = hasPending,
+                    notifyRestore = notifyRestore,
+                ),
             )
         }
     }
@@ -295,25 +297,22 @@ class PlayBillingRepository(
     private fun mergePurchaseState(
         current: BillingUiState,
         isSubType: Boolean?,
-        foundSub: Boolean,
-        foundInApp: Boolean,
-        hasPending: Boolean,
-        notifyRestore: Boolean,
+        summary: PurchaseBatchSummary,
     ): BillingUiState {
         val nextSub = when (isSubType) {
-            true -> foundSub
+            true -> summary.foundSub
             false -> current.hasActiveSub
-            null -> current.hasActiveSub || foundSub
+            null -> current.hasActiveSub || summary.foundSub
         }
         val nextInApp = when (isSubType) {
-            false -> foundInApp
+            false -> summary.foundInApp
             true -> current.hasLifetimePurchase
-            null -> current.hasLifetimePurchase || foundInApp
+            null -> current.hasLifetimePurchase || summary.foundInApp
         }
         val nextNotice = when {
-            hasPending -> BillingNotice.PENDING_CONFIRMATION
-            notifyRestore && (nextSub || nextInApp) -> BillingNotice.PURCHASE_RESTORED
-            foundSub || foundInApp -> BillingNotice.NONE
+            summary.hasPending -> BillingNotice.PENDING_CONFIRMATION
+            summary.notifyRestore && (nextSub || nextInApp) -> BillingNotice.PURCHASE_RESTORED
+            summary.foundSub || summary.foundInApp -> BillingNotice.NONE
             else -> current.notice
         }
         return current.copy(
@@ -323,6 +322,13 @@ class PlayBillingRepository(
         )
     }
 }
+
+private data class PurchaseBatchSummary(
+    val foundSub: Boolean,
+    val foundInApp: Boolean,
+    val hasPending: Boolean,
+    val notifyRestore: Boolean,
+)
 
 data class PlayProductOffer(
     val productId: String,
