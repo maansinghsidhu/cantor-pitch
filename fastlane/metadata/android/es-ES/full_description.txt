@@ -1,0 +1,17 @@
+CantorPitch es un monitor de afinación vocal de precisión, estudio de telemetría de vibrato y mapeador de tesitura diseñado para cantantes que buscan retroalimentación de afinación confiable sin anuncios, cuentas obligatorias ni medidores inestables.
+
+CARACTERÍSTICAS PRINCIPALES
+- HUD de Vibrato y Piano-Roll Desplazable a 60 FPS: Visualiza una cinta de contorno de afinación suavizada mediante Savitzky-Golay junto con una envolvente sinusoidal de vibrato en vivo (frecuencia en Hz y amplitud en +/- centavos).
+- DSP YIN/pYIN Resistente a Saltos de Octava: Verificación de espectro de producto armónico que estabiliza las lecturas de pecho, mixta y cabeza.
+- Corredor de Tolerancia del Oído Humano (+/-10 a +/-25 centavos): Entrena un soporte respiratorio firme y ataques vocales limpios.
+- Mapeador de Tesituras y Fach (C1-B7): Calibra tus notas graves y agudas, detecta tu Fach vocal clásico y localiza tus puentes de passaggio.
+- Zumbido de Referencia de Baja Latencia: Practica contra zumbidos armónicos de órgano o metal en temperamentos Igual, Justo o Pitagórico.
+- Widget de Racha y Accesos Directos: Sigue tu precisión diaria de afinación y entra directamente al Laboratorio o Calibración.
+
+CANTORPITCH PRO
+- Entrenador Vocal IA (Gemini 2.5 Flash): Diagnostica ataques con scoop o problemas de vibrato a partir de tu telemetría y genera un ejercicio de calentamiento de 5 minutos.
+- Dossier PDF de Audición y Exportación CSV/JSON.
+- Sincronización Opcional en la Nube mediante Google.
+
+PROMESA DE PRIVACIDAD
+El seguimiento de afinación funciona 100% offline sin anuncios ni registros obligatorios. El audio del micrófono permanece estrictamente en la memoria de tu dispositivo.

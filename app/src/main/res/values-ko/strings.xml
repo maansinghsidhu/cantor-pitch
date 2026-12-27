@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CantorPitch</string>
+    <string name="app_subtitle">보컬 피치 &amp; 비브라토 컨서버토리</string>
+
+    <!-- Navigation -->
+    <string name="nav_pitch_lab">피치 랩</string>
+    <string name="nav_fach_range">파흐 &amp; 음역</string>
+    <string name="nav_takes_coach">테이크 &amp; AI</string>
+    <string name="nav_studio">스튜디오</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_pitch_short">피치 랩</string>
+    <string name="shortcut_pitch_long">라이브 피치 랩 열기</string>
+    <string name="shortcut_range_short">파흐 음역</string>
+    <string name="shortcut_range_long">보컬 음역 보정</string>
+    <string name="shortcut_coach_short">AI 웜업</string>
+    <string name="shortcut_coach_long">5분 AI 보컬 코치</string>
+    <string name="widget_title">CantorPitch 스트릭</string>
+    <string name="widget_description">일일 연습 스트릭, 센트 정확도, 비브라토 속도를 한눈에 확인하세요.</string>
+    <string name="widget_streak_days">%1$d일 연속</string>
+    <string name="widget_last_accuracy" formatted="false">%1$d%% 음정 정확</string>
+    <string name="widget_open_lab">랩 열기</string>
+
+    <!-- Pitch Lab Stage HUD -->
+    <string name="stage_mode_demo">데모 신호</string>
+    <string name="stage_mode_live_mic">라이브 마이크</string>
+    <string name="stage_mic_permission_needed">실시간 음성 캡처를 위해 마이크 권한이 필요합니다</string>
+    <string name="stage_grant_mic">마이크 활성화</string>
+    <string name="stage_preset_label">보컬 연습</string>
+    <string name="preset_belted_sustain">벨티드 A4 지속음</string>
+    <string name="preset_passaggio_glide">파사지 글라이드 C4–G4</string>
+    <string name="preset_operatic_vibrato">오페라 비브라토 5.8 Hz</string>
+    <string name="preset_scoop_onset">스쿱 발성 체크</string>
+    <string name="stage_canvas_description">스크롤 피아노 롤 피치 윤곽 및 비브라토 텔레메트리 캔버스</string>
+    <string name="stage_cent_readout_fmt">%1$s 센트</string>
+    <string name="stage_hz_readout_fmt">%1$.1f Hz</string>
+    <string name="stage_vibrato_rate_label">비브라토 속도</string>
+    <string name="stage_vibrato_extent_label">비브라토 폭</string>
+    <string name="stage_stability_label">대역 내 안정성</string>
+    <string name="stage_tolerance_label">인간의 귀 허용 오차 대역</string>
+    <string name="stage_tolerance_value_fmt">±%1$d 센트</string>
+    <string name="stage_drone_title">기준 드론</string>
+    <string name="stage_drone_start">드론 재생</string>
+    <string name="stage_drone_stop">드론 정지</string>
+    <string name="stage_drone_note_down">타겟 음을 반음 내리기</string>
+    <string name="stage_drone_note_up">타겟 음을 반음 올리기</string>
+    <string name="stage_save_take">테이크 저장</string>
+    <string name="stage_reset_contour">리본 지우기</string>
+    <string name="stage_take_saved_toast">컨서버토리 볼트에 테이크가 저장되었습니다</string>
+    <string name="stage_status_locked">정음</string>
+    <string name="stage_status_sharp">샵 (높음)</string>
+    <string name="stage_status_flat">플랫 (낮음)</string>
+    <string name="stage_status_listening">청취 중</string>
+    <string name="stage_transposition_label">조옮김</string>
+    <string name="stage_transposition_fmt">%1$s 반음</string>
+
+    <!-- Fach & Vocal Range Mapper -->
+    <string name="range_title">테시투라 &amp; 파흐 매퍼</string>
+    <string name="range_subtitle">C1부터 B7까지의 전체 음역을 보정하고 파사지 전환점을 매핑합니다.</string>
+    <string name="range_lowest_note">최저 발성음</string>
+    <string name="range_highest_note">최고 발성음</string>
+    <string name="range_comfort_center">편안한 테시투라</string>
+    <string name="range_detected_fach">분류된 파흐</string>
+    <string name="range_passaggio_zones">파사지 브릿지</string>
+    <string name="range_passaggio_fmt">프리모 %1$s · 세콘도 %2$s</string>
+    <string name="range_span_semitones_fmt">%1$d 반음 (%2$.1f 옥타브)</string>
+    <string name="range_capture_lowest">현재음을 최저음으로 고정</string>
+    <string name="range_capture_highest">현재음을 최고음으로 고정</string>
+    <string name="range_play_boundary_drone">경계음 듣기</string>
+    <string name="range_save_profile">보컬 프로필 저장</string>
+    <string name="range_export_summary">텍스트 요약 내보내기</string>
+    <string name="range_profile_saved">보컬 프로필이 업데이트되었습니다</string>
+    <string name="range_decrement_note">음을 반음 낮추기</string>
+    <string name="range_increment_note">음을 반음 높이기</string>
+    <string name="range_voice_preset_apply">기준 파흐 불러오기</string>
+
+    <!-- Takes Vault & AI Coach -->
+    <string name="vault_title">테이크 볼트 &amp; AI 코치</string>
+    <string name="vault_empty_title">녹음된 보컬 테이크가 없습니다</string>
+    <string name="vault_empty_body">피치 랩에서 구절을 실행하고 [테이크 저장]을 눌러 센트 안정성과 비브라토 규칙성을 시간에 따라 추적하세요.</string>
+    <string name="vault_empty_cta">피치 랩으로 가기</string>
+    <string name="vault_trend_title">비브라토 규칙성 및 음정 트렌드</string>
+    <string name="vault_export_csv">CSV 내보내기</string>
+    <string name="vault_export_json">JSON 내보내기</string>
+    <string name="vault_import_json">백업 가져오기</string>
+    <string name="vault_export_pdf">오디션 PDF 서류</string>
+    <string name="vault_delete_take">테이크 삭제</string>
+    <string name="vault_delete_confirm_title">보컬 테이크를 삭제하시겠습니까?</string>
+    <string name="vault_delete_confirm_body">로컬 연습 볼트에서 테이크 %1$s을(를) 제거하시겠습니까?</string>
+    <string name="vault_ai_coach_title">AI 보컬 프레이즈 코치</string>
+    <string name="vault_ai_coach_subtitle">피치 스쿱, 파사지 브레이크, 비브라토 떨림을 진단하고 맞춤형 5분 드릴을 생성합니다.</string>
+    <string name="vault_ai_analyze_cta">5분 웜업 생성</string>
+    <string name="vault_ai_analyzing">센트 윤곽 및 비브라토 분석 중…</string>
+    <string name="vault_ai_error_retry">진단 재시도</string>
+    <string name="vault_ai_pro_badge">Pro AI 코치</string>
+    <string name="vault_ai_preview_note">오프라인/미리보기 진단 엔진 활성화됨</string>
+    <string name="vault_import_success">%1$d개의 테이크를 안전하게 가져왔습니다</string>
+    <string name="vault_import_error">백업 파일이 유효하지 않거나 크기 제한을 초과합니다</string>
+    <string name="vault_export_ready">내보내기 준비 완료: %1$s</string>
+
+    <!-- Studio Settings, Auth, Sync & Play Billing -->
+    <string name="studio_title">컨서버토리 스튜디오</string>
+    <string name="studio_tuning_section">음향 보정</string>
+    <string name="studio_reference_a4">콘서트 피치 기준</string>
+    <string name="studio_temperament">음율</string>
+    <string name="temperament_equal">평균율 (12-TET)</string>
+    <string name="temperament_just">순정률</string>
+    <string name="temperament_pythagorean">피타고라스 음율</string>
+    <string name="studio_appearance_section">컨서버토리 외관</string>
+    <string name="studio_theme_mode">테마 모드</string>
+    <string name="theme_system">시스템</string>
+    <string name="theme_light">라이트</string>
+    <string name="theme_dark">다크</string>
+    <string name="studio_dynamic_color">Material You 다이내믹 컬러</string>
+    <string name="studio_dynamic_color_desc">배경화면 팔레트를 벨벳 스테이지 브라스 요소에 적용</string>
+    <string name="studio_pro_card_title">CantorPitch Pro 컨서버토리</string>
+    <string name="studio_pro_active">Pro 잠금 해제됨</string>
+    <string name="studio_pro_free">무료 스튜디오 티어</string>
+    <string name="studio_upgrade_cta">Pro 플랜 살펴보기</string>
+    <string name="studio_restore_purchases">구매 복원</string>
+    <string name="studio_pro_preview_toggle">디버그 / QA Pro 미리보기</string>
+    <string name="studio_pro_preview_desc">오프라인 QA 검증을 위해 Pro 권한을 로컬에서 시뮬레이션</string>
+    <string name="studio_cloud_section">선택적 클라우드 볼트 동기화</string>
+    <string name="studio_cloud_desc" formatted="false">Google로 로그인하여 보컬 프로필, 테이크, AI 드릴을 기기 간에 동기화하세요. 기본 피치 랩은 100% 오프라인으로 작동합니다.</string>
+    <string name="studio_sign_in_google">Google로 로그인</string>
+    <string name="studio_sign_out">로그아웃</string>
+    <string name="studio_sync_now">지금 볼트 동기화</string>
+    <string name="studio_signed_in_as">로그인됨: %1$s</string>
+    <string name="studio_sync_status_idle">동기화 준비 완료</string>
+    <string name="studio_sync_status_done">볼트 동기화 완료</string>
+    <string name="studio_sync_unavailable">오프라인 상태이거나 Firebase 인증 클라이언트가 설정되지 않았습니다</string>
+    <string name="studio_privacy_note">음성은 기기 내 메모리에서만 엄격하게 처리되며 원본 음성 데이터가 업로드되지 않습니다.</string>
+
+    <!-- Paywall Dialog / Sheet -->
+    <string name="paywall_title">CantorPitch Pro 잠금 해제</string>
+    <string name="paywall_subtitle">스튜디오 등급 AI 프레이즈 진단, 오디션 PDF 서류, 무제한 클라우드 볼트 동기화 및 커스텀 음율.</string>
+    <string name="paywall_plan_monthly">월간 스튜디오</string>
+    <string name="paywall_plan_yearly">연간 컨서버토리 (최고 가성비)</string>
+    <string name="paywall_plan_lifetime">평생 패트론</string>
+    <string name="paywall_price_monthly_fallback">₩6,500 / 월</string>
+    <string name="paywall_price_yearly_fallback">₩39,000 / 년</string>
+    <string name="paywall_price_lifetime_fallback">₩75,000 평생 소장</string>
+    <string name="paywall_subscribe_cta">플랜으로 계속하기</string>
+    <string name="paywall_billing_pending">Google Play에서 구매 확인 대기 중</string>
+    <string name="paywall_billing_unavailable">이 기기에서 Google Play 결제를 사용할 수 없습니다</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">취소</string>
+    <string name="action_confirm">확인</string>
+    <string name="action_close">닫기</string>
+    <string name="action_delete">삭제</string>
+    <string name="action_retry">재시도</string>
+    <string name="action_share">공유</string>
+</resources>

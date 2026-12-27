@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CantorPitch</string>
+    <string name="app_subtitle">Vocal Pitch &amp; Vibrato Conservatory</string>
+
+    <!-- Navigation -->
+    <string name="nav_pitch_lab">Pitch Lab</string>
+    <string name="nav_fach_range">Fach &amp; Range</string>
+    <string name="nav_takes_coach">Takes &amp; AI</string>
+    <string name="nav_studio">Studio</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_pitch_short">Pitch Lab</string>
+    <string name="shortcut_pitch_long">Open Live Pitch Lab</string>
+    <string name="shortcut_range_short">Fach Range</string>
+    <string name="shortcut_range_long">Calibrate Vocal Range</string>
+    <string name="shortcut_coach_short">AI Warmup</string>
+    <string name="shortcut_coach_long">5-Minute AI Vocal Coach</string>
+    <string name="widget_title">CantorPitch Streak</string>
+    <string name="widget_description">Practice streak, cent accuracy, and vibrato rate at a glance.</string>
+    <string name="widget_streak_days">%1$d-day streak</string>
+    <string name="widget_last_accuracy" formatted="false">%1$d%% in tune</string>
+    <string name="widget_open_lab">Open Lab</string>
+
+    <!-- Pitch Lab Stage HUD -->
+    <string name="stage_mode_demo">Demo Signal</string>
+    <string name="stage_mode_live_mic">Live Mic</string>
+    <string name="stage_mic_permission_needed">Microphone access needed for live voice capture</string>
+    <string name="stage_grant_mic">Enable Mic</string>
+    <string name="stage_preset_label">Vocal Exercise</string>
+    <string name="preset_belted_sustain">Belted A4 Sustain</string>
+    <string name="preset_passaggio_glide">Passaggio Glide C4–G4</string>
+    <string name="preset_operatic_vibrato">Operatic Vibrato 5.8 Hz</string>
+    <string name="preset_scoop_onset">Scoop-Onset Check</string>
+    <string name="stage_canvas_description">Scrolling piano-roll pitch contour and vibrato telemetry canvas</string>
+    <string name="stage_cent_readout_fmt">%1$s cents</string>
+    <string name="stage_hz_readout_fmt">%1$.1f Hz</string>
+    <string name="stage_vibrato_rate_label">Vibrato Rate</string>
+    <string name="stage_vibrato_extent_label">Vibrato Extent</string>
+    <string name="stage_stability_label">In-Band Stability</string>
+    <string name="stage_tolerance_label">Human-Ear Tolerance Band</string>
+    <string name="stage_tolerance_value_fmt">±%1$d cents</string>
+    <string name="stage_drone_title">Reference Drone</string>
+    <string name="stage_drone_start">Play Drone</string>
+    <string name="stage_drone_stop">Stop Drone</string>
+    <string name="stage_drone_note_down">Step target note down</string>
+    <string name="stage_drone_note_up">Step target note up</string>
+    <string name="stage_save_take">Save Take</string>
+    <string name="stage_reset_contour">Clear Ribbon</string>
+    <string name="stage_take_saved_toast">Take saved to Conservatory Vault</string>
+    <string name="stage_status_locked">In Tune</string>
+    <string name="stage_status_sharp">Sharp</string>
+    <string name="stage_status_flat">Flat</string>
+    <string name="stage_status_listening">Listening</string>
+    <string name="stage_transposition_label">Key Transposition</string>
+    <string name="stage_transposition_fmt">%1$s semitones</string>
+
+    <!-- Fach & Vocal Range Mapper -->
+    <string name="range_title">Tessitura &amp; Fach Mapper</string>
+    <string name="range_subtitle">Calibrate your full singing span from C1 to B7 and map your passaggio transitions.</string>
+    <string name="range_lowest_note">Lowest Sung Note</string>
+    <string name="range_highest_note">Highest Sung Note</string>
+    <string name="range_comfort_center">Comfort Tessitura</string>
+    <string name="range_detected_fach">Classified Fach</string>
+    <string name="range_passaggio_zones">Passaggio Bridges</string>
+    <string name="range_passaggio_fmt">Primo %1$s · Secondo %2$s</string>
+    <string name="range_span_semitones_fmt">%1$d semitones (%2$.1f octaves)</string>
+    <string name="range_capture_lowest">Lock Current as Low</string>
+    <string name="range_capture_highest">Lock Current as High</string>
+    <string name="range_play_boundary_drone">Hear Boundary Note</string>
+    <string name="range_save_profile">Save Vocal Profile</string>
+    <string name="range_export_summary">Export Text Summary</string>
+    <string name="range_profile_saved">Vocal profile updated</string>
+    <string name="range_decrement_note">Lower note by one semitone</string>
+    <string name="range_increment_note">Raise note by one semitone</string>
+    <string name="range_voice_preset_apply">Load Reference Fach</string>
+
+    <!-- Takes Vault & AI Coach -->
+    <string name="vault_title">Takes Vault &amp; AI Coach</string>
+    <string name="vault_empty_title">No Vocal Takes Recorded Yet</string>
+    <string name="vault_empty_body">Run a phrase in the Pitch Lab and tap Save Take to track your cent stability and vibrato regularity over time.</string>
+    <string name="vault_empty_cta">Go to Pitch Lab</string>
+    <string name="vault_trend_title">Vibrato Regularity &amp; Intonation Trend</string>
+    <string name="vault_export_csv">Export CSV</string>
+    <string name="vault_export_json">Export JSON</string>
+    <string name="vault_import_json">Import Backup</string>
+    <string name="vault_export_pdf">Audition PDF Dossier</string>
+    <string name="vault_delete_take">Delete take</string>
+    <string name="vault_delete_confirm_title">Delete Vocal Take?</string>
+    <string name="vault_delete_confirm_body">Remove take %1$s from your local practice vault?</string>
+    <string name="vault_ai_coach_title">AI Vocal Phrase Coach</string>
+    <string name="vault_ai_coach_subtitle">Diagnoses pitch-scooping, passaggio breaks, and vibrato wobble with a targeted 5-minute drill.</string>
+    <string name="vault_ai_analyze_cta">Generate 5-Min Warmup</string>
+    <string name="vault_ai_analyzing">Analyzing cent contour &amp; vibrato…</string>
+    <string name="vault_ai_error_retry">Retry Diagnostics</string>
+    <string name="vault_ai_pro_badge">Pro AI Coach</string>
+    <string name="vault_ai_preview_note">Offline/Preview diagnostic engine active</string>
+    <string name="vault_import_success">Imported %1$d takes safely</string>
+    <string name="vault_import_error">Backup file invalid or exceeds size limit</string>
+    <string name="vault_export_ready">Export prepared: %1$s</string>
+
+    <!-- Studio Settings, Auth, Sync & Play Billing -->
+    <string name="studio_title">Conservatory Studio</string>
+    <string name="studio_tuning_section">Acoustic Calibration</string>
+    <string name="studio_reference_a4">Concert Pitch Reference</string>
+    <string name="studio_temperament">Scale Temperament</string>
+    <string name="temperament_equal">Equal (12-TET)</string>
+    <string name="temperament_just">Just Intonation</string>
+    <string name="temperament_pythagorean">Pythagorean</string>
+    <string name="studio_appearance_section">Conservatory Appearance</string>
+    <string name="studio_theme_mode">Theme Mode</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="studio_dynamic_color">Material You Dynamic Color</string>
+    <string name="studio_dynamic_color_desc">Blend wallpaper palette over Velvet Stage brass tokens</string>
+    <string name="studio_pro_card_title">CantorPitch Pro Conservatory</string>
+    <string name="studio_pro_active">Pro Unlocked</string>
+    <string name="studio_pro_free">Free Conservatory Tier</string>
+    <string name="studio_upgrade_cta">Explore Pro Plans</string>
+    <string name="studio_restore_purchases">Restore Purchases</string>
+    <string name="studio_pro_preview_toggle">Debug / QA Pro Preview</string>
+    <string name="studio_pro_preview_desc">Simulate Pro entitlements locally for offline QA verification</string>
+    <string name="studio_cloud_section">Optional Cloud Vault Sync</string>
+    <string name="studio_cloud_desc" formatted="false">Sign in with Google to sync vocal profiles, takes, and AI drills across devices. Core pitch lab works 100% offline.</string>
+    <string name="studio_sign_in_google">Sign In with Google</string>
+    <string name="studio_sign_out">Sign Out</string>
+    <string name="studio_sync_now">Sync Vault Now</string>
+    <string name="studio_signed_in_as">Signed in: %1$s</string>
+    <string name="studio_sync_status_idle">Ready to sync</string>
+    <string name="studio_sync_status_done">Vault synchronized</string>
+    <string name="studio_sync_unavailable">Offline or Firebase auth client unconfigured</string>
+    <string name="studio_privacy_note">Audio is processed strictly in-memory on device and never uploaded as raw audio.</string>
+
+    <!-- Paywall Dialog / Sheet -->
+    <string name="paywall_title">Unlock CantorPitch Pro</string>
+    <string name="paywall_subtitle">Studio-grade AI phrase diagnostics, audition PDF dossiers, unlimited cloud vault sync, and custom temperaments.</string>
+    <string name="paywall_plan_monthly">Monthly Studio</string>
+    <string name="paywall_plan_yearly">Annual Conservatory (Best Value)</string>
+    <string name="paywall_plan_lifetime">Lifetime Patron</string>
+    <string name="paywall_price_monthly_fallback">$4.99 / month</string>
+    <string name="paywall_price_yearly_fallback">$29.99 / year</string>
+    <string name="paywall_price_lifetime_fallback">$54.99 one-time</string>
+    <string name="paywall_subscribe_cta">Continue with Plan</string>
+    <string name="paywall_billing_pending">Purchase pending confirmation in Google Play</string>
+    <string name="paywall_billing_unavailable">Google Play Billing unavailable on this device</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_close">Close</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_share">Share</string>
+</resources>

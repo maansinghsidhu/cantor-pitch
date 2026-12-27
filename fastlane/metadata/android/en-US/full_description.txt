@@ -1,0 +1,17 @@
+CantorPitch is a precision vocal pitch monitor, vibrato telemetry studio, and tessitura range mapper engineered for singers who want calm, reliable intonation feedback without ads, forced accounts, or jittery needle meters.
+
+KEY FEATURES
+- Scrolling 60 FPS Piano-Roll & Vibrato HUD: Visualize a Savitzky-Golay smoothed pitch-cent contour ribbon alongside a live vibrato sinusoid envelope (rate in Hz and extent in +/-cents).
+- Octave-Jump Resistant YIN/pYIN DSP: Harmonic-product-spectrum verification stabilizes belted chest, mix, and head voice readings.
+- Human-Ear Tolerance Corridor (+/-10 to +/-25 cents): Train steady breath support and clean vocal onsets without tension-inducing micro-jitter.
+- Tessitura & Fach Range Mapper (C1-B7): Calibrate your lowest and highest notes, detect your classical voice Fach, and locate your primo and secondo passaggio bridges.
+- Low-Latency Reference Pitch Drone: Practice against warm harmonic organ/brass drones in Equal, Just, or Pythagorean temperaments at A4 = 432, 440, or 442 Hz.
+- Home Screen Streak Widget & Quick Shortcuts: Track your daily intonation accuracy and jump directly into Pitch Lab or Range Calibration.
+
+CANTORPITCH PRO
+- AI Vocal Phrase Coach (Gemini 2.5 Flash): Diagnoses flat onset scoops or vibrato wobble from your telemetry and generates a targeted 5-minute warmup drill.
+- Branded Audition PDF Dossier & CSV/JSON Vault Export.
+- Optional Multi-Device Cloud Sync via Google Sign-In.
+
+PRIVACY PROMISE
+Core pitch tracking and range calibration work 100% offline with zero ads and zero mandatory sign-up. Raw microphone audio stays strictly in memory on your device.

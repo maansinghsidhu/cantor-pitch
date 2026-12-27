@@ -1,0 +1,17 @@
+CantorPitch é um monitor de pitch vocal de precisão, estúdio de telemetria de vibrato e mapeador de tessitura projetado para cantores que buscam feedback de afinação confiável sem anúncios ou contas obrigatórias.
+
+RECURSOS PRINCIPAIS
+- HUD de Piano-Roll & Vibrato a 60 FPS: Visualize uma fita contínua de contorno de pitch em centavos junto com o envelope de vibrato Hilbert (taxa em Hz e amplitude em +/- centavos).
+- DSP YIN/pYIN Resistente a Saltos de Oitava: Verificação de espectro de produto armónico estabiliza leituras em peito, mistura e cabeça.
+- Corredor de Tolerância do Ouvido Humano (+/-10 a +/-25 centavos): Treine suporte respiratório firme e ataques vocais limpos.
+- Mapeador de Tessitura & Fach (C1-B7): Calibre notas graves e agudas, detecte seu Fach vocal clássico e localize pontes de passaggio.
+- Zumbido de Referência de Baixa Latencia: Pratique contra zumbidos armónicos em temperamentos Igual, Justo ou Pitagórico.
+- Widget de Sequência e Atalhos: Acompanhe sua precisão diária e abra o Laboratorio instantaneamente.
+
+CANTORPITCH PRO
+- Coach Vocal IA (Gemini 2.5 Flash): Diagnostica problemas de afinação a partir da telemetria e gera um aquecimento de 5 minutos.
+- Dossiê PDF de Audição e Exportação CSV/JSON.
+- Sincronização Opcional na Nuvem via Google.
+
+PRIVACIDADE
+O monitoramento funciona 100% offline. O áudio do microfone fica estritamente na memória do dispositivo.

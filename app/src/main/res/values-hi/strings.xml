@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CantorPitch</string>
+    <string name="app_subtitle">स्वर पिच और वाइब्रैटो कंजर्वेटरी</string>
+
+    <!-- Navigation -->
+    <string name="nav_pitch_lab">पिच लैब</string>
+    <string name="nav_fach_range">फैच और रेंज</string>
+    <string name="nav_takes_coach">टेक्स और एआई</string>
+    <string name="nav_studio">स्टूडियो</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_pitch_short">पिच लैब</string>
+    <string name="shortcut_pitch_long">लाइव पिच लैब खोलें</string>
+    <string name="shortcut_range_short">फैच रेंज</string>
+    <string name="shortcut_range_long">वोकल रेंज कैलिब्रेट करें</string>
+    <string name="shortcut_coach_short">एआई वार्मअप</string>
+    <string name="shortcut_coach_long">5-मिनट का एआई वोकल कोच</string>
+    <string name="widget_title">CantorPitch स्ट्रीक</string>
+    <string name="widget_description">अभ्यास स्ट्रीक, सेंट सटीकता, और वाइब्रैटो दर एक नजर में।</string>
+    <string name="widget_streak_days">%1$d-दिन की स्ट्रीक</string>
+    <string name="widget_last_accuracy" formatted="false">%1$d%% सुर में</string>
+    <string name="widget_open_lab">लैब खोलें</string>
+
+    <!-- Pitch Lab Stage HUD -->
+    <string name="stage_mode_demo">डेमो सिग्नल</string>
+    <string name="stage_mode_live_mic">लाइव माइक</string>
+    <string name="stage_mic_permission_needed">लाइव वॉयस कैप्चर के लिए माइक्रोफ़ोन अनुमति आवश्यक है</string>
+    <string name="stage_grant_mic">माइक सक्षम करें</string>
+    <string name="stage_preset_label">वोकल एक्सरसाइज</string>
+    <string name="preset_belted_sustain">बेल्टेड A4 सस्टेन</string>
+    <string name="preset_passaggio_glide">पासैगियो ग्लाइड C4–G4</string>
+    <string name="preset_operatic_vibrato">ऑपेरा वाइब्रैटो 5.8 हर्ट्ज</string>
+    <string name="preset_scoop_onset">स्कूप-ऑनसेट जांच</string>
+    <string name="stage_canvas_description">स्क्रॉलिंग पियानो-रोल पिच कॉनटूर और वाइब्रैटो टेलीमेट्री कैनवास</string>
+    <string name="stage_cent_readout_fmt">%1$s सेंट</string>
+    <string name="stage_hz_readout_fmt">%1$.1f हर्ट्ज</string>
+    <string name="stage_vibrato_rate_label">वाइब्रैटो दर</string>
+    <string name="stage_vibrato_extent_label">वाइब्रैटो विस्तार</string>
+    <string name="stage_stability_label">इन-बैंड स्थिरता</string>
+    <string name="stage_tolerance_label">मानव-कान सहनशीलता बैंड</string>
+    <string name="stage_tolerance_value_fmt">±%1$d सेंट</string>
+    <string name="stage_drone_title">संदर्भ ड्रोन</string>
+    <string name="stage_drone_start">ड्रोन बजाएं</string>
+    <string name="stage_drone_stop">ड्रोन रोकें</string>
+    <string name="stage_drone_note_down">लक्षित नोट नीचे करें</string>
+    <string name="stage_drone_note_up">लक्षित नोट ऊपर करें</string>
+    <string name="stage_save_take">टेक सहेजें</string>
+    <string name="stage_reset_contour">रिबन साफ़ करें</string>
+    <string name="stage_take_saved_toast">कंजर्वेटरी वॉल्ट में टेक सहेजा गया</string>
+    <string name="stage_status_locked">सुर में</string>
+    <string name="stage_status_sharp">शार्प</string>
+    <string name="stage_status_flat">फ्लैट</string>
+    <string name="stage_status_listening">सुन रहा है</string>
+    <string name="stage_transposition_label">कुंजी पारक्रमण</string>
+    <string name="stage_transposition_fmt">%1$s अर्धस्वर</string>
+
+    <!-- Fach & Vocal Range Mapper -->
+    <string name="range_title">टेसिटुरा और फैच मैपर</string>
+    <string name="range_subtitle">C1 से B7 तक अपने पूर्ण गायन दायरे को कैलिब्रेट करें और पासैगियो संक्रमण मैप करें।</string>
+    <string name="range_lowest_note">सबसे कम गाया गया नोट</string>
+    <string name="range_highest_note">सबसे ऊंचा गाया गया नोट</string>
+    <string name="range_comfort_center">आरामदायक टेसिटुरा</string>
+    <string name="range_detected_fach">वर्गीकृत फैच</string>
+    <string name="range_passaggio_zones">पासैगियो ब्रिज</string>
+    <string name="range_passaggio_fmt">प्रिमो %1$s · सेकॉन्डो %2$s</string>
+    <string name="range_span_semitones_fmt">%1$d अर्धस्वर (%2$.1f ऑक्टेव)</string>
+    <string name="range_capture_lowest">वर्तमान को निम्न के रूप में लॉक करें</string>
+    <string name="range_capture_highest">वर्तमान को उच्च के रूप में लॉक करें</string>
+    <string name="range_play_boundary_drone">सीमा नोट सुनें</string>
+    <string name="range_save_profile">वोकल प्रोफाइल सहेजें</string>
+    <string name="range_export_summary">टेक्स्ट सारांश निर्यात करें</string>
+    <string name="range_profile_saved">वोकल प्रोफाइल अपडेट किया गया</string>
+    <string name="range_decrement_note">एक अर्धस्वर नोट घटाएं</string>
+    <string name="range_increment_note">एक अर्धस्वर नोट बढ़ाएं</string>
+    <string name="range_voice_preset_apply">संदर्भ फैच लोड करें</string>
+
+    <!-- Takes Vault & AI Coach -->
+    <string name="vault_title">टेक्स वॉल्ट और एआई कोच</string>
+    <string name="vault_empty_title">अभी तक कोई वोकल टेक रिकॉर्ड नहीं किया गया</string>
+    <string name="vault_empty_body">पिच लैब में एक वाक्यांश चलाएं और समय के साथ अपनी सेंट स्थिरता और वाइब्रैटो नियमितता को ट्रैक करने के लिए सेव टेक पर टैप करें।</string>
+    <string name="vault_empty_cta">पिच लैब पर जाएं</string>
+    <string name="vault_trend_title">वाइब्रैटो नियमितता और स्वर सटीकता रुझान</string>
+    <string name="vault_export_csv">CSV निर्यात करें</string>
+    <string name="vault_export_json">JSON निर्यात करें</string>
+    <string name="vault_import_json">बैकअप आयात करें</string>
+    <string name="vault_export_pdf">ऑडिशन PDF डोजियर</string>
+    <string name="vault_delete_take">टेक हटाएं</string>
+    <string name="vault_delete_confirm_title">वोकल टेक हटाएं?</string>
+    <string name="vault_delete_confirm_body">क्या आप अपने स्थानीय अभ्यास वॉल्ट से टेक %1$s हटाना चाहते हैं?</string>
+    <string name="vault_ai_coach_title">एआई वोकल फ्रेज कोच</string>
+    <string name="vault_ai_coach_subtitle">लक्ष्यित 5-मिनट ड्रिल के साथ पिच-स्कूपिंग, पासैगियो ब्रेक और वाइब्रैटो वॉबल का निदान करता है।</string>
+    <string name="vault_ai_analyze_cta">5-मिनट वार्मअप उत्पन्न करें</string>
+    <string name="vault_ai_analyzing">सेंट कॉनटूर और वाइब्रैटो का विश्लेषण हो रहा है…</string>
+    <string name="vault_ai_error_retry">निदान पुनः प्रयास करें</string>
+    <string name="vault_ai_pro_badge">प्रो एआई कोच</string>
+    <string name="vault_ai_preview_note">ऑफ़लाइन/पूर्वावलोकन निदान इंजन सक्रिय है</string>
+    <string name="vault_import_success">%1$d टेक्स सुरक्षित रूप से आयात किए गए</string>
+    <string name="vault_import_error">बैकअप फ़ाइल अमान्य है या आकार सीमा से अधिक है</string>
+    <string name="vault_export_ready">निर्यात तैयार: %1$s</string>
+
+    <!-- Studio Settings, Auth, Sync & Play Billing -->
+    <string name="studio_title">कंजर्वेटरी स्टूडियो</string>
+    <string name="studio_tuning_section">ध्वनिक कैलिब्रेशन</string>
+    <string name="studio_reference_a4">कॉन्सर्ट पिच संदर्भ</string>
+    <string name="studio_temperament">स्केल टेम्परेमेंट</string>
+    <string name="temperament_equal">समान (12-TET)</string>
+    <string name="temperament_just">जस्ट इंटोनेशन</string>
+    <string name="temperament_pythagorean">पायथागोरियन</string>
+    <string name="studio_appearance_section">कंजर्वेटरी दिखावट</string>
+    <string name="studio_theme_mode">थीम मोड</string>
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_light">लाइट</string>
+    <string name="theme_dark">डार्क</string>
+    <string name="studio_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
+    <string name="studio_dynamic_color_desc">वेलवेट स्टेज ब्रास टोकन पर वॉलपेपर पैलेट मिलाएं</string>
+    <string name="studio_pro_card_title">CantorPitch प्रो कंजर्वेटरी</string>
+    <string name="studio_pro_active">प्रो अनलॉक किया गया</string>
+    <string name="studio_pro_free">निःशुल्क कंजर्वेटरी टियर</string>
+    <string name="studio_upgrade_cta">प्रो प्लान देखें</string>
+    <string name="studio_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
+    <string name="studio_pro_preview_toggle">डिबग / QA प्रो पूर्वावलोकन</string>
+    <string name="studio_pro_preview_desc">ऑफ़लाइन QA सत्यापन के लिए स्थानीय रूप से प्रो हकदारी का अनुकरण करें</string>
+    <string name="studio_cloud_section">वैकल्पिक क्लाउड वॉल्ट सिंक</string>
+    <string name="studio_cloud_desc" formatted="false">उपकरणों में वोकल प्रोफाइल, टेक्स और एआई ड्रिल सिंक करने के लिए Google से साइन इन करें। कोर पिच लैब 100% ऑफ़लाइन काम करती है।</string>
+    <string name="studio_sign_in_google">Google के साथ साइन इन करें</string>
+    <string name="studio_sign_out">साइन आउट करें</string>
+    <string name="studio_sync_now">वॉल्ट अब सिंक करें</string>
+    <string name="studio_signed_in_as">साइन इन किया गया: %1$s</string>
+    <string name="studio_sync_status_idle">सिंक करने के लिए तैयार</string>
+    <string name="studio_sync_status_done">वॉल्ट सिंक्रनाइज़ हो गया</string>
+    <string name="studio_sync_unavailable">ऑफ़लाइन या फ़ायरबेस प्रमाणीकरण क्लाइंट असंयुक्त है</string>
+    <string name="studio_privacy_note">ऑडियो कड़ाई से डिवाइस पर इन-मेमोरी संसाधित किया जाता है और कभी भी कच्चे ऑडियो के रूप में अपलोड नहीं किया जाता है।</string>
+
+    <!-- Paywall Dialog / Sheet -->
+    <string name="paywall_title">CantorPitch प्रो अनलॉक करें</string>
+    <string name="paywall_subtitle">स्टूडियो-ग्रेड एआई फ्रेज निदान, ऑडिशन PDF डोजियर, असीमित क्लाउड वॉल्ट सिंक, और कस्टम टेम्परेमेंट।</string>
+    <string name="paywall_plan_monthly">मासिक स्टूडियो</string>
+    <string name="paywall_plan_yearly">वार्षिक कंजर्वेटरी (सर्वश्रेष्ठ मूल्य)</string>
+    <string name="paywall_plan_lifetime">आजीवन संरक्षक</string>
+    <string name="paywall_price_monthly_fallback">$4.99 / माह</string>
+    <string name="paywall_price_yearly_fallback">$29.99 / वर्ष</string>
+    <string name="paywall_price_lifetime_fallback">$54.99 एक बार</string>
+    <string name="paywall_subscribe_cta">प्लान के साथ जारी रखें</string>
+    <string name="paywall_billing_pending">Google Play में खरीद पुष्टिकरण लंबित है</string>
+    <string name="paywall_billing_unavailable">इस डिवाइस पर Google Play बिलिंग अनुपलब्ध है</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_confirm">पुष्टि करें</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_delete">हटाएं</string>
+    <string name="action_retry">पुनः प्रयास करें</string>
+    <string name="action_share">साझा करें</string>
+</resources>

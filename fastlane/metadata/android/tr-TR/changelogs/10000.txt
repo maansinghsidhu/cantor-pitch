@@ -1,0 +1,1 @@
+60 FPS piyano rulosu & vibrato telemetri HUD'u, oktav atlamasına dayanıklı YIN/pYIN takipçisi, C1-B7 Fach & passaggio haritalayıcısı, düşük gecikmeli referans dronu, Glance pratik serisi widget'ı ve isteğe bağlı Pro YZ ısınma koçu içeren CantorPitch: Vocal Pitch Lab'in ilk ticari sürümü.

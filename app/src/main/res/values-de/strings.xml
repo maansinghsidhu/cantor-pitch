@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CantorPitch</string>
+    <string name="app_subtitle">Gesangs-Tonhöhe &amp; Vibrato-Konservatorium</string>
+
+    <!-- Navigation -->
+    <string name="nav_pitch_lab">Tonhöhen-Labor</string>
+    <string name="nav_fach_range">Fach &amp; Umfang</string>
+    <string name="nav_takes_coach">Takes &amp; KI</string>
+    <string name="nav_studio">Studio</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_pitch_short">Tonhöhen-Lab</string>
+    <string name="shortcut_pitch_long">Live-Tonhöhen-Lab öffnen</string>
+    <string name="shortcut_range_short">Fach-Umfang</string>
+    <string name="shortcut_range_long">Gesangsumfang kalibrieren</string>
+    <string name="shortcut_coach_short">KI-Aufwärmen</string>
+    <string name="shortcut_coach_long">5-Minuten-KI-Gesangscoach</string>
+    <string name="widget_title">CantorPitch Serie</string>
+    <string name="widget_description">Übungsserie, Cent-Genauigkeit und Vibratorate auf einen Blick.</string>
+    <string name="widget_streak_days">%1$d-Tage-Serie</string>
+    <string name="widget_last_accuracy" formatted="false">%1$d%% tonrein</string>
+    <string name="widget_open_lab">Labor öffnen</string>
+
+    <!-- Pitch Lab Stage HUD -->
+    <string name="stage_mode_demo">Demo-Signal</string>
+    <string name="stage_mode_live_mic">Live-Mikrofon</string>
+    <string name="stage_mic_permission_needed">Mikrofonzugriff für Live-Gesangserfassung erforderlich</string>
+    <string name="stage_grant_mic">Mikrofon aktivieren</string>
+    <string name="stage_preset_label">Gesangsübung</string>
+    <string name="preset_belted_sustain">Belting A4 Halten</string>
+    <string name="preset_passaggio_glide">Passaggio-Glissando C4–G4</string>
+    <string name="preset_operatic_vibrato">Opern-Vibrato 5,8 Hz</string>
+    <string name="preset_scoop_onset">Ansatz-Scoop-Prüfung</string>
+    <string name="stage_canvas_description">Scroller-Notenrolle für Tonhöhenkontur und Vibrato-Telemetrie</string>
+    <string name="stage_cent_readout_fmt">%1$s Cent</string>
+    <string name="stage_hz_readout_fmt">%1$.1f Hz</string>
+    <string name="stage_vibrato_rate_label">Vibratorate</string>
+    <string name="stage_vibrato_extent_label">Vibratoausdehnung</string>
+    <string name="stage_stability_label">In-Band-Stabilität</string>
+    <string name="stage_tolerance_label">Menschliches Toleranzband</string>
+    <string name="stage_tolerance_value_fmt">±%1$d Cent</string>
+    <string name="stage_drone_title">Referenz-Drone</string>
+    <string name="stage_drone_start">Drone abspielen</string>
+    <string name="stage_drone_stop">Drone stoppen</string>
+    <string name="stage_drone_note_down">Zielnote einen Halbton tiefer</string>
+    <string name="stage_drone_note_up">Zielnote einen Halbton höher</string>
+    <string name="stage_save_take">Take speichern</string>
+    <string name="stage_reset_contour">Band löschen</string>
+    <string name="stage_take_saved_toast">Take im Konservatorium-Tresor gespeichert</string>
+    <string name="stage_status_locked">Tonrein</string>
+    <string name="stage_status_sharp">Zu hoch</string>
+    <string name="stage_status_flat">Zu tief</string>
+    <string name="stage_status_listening">Lausche</string>
+    <string name="stage_transposition_label">Tonart-Transposition</string>
+    <string name="stage_transposition_fmt">%1$s Halbtöne</string>
+
+    <!-- Fach & Vocal Range Mapper -->
+    <string name="range_title">Tessitur &amp; Fach-Mapper</string>
+    <string name="range_subtitle">Kalibrieren Sie Ihren gesamten Stimmumfang von C1 bis B7 und bestimmen Sie Ihre Passaggio-Übergänge.</string>
+    <string name="range_lowest_note">Tiefster gesungener Ton</string>
+    <string name="range_highest_note">Höchster gesungener Ton</string>
+    <string name="range_comfort_center">Komfort-Tessitur</string>
+    <string name="range_detected_fach">Klassifiziertes Fach</string>
+    <string name="range_passaggio_zones">Passaggio-Brücken</string>
+    <string name="range_passaggio_fmt">Primo %1$s · Secondo %2$s</string>
+    <string name="range_span_semitones_fmt">%1$d Halbtöne (%2$.1f Oktaven)</string>
+    <string name="range_capture_lowest">Aktuellen als tiefsten Ton festlegen</string>
+    <string name="range_capture_highest">Aktuellen als höchsten Ton festlegen</string>
+    <string name="range_play_boundary_drone">Grenzton anhören</string>
+    <string name="range_save_profile">Stimmprofil speichern</string>
+    <string name="range_export_summary">Textzusammenfassung exportieren</string>
+    <string name="range_profile_saved">Stimmprofil aktualisiert</string>
+    <string name="range_decrement_note">Ton um einen Halbton senken</string>
+    <string name="range_increment_note">Ton um einen Halbton erhöhen</string>
+    <string name="range_voice_preset_apply">Referenz-Fach laden</string>
+
+    <!-- Takes Vault & AI Coach -->
+    <string name="vault_title">Takes-Tresor &amp; KI-Coach</string>
+    <string name="vault_empty_title">Noch keine Gesangstakes aufgenommen</string>
+    <string name="vault_empty_body">Sing eine Phrase im Tonhöhen-Lab und tippe auf „Take speichern“, um Cent-Stabilität und Vibrato-Regelmäßigkeit zu verfolgen.</string>
+    <string name="vault_empty_cta">Zum Tonhöhen-Lab</string>
+    <string name="vault_trend_title">Vibrato-Regelmäßigkeit &amp; Intonations-Trend</string>
+    <string name="vault_export_csv">CSV exportieren</string>
+    <string name="vault_export_json">JSON exportieren</string>
+    <string name="vault_import_json">Backup importieren</string>
+    <string name="vault_export_pdf">Vortrags-PDF-Dossier</string>
+    <string name="vault_delete_take">Take löschen</string>
+    <string name="vault_delete_confirm_title">Gesangstake löschen?</string>
+    <string name="vault_delete_confirm_body">Take %1$s aus Ihrem lokalen Übungstresor entfernen?</string>
+    <string name="vault_ai_coach_title">KI-Gesangsphasen-Coach</string>
+    <string name="vault_ai_coach_subtitle">Diagnostiziert Tonhöhen-Scoops, Passaggio-Brüche und Vibrato-Wackeln mit einer gezielten 5-Minuten-Übung.</string>
+    <string name="vault_ai_analyze_cta">5-Min.-Aufwärmen generieren</string>
+    <string name="vault_ai_analyzing">Analysiere Cent-Kontur &amp; Vibrato…</string>
+    <string name="vault_ai_error_retry">Diagnose wiederholen</string>
+    <string name="vault_ai_pro_badge">Pro KI-Coach</string>
+    <string name="vault_ai_preview_note">Offline/Vorschau-Diagnose-Engine aktiv</string>
+    <string name="vault_import_success">%1$d Takes sicher importiert</string>
+    <string name="vault_import_error">Backup-Datei ungültig oder Größenlimit überschritten</string>
+    <string name="vault_export_ready">Export vorbereitet: %1$s</string>
+
+    <!-- Studio Settings, Auth, Sync & Play Billing -->
+    <string name="studio_title">Konservatorium-Studio</string>
+    <string name="studio_tuning_section">Akustische Kalibrierung</string>
+    <string name="studio_reference_a4">Konzertton-Referenz</string>
+    <string name="studio_temperament">Skalentemperierung</string>
+    <string name="temperament_equal">Gleichschwebend (12-TET)</string>
+    <string name="temperament_just">Reine Stimmung</string>
+    <string name="temperament_pythagorean">Pythagoreisch</string>
+    <string name="studio_appearance_section">Konservatorium-Erscheinungsbild</string>
+    <string name="studio_theme_mode">Design-Modus</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="studio_dynamic_color">Material You Dynamische Farbe</string>
+    <string name="studio_dynamic_color_desc">Hintergrund-Farbpalette auf Velvet Stage Messing-Token anwenden</string>
+    <string name="studio_pro_card_title">CantorPitch Pro Konservatorium</string>
+    <string name="studio_pro_active">Pro freigeschaltet</string>
+    <string name="studio_pro_free">Kostenlose Konservatoriums-Stufe</string>
+    <string name="studio_upgrade_cta">Pro-Pläne erkunden</string>
+    <string name="studio_restore_purchases">Käufe wiederherstellen</string>
+    <string name="studio_pro_preview_toggle">Debug- / QA-Pro-Vorschau</string>
+    <string name="studio_pro_preview_desc">Pro-Berechtigungen lokal für Offline-QA-Prüfung simulieren</string>
+    <string name="studio_cloud_section">Optionale Cloud-Tresor-Synchronisierung</string>
+    <string name="studio_cloud_desc" formatted="false">Mit Google anmelden, um Stimmprofile, Takes und KI-Übungen geräteübergreifend zu synchronisieren. Das Kern-Tonhöhen-Lab funktioniert zu 100% offline.</string>
+    <string name="studio_sign_in_google">Mit Google anmelden</string>
+    <string name="studio_sign_out">Abmelden</string>
+    <string name="studio_sync_now">Tresor jetzt synchronisieren</string>
+    <string name="studio_signed_in_as">Angemeldet als: %1$s</string>
+    <string name="studio_sync_status_idle">Bereit zum Synchronisieren</string>
+    <string name="studio_sync_status_done">Tresor synchronisiert</string>
+    <string name="studio_sync_unavailable">Offline oder Firebase-Auth-Client nicht konfiguriert</string>
+    <string name="studio_privacy_note">Audio wird streng im Arbeitsspeicher auf dem Gerät verarbeitet und niemals als Rohaudio hochgeladen.</string>
+
+    <!-- Paywall Dialog / Sheet -->
+    <string name="paywall_title">CantorPitch Pro freischalten</string>
+    <string name="paywall_subtitle">KI-Phasendiagnostik in Studioqualität, Vortrags-PDF-Dossiers, unbegrenzte Cloud-Tresor-Synchronisierung und benutzerdefinierte Temperierungen.</string>
+    <string name="paywall_plan_monthly">Monatliches Studio</string>
+    <string name="paywall_plan_yearly">Jährliches Konservatorium (Bestes Angebot)</string>
+    <string name="paywall_plan_lifetime">Lebenslanger Förderer</string>
+    <string name="paywall_price_monthly_fallback">4,99 $ / Monat</string>
+    <string name="paywall_price_yearly_fallback">29,99 $ / Jahr</string>
+    <string name="paywall_price_lifetime_fallback">54,99 $ einmalig</string>
+    <string name="paywall_subscribe_cta">Mit Plan fortfahren</string>
+    <string name="paywall_billing_pending">Kauf wartet auf Bestätigung in Google Play</string>
+    <string name="paywall_billing_unavailable">Google Play Billing auf diesem Gerät nicht verfügbar</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_confirm">Bestätigen</string>
+    <string name="action_close">Schließen</string>
+    <string name="action_delete">Löschen</string>
+    <string name="action_retry">Wiederholen</string>
+    <string name="action_share">Teilen</string>
+</resources>

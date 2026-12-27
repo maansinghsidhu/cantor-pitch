@@ -1,0 +1,1 @@
+Monitor de afinación vocal en vivo, analizador de vibrato y rango Fach. Offline.

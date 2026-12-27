@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CantorPitch</string>
+    <string name="app_subtitle">Conservatorio de Afinación y Vibrato Vocal</string>
+
+    <!-- Navigation -->
+    <string name="nav_pitch_lab">Laboratorio</string>
+    <string name="nav_fach_range">Rango y Fach</string>
+    <string name="nav_takes_coach">Grabaciones y IA</string>
+    <string name="nav_studio">Estudio</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_pitch_short">Laboratorio</string>
+    <string name="shortcut_pitch_long">Abrir Laboratorio en Vivo</string>
+    <string name="shortcut_range_short">Rango Vocal</string>
+    <string name="shortcut_range_long">Calibrar Rango Vocal</string>
+    <string name="shortcut_coach_short">Calentamiento IA</string>
+    <string name="shortcut_coach_long">Entrenador Vocal IA de 5 Minutos</string>
+    <string name="widget_title">Racha en CantorPitch</string>
+    <string name="widget_description">Racha de práctica, precisión en centavos y tasa de vibrato de un vistazo.</string>
+    <string name="widget_streak_days">Racha de %1$d días</string>
+    <string name="widget_last_accuracy" formatted="false">%1$d%% afinado</string>
+    <string name="widget_open_lab">Abrir Lab</string>
+
+    <!-- Pitch Lab Stage HUD -->
+    <string name="stage_mode_demo">Señal Demo</string>
+    <string name="stage_mode_live_mic">Micrófono</string>
+    <string name="stage_mic_permission_needed">Se necesita acceso al micrófono para capturar la voz en vivo</string>
+    <string name="stage_grant_mic">Activar Micrófono</string>
+    <string name="stage_preset_label">Ejercicio Vocal</string>
+    <string name="preset_belted_sustain">Sostenido A4 en Voz de Pecho</string>
+    <string name="preset_passaggio_glide">Glisando en Passaggio C4–G4</string>
+    <string name="preset_operatic_vibrato">Vibrato Operístico 5.8 Hz</string>
+    <string name="preset_scoop_onset">Verificación de Ataque y Scoop</string>
+    <string name="stage_canvas_description">Lienzo desplazable de contorno de afinación en rollo de piano y telemetría de vibrato</string>
+    <string name="stage_cent_readout_fmt">%1$s centavos</string>
+    <string name="stage_hz_readout_fmt">%1$.1f Hz</string>
+    <string name="stage_vibrato_rate_label">Frecuencia de Vibrato</string>
+    <string name="stage_vibrato_extent_label">Amplitud de Vibrato</string>
+    <string name="stage_stability_label">Estabilidad en Banda</string>
+    <string name="stage_tolerance_label">Margen de Tolerancia del Oído Humano</string>
+    <string name="stage_tolerance_value_fmt">±%1$d centavos</string>
+    <string name="stage_drone_title">Zumbido de Referencia</string>
+    <string name="stage_drone_start">Reproducir Zumbido</string>
+    <string name="stage_drone_stop">Detener Zumbido</string>
+    <string name="stage_drone_note_down">Bajar nota objetivo</string>
+    <string name="stage_drone_note_up">Subir nota objetivo</string>
+    <string name="stage_save_take">Guardar Toma</string>
+    <string name="stage_reset_contour">Limpiar Cinta</string>
+    <string name="stage_take_saved_toast">Toma guardada en el Conservatorio</string>
+    <string name="stage_status_locked">Afinado</string>
+    <string name="stage_status_sharp">Sostenido</string>
+    <string name="stage_status_flat">Bemol</string>
+    <string name="stage_status_listening">Escuchando</string>
+    <string name="stage_transposition_label">Transposición de Tonalidad</string>
+    <string name="stage_transposition_fmt">%1$s semitonos</string>
+
+    <!-- Fach & Vocal Range Mapper -->
+    <string name="range_title">Mapeador de Tessitura y Fach</string>
+    <string name="range_subtitle">Calibra todo tu espectro vocal desde C1 hasta B7 y mapea tus transiciones de passaggio.</string>
+    <string name="range_lowest_note">Nota Más Baja Cantada</string>
+    <string name="range_highest_note">Nota Más Alta Cantada</string>
+    <string name="range_comfort_center">Tessitura Cómoda</string>
+    <string name="range_detected_fach">Fach Clasificado</string>
+    <string name="range_passaggio_zones">Puentes de Passaggio</string>
+    <string name="range_passaggio_fmt">Primo %1$s · Secondo %2$s</string>
+    <string name="range_span_semitones_fmt">%1$d semitonos (%2$.1f octavas)</string>
+    <string name="range_capture_lowest">Fijar Actual como Grave</string>
+    <string name="range_capture_highest">Fijar Actual como Agudo</string>
+    <string name="range_play_boundary_drone">Escuchar Nota Límite</string>
+    <string name="range_save_profile">Guardar Perfil Vocal</string>
+    <string name="range_export_summary">Exportar Resumen en Texto</string>
+    <string name="range_profile_saved">Perfil vocal actualizado</string>
+    <string name="range_decrement_note">Bajar nota un semitono</string>
+    <string name="range_increment_note">Subir nota un semitono</string>
+    <string name="range_voice_preset_apply">Cargar Fach de Referencia</string>
+
+    <!-- Takes Vault & AI Coach -->
+    <string name="vault_title">Bóveda de Tomas y Coach IA</string>
+    <string name="vault_empty_title">Aún no hay tomas vocales registradas</string>
+    <string name="vault_empty_body">Interpreta una frase en el Laboratorio y toca Guardar Toma para seguir tu estabilidad en centavos y regularidad de vibrato.</string>
+    <string name="vault_empty_cta">Ir al Laboratorio</string>
+    <string name="vault_trend_title">Tendencia de Regularidad de Vibrato e Entonación</string>
+    <string name="vault_export_csv">Exportar CSV</string>
+    <string name="vault_export_json">Exportar JSON</string>
+    <string name="vault_import_json">Importar Respaldo</string>
+    <string name="vault_export_pdf">Dossier PDF de Audición</string>
+    <string name="vault_delete_take">Eliminar toma</string>
+    <string name="vault_delete_confirm_title">¿Eliminar Toma Vocal?</string>
+    <string name="vault_delete_confirm_body">¿Eliminar la toma %1$s de tu bóveda de práctica local?</string>
+    <string name="vault_ai_coach_title">Entrenador Vocal de Frases con IA</string>
+    <string name="vault_ai_coach_subtitle">Diagnostica ataques con scooping, quiebres de passaggio y oscilaciones de vibrato con un ejercicio dirigido de 5 minutos.</string>
+    <string name="vault_ai_analyze_cta">Generar Calentamiento de 5 Min</string>
+    <string name="vault_ai_analyzing">Analizando contorno de centavos y vibrato…</string>
+    <string name="vault_ai_error_retry">Reintentar Diagnóstico</string>
+    <string name="vault_ai_pro_badge">Coach IA Pro</string>
+    <string name="vault_ai_preview_note">Motor de diagnóstico offline/preview activo</string>
+    <string name="vault_import_success">%1$d tomas importadas con éxito</string>
+    <string name="vault_import_error">Archivo de respaldo inválido o excede el límite de tamaño</string>
+    <string name="vault_export_ready">Exportación preparada: %1$s</string>
+
+    <!-- Studio Settings, Auth, Sync & Play Billing -->
+    <string name="studio_title">Estudio del Conservatorio</string>
+    <string name="studio_tuning_section">Calibración Acústica</string>
+    <string name="studio_reference_a4">Referencia de Afinación A4</string>
+    <string name="studio_temperament">Temperamento de Escala</string>
+    <string name="temperament_equal">Igual (12-TET)</string>
+    <string name="temperament_just">Justo (Pura)</string>
+    <string name="temperament_pythagorean">Pitagórico</string>
+    <string name="studio_appearance_section">Apariencia del Conservatorio</string>
+    <string name="studio_theme_mode">Modo de Tema</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="studio_dynamic_color">Color Dinámico Material You</string>
+    <string name="studio_dynamic_color_desc">Combinar paleta del fondo con los tonos metálicos del Escenario Velvet</string>
+    <string name="studio_pro_card_title">CantorPitch Pro Conservatorio</string>
+    <string name="studio_pro_active">Pro Desbloqueado</string>
+    <string name="studio_pro_free">Nivel Conservatorio Gratuito</string>
+    <string name="studio_upgrade_cta">Explorar Planes Pro</string>
+    <string name="studio_restore_purchases">Restaurar Compras</string>
+    <string name="studio_pro_preview_toggle">Depurar / Vista Previa Pro</string>
+    <string name="studio_pro_preview_desc">Simular derechos Pro localmente para verificación QA sin conexión</string>
+    <string name="studio_cloud_section">Sincronización Opcional en la Nube</string>
+    <string name="studio_cloud_desc" formatted="false">Inicia sesión con Google para sincronizar perfiles vocales, tomas y ejercicios de IA entre dispositivos. El laboratorio funciona 100% offline.</string>
+    <string name="studio_sign_in_google">Iniciar Sesión con Google</string>
+    <string name="studio_sign_out">Cerrar Sesión</string>
+    <string name="studio_sync_now">Sincronizar Bóveda Ahora</string>
+    <string name="studio_signed_in_as">Sesión iniciada: %1$s</string>
+    <string name="studio_sync_status_idle">Listo para sincronizar</string>
+    <string name="studio_sync_status_done">Bóveda sincronizada</string>
+    <string name="studio_sync_unavailable">Sin conexión o cliente de autenticación Firebase sin configurar</string>
+    <string name="studio_privacy_note">El audio se procesa estrictamente en la memoria del dispositivo y nunca se sube como audio sin procesar.</string>
+
+    <!-- Paywall Dialog / Sheet -->
+    <string name="paywall_title">Desbloquear CantorPitch Pro</string>
+    <string name="paywall_subtitle">Diagnósticos de frases con IA de nivel de estudio, dossiers PDF de audición, sincronización ilimitada en la nube y temperamentos personalizados.</string>
+    <string name="paywall_plan_monthly">Estudio Mensual</string>
+    <string name="paywall_plan_yearly">Conservatorio Anual (Mejor Valor)</string>
+    <string name="paywall_plan_lifetime">Mecenas Vitalicio</string>
+    <string name="paywall_price_monthly_fallback">$4.99 / mes</string>
+    <string name="paywall_price_yearly_fallback">$29.99 / año</string>
+    <string name="paywall_price_lifetime_fallback">$54.99 pago único</string>
+    <string name="paywall_subscribe_cta">Continuar con el Plan</string>
+    <string name="paywall_billing_pending">Compra pendiente de confirmación en Google Play</string>
+    <string name="paywall_billing_unavailable">Facturación de Google Play no disponible en este dispositivo</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_confirm">Confirmar</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_retry">Reintentar</string>
+    <string name="action_share">Compartir</string>
+</resources>

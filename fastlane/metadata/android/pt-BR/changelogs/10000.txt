@@ -1,0 +1,1 @@
+Lançamento inicial do CantorPitch com HUD de piano-roll a 60 FPS e telemetria de vibrato, rastreador YIN/pYIN resistente a oitavas, mapeador Fach C1-B7, zumbido de referência e coach vocal Pro com IA.

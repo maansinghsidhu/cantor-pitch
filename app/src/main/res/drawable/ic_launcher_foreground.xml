@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Brass Tuning Fork -->
+    <path
+        android:fillColor="#E3B857"
+        android:pathData="M43,27h5v24c0,4.2 3.2,7 6,7s6,-2.8 6,-7V27h5v24c0,6.8 -4.4,11.3 -8.5,12.5V80h-5V63.5C47.4,62.3 43,57.8 43,51V27Z" />
+    <!-- Velvet Crimson Vibrato Pitch Ribbon -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M24,54C31,42 37,42 43,54C49,66 55,66 61,54C67,42 73,42 79,54C82,60 84,57 86,54"
+        android:strokeWidth="4.2"
+        android:strokeColor="#C84B5A"
+        android:strokeLineCap="round" />
+    <!-- Cobalt Center Resonance Dot -->
+    <path
+        android:fillColor="#4B7BEC"
+        android:pathData="M54,48a4,4 0 1,0 0,8a4,4 0 1,0 0,-8Z" />
+</vector>

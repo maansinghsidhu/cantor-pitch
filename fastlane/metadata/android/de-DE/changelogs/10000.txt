@@ -1,0 +1,1 @@
+Erste kommerzielle Veröffentlichung von CantorPitch: Vocal Pitch Lab mit 60-FPS-Notenrollen- & Vibrato-Telemetrie-HUD, oktavsprungresistentem YIN/pYIN-Tracker, C1-B7 Fach- & Passaggio-Mapper, latenzarmem Referenz-Drone, Glance-Übungsserien-Widget und optionalem Pro-KI-Aufwärmcoach.
