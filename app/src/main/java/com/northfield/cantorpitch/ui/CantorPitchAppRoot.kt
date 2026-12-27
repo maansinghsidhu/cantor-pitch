@@ -37,6 +37,7 @@ import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.northfield.cantorpitch.R
+import com.northfield.cantorpitch.data.export.ExportResult
 import com.northfield.cantorpitch.ui.components.PaywallBottomSheet
 import com.northfield.cantorpitch.ui.screens.FachRangeScreen
 import com.northfield.cantorpitch.ui.screens.PitchLabScreen
@@ -70,53 +71,16 @@ fun CantorPitchAppRoot(
     val importBackupLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument(),
     ) { uri ->
-        if (uri != null) {
-            viewModel.importBackupUri(uri)
-        }
+        if (uri != null) viewModel.importBackupUri(uri)
     }
 
-    val banner = uiState.bannerMessage
-    val savedTakeMsg = stringResource(R.string.stage_take_saved_toast)
-    val savedProfileMsg = stringResource(R.string.range_profile_saved)
-    val importErrorMsg = stringResource(R.string.vault_import_error)
-    LaunchedEffect(banner) {
-        if (banner != null) {
-            val text = when {
-                banner == "take_saved" -> savedTakeMsg
-                banner == "profile_saved" -> savedProfileMsg
-                banner == "import_error" -> importErrorMsg
-                banner.startsWith("import_ok:") -> {
-                    val count = banner.substringAfter("import_ok:").toIntOrNull() ?: 0
-                    context.getString(R.string.vault_import_success, count)
-                }
-                else -> banner
-            }
-            snackbarHostState.showSnackbar(text)
-            viewModel.clearBanner()
-        }
-    }
-
-    val pendingExport = uiState.pendingExport
-    LaunchedEffect(pendingExport) {
-        if (pendingExport != null) {
-            if (pendingExport.contentUri != null) {
-                val shareIntent = Intent(Intent.ACTION_SEND).apply {
-                    type = pendingExport.mimeType
-                    putExtra(Intent.EXTRA_STREAM, pendingExport.contentUri)
-                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                }
-                runCatching {
-                    context.startActivity(
-                        Intent.createChooser(shareIntent, context.getString(R.string.action_share)),
-                    )
-                }
-            }
-            snackbarHostState.showSnackbar(
-                context.getString(R.string.vault_export_ready, pendingExport.fileName),
-            )
-            viewModel.consumePendingExport()
-        }
-    }
+    AppEffectsHost(
+        banner = uiState.bannerMessage,
+        pendingExport = uiState.pendingExport,
+        snackbarHostState = snackbarHostState,
+        onClearBanner = viewModel::clearBanner,
+        onConsumeExport = viewModel::consumePendingExport,
+    )
 
     CantorPitchTheme(
         themePreference = uiState.prefs.themePreference,
@@ -134,73 +98,25 @@ fun CantorPitchAppRoot(
                 )
             },
         ) { innerPadding ->
-            Box(
+            ConservatoryScreenContent(
+                uiState = uiState,
+                hasMicPermission = hasMicPermission,
+                viewModel = viewModel,
+                activity = activity,
+                onRequestMic = {
+                    if (hasMicPermission) {
+                        viewModel.enableLiveMic(true)
+                    } else {
+                        micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                    }
+                },
+                onImportBackup = {
+                    importBackupLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
+                },
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(bottom = innerPadding.calculateBottomPadding()),
-            ) {
-                when (uiState.activeTab) {
-                    ConservatoryTab.STAGE -> PitchLabScreen(
-                        uiState = uiState,
-                        hasMicPermission = hasMicPermission,
-                        onRequestMicPermission = {
-                            if (hasMicPermission) {
-                                viewModel.enableLiveMic(true)
-                            } else {
-                                micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
-                            }
-                        },
-                        onSwitchToDemo = viewModel::switchToDemoSignal,
-                        onSelectPreset = viewModel::selectExercisePreset,
-                        onToleranceChange = viewModel::setToleranceCents,
-                        onStepDrone = viewModel::stepDroneNote,
-                        onToggleDrone = { viewModel.toggleDrone() },
-                        onSaveTake = viewModel::saveCurrentTake,
-                        onClearContour = viewModel::clearContourRibbon,
-                        onOpenPaywall = viewModel::openPaywall,
-                    )
-                    ConservatoryTab.RANGE -> FachRangeScreen(
-                        range = uiState.range,
-                        onStepLow = { delta -> viewModel.updateRangeBounds(lowDelta = delta) },
-                        onStepHigh = { delta -> viewModel.updateRangeBounds(highDelta = delta) },
-                        onCaptureLow = viewModel::captureCurrentPitchAsLow,
-                        onCaptureHigh = viewModel::captureCurrentPitchAsHigh,
-                        onApplyFachPreset = viewModel::applyFachPreset,
-                        onPlayBoundaryDrone = { midi -> viewModel.toggleDrone(midi) },
-                        onSaveProfile = viewModel::saveVocalProfile,
-                        onExportSummary = viewModel::exportRangeTextSummary,
-                    )
-                    ConservatoryTab.VAULT -> TakesVaultScreen(
-                        takes = uiState.takes,
-                        isProUnlocked = uiState.billing.isProUnlocked,
-                        aiCoach = uiState.aiCoach,
-                        onGenerateAiCoach = viewModel::runAiCoachDiagnostic,
-                        onDeleteTake = viewModel::deleteTake,
-                        onExportCsv = viewModel::exportCsv,
-                        onExportJson = viewModel::exportJsonBackup,
-                        onImportJson = {
-                            importBackupLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
-                        },
-                        onExportPdf = viewModel::exportPdfDossier,
-                        onGoToStage = { viewModel.selectTab(ConservatoryTab.STAGE) },
-                    )
-                    ConservatoryTab.STUDIO -> StudioSettingsScreen(
-                        uiState = uiState,
-                        onSetA4Reference = viewModel::setA4Reference,
-                        onSetTemperament = viewModel::setTemperament,
-                        onSetTransposition = viewModel::setTranspositionSemitones,
-                        onSetThemePreference = viewModel::setThemePreference,
-                        onSetDynamicColor = viewModel::setDynamicColorEnabled,
-                        onOpenPaywall = viewModel::openPaywall,
-                        onRestorePurchases = viewModel::restorePurchases,
-                        onToggleDebugProPreview = viewModel::setDebugProPreview,
-                        onSignInGoogle = { viewModel.signInWithGoogle(activity) },
-                        onSignOutGoogle = viewModel::signOutGoogle,
-                        onSyncVault = viewModel::syncCloudVault,
-                    )
-                }
-            }
-
+            )
             if (uiState.showPaywallSheet) {
                 PaywallBottomSheet(
                     billing = uiState.billing,
@@ -209,6 +125,124 @@ fun CantorPitchAppRoot(
                     onDismiss = viewModel::dismissPaywall,
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun AppEffectsHost(
+    banner: String?,
+    pendingExport: ExportResult?,
+    snackbarHostState: SnackbarHostState,
+    onClearBanner: () -> Unit,
+    onConsumeExport: () -> Unit,
+) {
+    val context = LocalContext.current
+    val savedTakeMsg = stringResource(R.string.stage_take_saved_toast)
+    val savedProfileMsg = stringResource(R.string.range_profile_saved)
+    val importErrorMsg = stringResource(R.string.vault_import_error)
+
+    LaunchedEffect(banner) {
+        if (banner != null) {
+            val text = when {
+                banner == "take_saved" -> savedTakeMsg
+                banner == "profile_saved" -> savedProfileMsg
+                banner == "import_error" -> importErrorMsg
+                banner.startsWith("import_ok:") -> {
+                    val count = banner.substringAfter("import_ok:").toIntOrNull() ?: 0
+                    context.getString(R.string.vault_import_success, count)
+                }
+                else -> banner
+            }
+            snackbarHostState.showSnackbar(text)
+            onClearBanner()
+        }
+    }
+
+    LaunchedEffect(pendingExport) {
+        if (pendingExport != null) {
+            if (pendingExport.contentUri != null) {
+                val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                    type = pendingExport.mimeType
+                    putExtra(Intent.EXTRA_STREAM, pendingExport.contentUri)
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+                runCatching {
+                    context.startActivity(
+                        Intent.createChooser(shareIntent, context.getString(R.string.action_share)),
+                    )
+                }
+            }
+            snackbarHostState.showSnackbar(
+                context.getString(R.string.vault_export_ready, pendingExport.fileName),
+            )
+            onConsumeExport()
+        }
+    }
+}
+
+@Composable
+private fun ConservatoryScreenContent(
+    uiState: CantorUiState,
+    hasMicPermission: Boolean,
+    viewModel: CantorPitchViewModel,
+    activity: Activity?,
+    onRequestMic: () -> Unit,
+    onImportBackup: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Box(modifier = modifier) {
+        when (uiState.activeTab) {
+            ConservatoryTab.STAGE -> PitchLabScreen(
+                uiState = uiState,
+                hasMicPermission = hasMicPermission,
+                onRequestMicPermission = onRequestMic,
+                onSwitchToDemo = viewModel::switchToDemoSignal,
+                onSelectPreset = viewModel::selectExercisePreset,
+                onToleranceChange = { viewModel.updateStudioSetting(StudioSetting.Tolerance(it)) },
+                onStepDrone = viewModel::stepDroneNote,
+                onToggleDrone = { viewModel.toggleDrone() },
+                onSaveTake = viewModel::saveCurrentTake,
+                onClearContour = viewModel::clearContourRibbon,
+                onOpenPaywall = viewModel::openPaywall,
+            )
+            ConservatoryTab.RANGE -> FachRangeScreen(
+                range = uiState.range,
+                onStepLow = { delta -> viewModel.updateRangeBounds(lowDelta = delta) },
+                onStepHigh = { delta -> viewModel.updateRangeBounds(highDelta = delta) },
+                onCaptureLow = viewModel::captureCurrentPitchAsLow,
+                onCaptureHigh = viewModel::captureCurrentPitchAsHigh,
+                onApplyFachPreset = viewModel::applyFachPreset,
+                onPlayBoundaryDrone = { midi -> viewModel.toggleDrone(midi) },
+                onSaveProfile = viewModel::saveVocalProfile,
+                onExportSummary = { viewModel.exportVault(ExportFormat.RANGE_TEXT) },
+            )
+            ConservatoryTab.VAULT -> TakesVaultScreen(
+                takes = uiState.takes,
+                isProUnlocked = uiState.billing.isProUnlocked,
+                aiCoach = uiState.aiCoach,
+                onGenerateAiCoach = viewModel::runAiCoachDiagnostic,
+                onDeleteTake = viewModel::deleteTake,
+                onExportCsv = { viewModel.exportVault(ExportFormat.CSV) },
+                onExportJson = { viewModel.exportVault(ExportFormat.JSON) },
+                onImportJson = onImportBackup,
+                onExportPdf = { viewModel.exportVault(ExportFormat.PDF_DOSSIER) },
+                onGoToStage = { viewModel.selectTab(ConservatoryTab.STAGE) },
+            )
+            ConservatoryTab.STUDIO -> StudioSettingsScreen(
+                uiState = uiState,
+                onSetA4Reference = { viewModel.updateStudioSetting(StudioSetting.A4Reference(it)) },
+                onSetTemperament = { viewModel.updateStudioSetting(StudioSetting.Temperament(it)) },
+                onSetTransposition = { viewModel.updateStudioSetting(StudioSetting.Transposition(it)) },
+                onSetThemePreference = { viewModel.updateStudioSetting(StudioSetting.Theme(it)) },
+                onSetDynamicColor = { viewModel.updateStudioSetting(StudioSetting.DynamicColor(it)) },
+                onOpenPaywall = viewModel::openPaywall,
+                onRestorePurchases = viewModel::restorePurchases,
+                onToggleDebugProPreview = { viewModel.updateStudioSetting(StudioSetting.DebugProPreview(it)) },
+                onSignInGoogle = { viewModel.signInWithGoogle(activity) },
+                onSignOutGoogle = viewModel::signOutGoogle,
+                onSyncVault = viewModel::syncCloudVault,
+            )
         }
     }
 }

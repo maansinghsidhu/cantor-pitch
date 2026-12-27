@@ -182,7 +182,7 @@ class CloudVaultRepository(
         runCatching {
             if (FirebaseApp.getApps(appContext).isEmpty()) return null
             FirebaseAuth.getInstance().apply {
-                tenantId = BuildConfig.FIREBASE_TENANT_ID
+                setTenantId(BuildConfig.FIREBASE_TENANT_ID)
             }
         }.getOrNull()
 

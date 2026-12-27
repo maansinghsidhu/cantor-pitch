@@ -14,18 +14,32 @@ class YinPitchTracker(
     private val threshold: Double = 0.16,
 ) {
     fun detectPitch(samples: FloatArray): YinEstimate? {
-        if (samples.size < 256) return null
-        val rms = computeRms(samples)
-        if (rms < 0.008) return null
+        if (samples.size < 256 || computeRms(samples) < 0.008) return null
 
         val maxLag = min(samples.size / 2, (sampleRateHz / minFrequencyHz).toInt())
         val minLag = max(4, (sampleRateHz / maxFrequencyHz).toInt())
         if (maxLag <= minLag + 2) return null
 
+        val cmnd = buildCmndArray(samples, maxLag)
+        val candidateLag = pickBestLag(cmnd, minLag, maxLag) ?: return null
+        val refinedLag = parabolicRefine(cmnd, candidateLag)
+        val octaveCheckedLag = suppressOctaveJump(samples, cmnd, refinedLag, minLag, maxLag)
+        val freq = sampleRateHz / octaveCheckedLag
+        return if (freq in minFrequencyHz..maxFrequencyHz) {
+            val confidence = (1.0 - cmnd[candidateLag]).coerceIn(0.0, 1.0)
+            YinEstimate(frequencyHz = freq, confidence = confidence)
+        } else {
+            null
+        }
+    }
+
+    private fun buildCmndArray(
+        samples: FloatArray,
+        maxLag: Int,
+    ): DoubleArray {
         val diff = DoubleArray(maxLag + 1)
         val cmnd = DoubleArray(maxLag + 1)
         cmnd[0] = 1.0
-
         var runningSum = 0.0
         for (tau in 1..maxLag) {
             var sum = 0.0
@@ -38,15 +52,7 @@ class YinPitchTracker(
             runningSum += sum
             cmnd[tau] = if (runningSum > 0.0) diff[tau] * tau / runningSum else 1.0
         }
-
-        val candidateLag = pickBestLag(cmnd, minLag, maxLag) ?: return null
-        val refinedLag = parabolicRefine(cmnd, candidateLag)
-        val octaveCheckedLag = suppressOctaveJump(samples, cmnd, refinedLag, minLag, maxLag)
-        val freq = sampleRateHz / octaveCheckedLag
-        if (freq !in minFrequencyHz..maxFrequencyHz) return null
-
-        val confidence = (1.0 - cmnd[candidateLag]).coerceIn(0.0, 1.0)
-        return YinEstimate(frequencyHz = freq, confidence = confidence)
+        return cmnd
     }
 
     private fun pickBestLag(

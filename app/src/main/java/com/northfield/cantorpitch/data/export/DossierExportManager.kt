@@ -95,7 +95,8 @@ class DossierExportManager(
             )
             y += 18f
             canvas.drawText(
-                "Passaggio: Primo ${analysis.primoPassaggioNote} · Secondo ${analysis.secondoPassaggioNote} · A4 = ${a4Hz.toInt()} Hz",
+                "Passaggio: Primo ${analysis.primoPassaggioNote} · " +
+                    "Secondo ${analysis.secondoPassaggioNote} · A4 = ${a4Hz.toInt()} Hz",
                 42f,
                 y,
                 bodyPaint,

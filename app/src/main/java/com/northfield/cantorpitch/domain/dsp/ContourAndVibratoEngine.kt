@@ -7,6 +7,7 @@ import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.hypot
+import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.math.sqrt
 
@@ -32,7 +33,10 @@ object ContourAndVibratoEngine {
         return rawCents.indices.map { idx ->
             when {
                 idx < 2 -> rawCents.subList(0, minOf(3, rawCents.size)).average()
-                idx > rawCents.lastIndex - 2 -> rawCents.subList(maxOf(0, rawCents.lastIndex - 2), rawCents.size).average()
+                idx > rawCents.lastIndex - 2 -> {
+                    val start = maxOf(0, rawCents.lastIndex - 2)
+                    rawCents.subList(start, rawCents.size).average()
+                }
                 else -> {
                     var acc = 0.0
                     for (k in -2..2) {
@@ -94,16 +98,9 @@ object ContourAndVibratoEngine {
         )
     }
 
-    fun synthesizeExerciseFrame(
-        preset: VocalExercisePreset,
-        elapsedSec: Double,
-        a4Hz: Double,
-        temperament: ScaleTemperament,
-        transpositionSemitones: Int,
-        sampleCount: Int = 1024,
-        sampleRateHz: Int = 48_000,
-    ): FloatArray {
-        val phrasePos = elapsedSec % 6.0
+    fun synthesizeExerciseFrame(config: ExerciseSignalConfig): FloatArray {
+        val preset = config.preset
+        val phrasePos = config.elapsedSec % 6.0
         val glideSemis = when (preset) {
             VocalExercisePreset.PASSAGGIO_GLIDE -> ((phrasePos / 6.0) * 7.0) - 3.5
             else -> 0.0
@@ -113,18 +110,18 @@ object ContourAndVibratoEngine {
         } else {
             0.0
         }
-        val vibratoMod = preset.vibratoExtentCents * sin(2.0 * PI * preset.vibratoRateHz * elapsedSec)
+        val vibratoMod = preset.vibratoExtentCents * sin(2.0 * PI * preset.vibratoRateHz * config.elapsedSec)
         val totalCentsOffset = glideSemis * 100.0 + scoopDecay + vibratoMod
 
         val baseFreq = PitchMath.midiToFrequency(
-            midiNote = preset.targetMidi + transpositionSemitones,
-            a4Hz = a4Hz,
-            temperament = temperament,
+            midiNote = preset.targetMidi + config.transpositionSemitones,
+            a4Hz = config.a4Hz,
+            temperament = config.temperament,
         )
-        val instantaneousFreq = baseFreq * Math.pow(2.0, totalCentsOffset / 1200.0)
+        val instantaneousFreq = baseFreq * 2.0.pow(totalCentsOffset / 1200.0)
 
-        return FloatArray(sampleCount) { i ->
-            val t = elapsedSec + i.toDouble() / sampleRateHz
+        return FloatArray(config.sampleCount) { i ->
+            val t = config.elapsedSec + i.toDouble() / config.sampleRateHz
             val phase = 2.0 * PI * instantaneousFreq * t
             val fundamental = 0.62 * sin(phase)
             val second = 0.24 * sin(phase * 2.0)
@@ -142,3 +139,13 @@ object ContourAndVibratoEngine {
         }
     }
 }
+
+data class ExerciseSignalConfig(
+    val preset: VocalExercisePreset,
+    val elapsedSec: Double,
+    val a4Hz: Double,
+    val temperament: ScaleTemperament,
+    val transpositionSemitones: Int,
+    val sampleCount: Int = 1024,
+    val sampleRateHz: Int = 48_000,
+)

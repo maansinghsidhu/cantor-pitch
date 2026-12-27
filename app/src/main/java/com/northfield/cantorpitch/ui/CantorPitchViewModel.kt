@@ -23,6 +23,7 @@ import com.northfield.cantorpitch.data.prefs.ConservatoryPreferencesStore
 import com.northfield.cantorpitch.data.sync.CloudAuthState
 import com.northfield.cantorpitch.data.sync.CloudVaultRepository
 import com.northfield.cantorpitch.domain.dsp.ContourAndVibratoEngine
+import com.northfield.cantorpitch.domain.dsp.ExerciseSignalConfig
 import com.northfield.cantorpitch.domain.dsp.PitchMath
 import com.northfield.cantorpitch.domain.dsp.YinPitchTracker
 import com.northfield.cantorpitch.domain.export.CsvAndTextSanitizer
@@ -203,45 +204,34 @@ class CantorPitchViewModel @JvmOverloads constructor(
         stageFlow.update { it.copy(contourHistory = emptyList()) }
     }
 
-    fun setToleranceCents(cents: Int) {
-        viewModelScope.launch { prefsStore.setToleranceCents(cents) }
-    }
-
-    fun setA4Reference(hz: Double) {
+    fun updateStudioSetting(setting: StudioSetting) {
         viewModelScope.launch {
-            prefsStore.setA4Reference(hz)
-            updateDroneFrequencyIfPlaying(stageFlow.value.droneMidi)
+            when (setting) {
+                is StudioSetting.Tolerance -> prefsStore.setToleranceCents(setting.cents)
+                is StudioSetting.A4Reference -> {
+                    prefsStore.setA4Reference(setting.hz)
+                    updateDroneFrequencyIfPlaying(stageFlow.value.droneMidi)
+                }
+                is StudioSetting.Temperament -> {
+                    prefsStore.setTemperament(setting.temperament)
+                    updateDroneFrequencyIfPlaying(stageFlow.value.droneMidi)
+                }
+                is StudioSetting.Transposition -> {
+                    prefsStore.setTranspositionSemitones(setting.semis)
+                    val preset = stageFlow.value.selectedPreset
+                    val shifted = (preset.targetMidi + setting.semis)
+                        .coerceIn(PitchMath.MIN_VOCAL_MIDI, PitchMath.MAX_VOCAL_MIDI)
+                    stageFlow.update { it.copy(targetMidi = shifted, droneMidi = shifted) }
+                    updateDroneFrequencyIfPlaying(shifted)
+                }
+                is StudioSetting.Theme -> prefsStore.setThemePreference(setting.pref)
+                is StudioSetting.DynamicColor -> prefsStore.setDynamicColorEnabled(setting.enabled)
+                is StudioSetting.DebugProPreview -> {
+                    prefsStore.setDebugProPreview(setting.enabled)
+                    billingRepo.setDebugProPreview(setting.enabled)
+                }
+            }
         }
-    }
-
-    fun setTemperament(temperament: ScaleTemperament) {
-        viewModelScope.launch {
-            prefsStore.setTemperament(temperament)
-            updateDroneFrequencyIfPlaying(stageFlow.value.droneMidi)
-        }
-    }
-
-    fun setTranspositionSemitones(semis: Int) {
-        viewModelScope.launch {
-            prefsStore.setTranspositionSemitones(semis)
-            val preset = stageFlow.value.selectedPreset
-            val shifted = (preset.targetMidi + semis).coerceIn(PitchMath.MIN_VOCAL_MIDI, PitchMath.MAX_VOCAL_MIDI)
-            stageFlow.update { it.copy(targetMidi = shifted, droneMidi = shifted) }
-            updateDroneFrequencyIfPlaying(shifted)
-        }
-    }
-
-    fun setThemePreference(pref: ThemePreference) {
-        viewModelScope.launch { prefsStore.setThemePreference(pref) }
-    }
-
-    fun setDynamicColorEnabled(enabled: Boolean) {
-        viewModelScope.launch { prefsStore.setDynamicColorEnabled(enabled) }
-    }
-
-    fun setDebugProPreview(enabled: Boolean) {
-        viewModelScope.launch { prefsStore.setDebugProPreview(enabled) }
-        billingRepo.setDebugProPreview(enabled)
     }
 
     fun saveCurrentTake() {
@@ -374,38 +364,25 @@ class CantorPitchViewModel @JvmOverloads constructor(
         }
     }
 
-    fun exportCsv() {
-        viewModelScope.launch {
-            pendingExportFlow.value = exportManager.exportCsv(uiState.value.takes)
-        }
-    }
-
-    fun exportJsonBackup() {
-        viewModelScope.launch {
-            pendingExportFlow.value = exportManager.exportJsonBackup(uiState.value.takes)
-        }
-    }
-
-    fun exportRangeTextSummary() {
-        viewModelScope.launch {
-            pendingExportFlow.value = exportManager.exportRangeTextSummary(
-                analysis = rangeFlow.value.analysis,
-                a4Hz = uiState.value.prefs.a4ReferenceHz,
-            )
-        }
-    }
-
-    fun exportPdfDossier() {
-        if (!uiState.value.billing.isProUnlocked) {
+    fun exportVault(format: ExportFormat) {
+        if (format == ExportFormat.PDF_DOSSIER && !uiState.value.billing.isProUnlocked) {
             showPaywallFlow.value = true
             return
         }
         viewModelScope.launch {
-            pendingExportFlow.value = exportManager.exportPdfDossier(
-                takes = uiState.value.takes,
-                analysis = rangeFlow.value.analysis,
-                a4Hz = uiState.value.prefs.a4ReferenceHz,
-            )
+            pendingExportFlow.value = when (format) {
+                ExportFormat.CSV -> exportManager.exportCsv(uiState.value.takes)
+                ExportFormat.JSON -> exportManager.exportJsonBackup(uiState.value.takes)
+                ExportFormat.RANGE_TEXT -> exportManager.exportRangeTextSummary(
+                    analysis = rangeFlow.value.analysis,
+                    a4Hz = uiState.value.prefs.a4ReferenceHz,
+                )
+                ExportFormat.PDF_DOSSIER -> exportManager.exportPdfDossier(
+                    takes = uiState.value.takes,
+                    analysis = rangeFlow.value.analysis,
+                    a4Hz = uiState.value.prefs.a4ReferenceHz,
+                )
+            }
         }
     }
 
@@ -449,10 +426,6 @@ class CantorPitchViewModel @JvmOverloads constructor(
 
     fun restorePurchases() {
         billingRepo.restorePurchases()
-    }
-
-    fun clearBillingNotice() {
-        billingRepo.clearNotice()
     }
 
     fun signInWithGoogle(activity: Activity?) {
@@ -545,11 +518,13 @@ class CantorPitchViewModel @JvmOverloads constructor(
                 val prefs = uiState.value.prefs
                 val preset = stageFlow.value.selectedPreset
                 val samples = ContourAndVibratoEngine.synthesizeExerciseFrame(
-                    preset = preset,
-                    elapsedSec = elapsedDemoSec,
-                    a4Hz = prefs.a4ReferenceHz,
-                    temperament = prefs.temperament,
-                    transpositionSemitones = prefs.transpositionSemitones,
+                    ExerciseSignalConfig(
+                        preset = preset,
+                        elapsedSec = elapsedDemoSec,
+                        a4Hz = prefs.a4ReferenceHz,
+                        temperament = prefs.temperament,
+                        transpositionSemitones = prefs.transpositionSemitones,
+                    ),
                 )
                 elapsedDemoSec += 0.045
                 processAudioSamples(samples)
@@ -681,3 +656,20 @@ data class CantorUiState(
     val pendingExport: ExportResult? = null,
     val bannerMessage: String? = null,
 )
+
+sealed interface StudioSetting {
+    data class Tolerance(val cents: Int) : StudioSetting
+    data class A4Reference(val hz: Double) : StudioSetting
+    data class Temperament(val temperament: ScaleTemperament) : StudioSetting
+    data class Transposition(val semis: Int) : StudioSetting
+    data class Theme(val pref: ThemePreference) : StudioSetting
+    data class DynamicColor(val enabled: Boolean) : StudioSetting
+    data class DebugProPreview(val enabled: Boolean) : StudioSetting
+}
+
+enum class ExportFormat {
+    CSV,
+    JSON,
+    RANGE_TEXT,
+    PDF_DOSSIER,
+}

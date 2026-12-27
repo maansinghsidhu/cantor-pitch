@@ -100,8 +100,8 @@ object CsvAndTextSanitizer {
         }
         return runCatching {
             val payload = json.decodeFromString<TakeBackupPayload>(rawBytes.decodeToString())
-            if (payload.takes.size > MAX_IMPORT_TAKES) {
-                throw IllegalArgumentException("Backup contains more than $MAX_IMPORT_TAKES takes")
+            require(payload.takes.size <= MAX_IMPORT_TAKES) {
+                "Backup contains more than $MAX_IMPORT_TAKES takes"
             }
             payload.takes.map { take ->
                 take.copy(

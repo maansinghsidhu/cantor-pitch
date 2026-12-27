@@ -97,7 +97,11 @@ fun PaywallBottomSheet(
                     shape = RoundedCornerShape(16.dp),
                     border = BorderStroke(
                         width = if (isSelected) 2.dp else 1.dp,
-                        color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(alpha = 0.4f),
+                        color = if (isSelected) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)
+                        },
                     ),
                     colors = CardDefaults.cardColors(
                         containerColor = if (isSelected) {
@@ -125,9 +129,12 @@ fun PaywallBottomSheet(
                             shape = RoundedCornerShape(10.dp),
                             color = MaterialTheme.colorScheme.secondaryContainer,
                         ) {
+                            val badgeStyle = TabularTelemetryStyle.copy(
+                                fontSize = MaterialTheme.typography.labelLarge.fontSize,
+                            )
                             Text(
                                 text = offer.formattedPrice ?: fallbackPrice,
-                                style = TabularTelemetryStyle.copy(fontSize = MaterialTheme.typography.labelLarge.fontSize),
+                                style = badgeStyle,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                             )

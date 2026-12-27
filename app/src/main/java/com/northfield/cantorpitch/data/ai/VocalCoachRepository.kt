@@ -15,6 +15,7 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.util.Locale
 import java.util.UUID
+import kotlin.math.abs
 
 class VocalCoachRepository(
     context: Context,
@@ -45,7 +46,9 @@ class VocalCoachRepository(
                 },
             )
 
-            val hasFirebase = runCatching { FirebaseApp.getApps(appContext).isNotEmpty() }.getOrDefault(false)
+            val hasFirebase = runCatching {
+                FirebaseApp.getApps(appContext).isNotEmpty()
+            }.getOrDefault(false)
             if (hasFirebase) {
                 val aiResult = runCatching { callGeminiCoach(payload) }.getOrNull()
                 if (aiResult != null) {
@@ -58,12 +61,13 @@ class VocalCoachRepository(
 
     private suspend fun callGeminiCoach(payload: TelemetryPromptPayload): AiCoachDiagnostic? {
         val model = Firebase.ai.generativeModel("gemini-2.5-flash")
+        val schemaHint = "{\"diagnosisTitle\":\"...\",\"summary\":\"...\"," +
+            "\"scoopFindings\":\"...\",\"vibratoAssessment\":\"...\"," +
+            "\"warmupDrillTitle\":\"...\",\"warmupSteps\":[\"step 1\",\"step 2\",\"step 3\"]}"
         val prompt = buildString {
             appendLine("You are an elite vocal pedagogy coach analyzing acoustic pitch & vibrato telemetry.")
             appendLine("Return ONLY valid JSON matching this schema (no markdown fences):")
-            appendLine(
-                """{"diagnosisTitle":"...","summary":"...","scoopFindings":"...","vibratoAssessment":"...","warmupDrillTitle":"...","warmupSteps":["step 1","step 2","step 3"]}""",
-            )
+            appendLine(schemaHint)
             appendLine("Telemetry JSON:")
             appendLine(json.encodeToString(payload))
         }
@@ -98,37 +102,55 @@ class VocalCoachRepository(
 
         val hasScoop = avgScoop < -18.0
         val hasWobble = avgVibRate in 1.0..4.6 || avgVibExtent > 55.0
+        val vibRateFmt = String.format(Locale.US, "%.1f", avgVibRate)
+        val vibExtentFmt = String.format(Locale.US, "%.0f", avgVibExtent)
+        val stabFmt = String.format(Locale.US, "%.0f", avgStability)
+        val fachName = rangeAnalysis.detectedFach.displayName
+        val primo = rangeAnalysis.primoPassaggioNote
+        val secondo = rangeAnalysis.secondoPassaggioNote
+
         val diagnosisTitle = when {
             hasScoop -> "Flat Onset Scoop & Breath Support Calibration"
-            hasWobble -> "Slow Vibrato Wobble Stabilization (${String.format(Locale.US, "%.1f", avgVibRate)} Hz)"
-            avgStability >= 85.0 -> "Balanced Conservatory Resonance (${rangeAnalysis.detectedFach.displayName})"
-            else -> "Passaggio Transition Centering (${rangeAnalysis.primoPassaggioNote}–${rangeAnalysis.secondoPassaggioNote})"
+            hasWobble -> "Slow Vibrato Wobble Stabilization ($vibRateFmt Hz)"
+            avgStability >= 85.0 -> "Balanced Conservatory Resonance ($fachName)"
+            else -> "Passaggio Transition Centering ($primo–$secondo)"
         }
 
         val scoopText = if (hasScoop) {
-            "Average onset starts ${String.format(Locale.US, "%.0f", kotlin.math.abs(avgScoop))} cents flat before settling. Engage silent pre-phonation breath compression before releasing tone."
+            val scoopAbs = String.format(Locale.US, "%.0f", abs(avgScoop))
+            "Average onset starts $scoopAbs cents flat before settling. " +
+                "Engage silent pre-phonation breath compression before releasing tone."
         } else {
-            "Clean vocal onset (${String.format(Locale.US, "%.1f", avgScoop)} cents). Pitch locks promptly inside your tolerance corridor."
+            val scoopFmt = String.format(Locale.US, "%.1f", avgScoop)
+            "Clean vocal onset ($scoopFmt cents). Pitch locks promptly inside your tolerance corridor."
         }
 
         val vibratoText = when {
-            avgVibRate < 0.5 -> "Straight-tone phonation detected. Release jaw and pharyngeal tension to invite natural 5.2–6.0 Hz oscillation."
-            hasWobble -> "Vibrato speed (${String.format(Locale.US, "%.1f", avgVibRate)} Hz, ±${String.format(Locale.US, "%.0f", avgVibExtent)} cents) trends wide. Energize abdominal support."
-            else -> "Healthy conservatory vibrato at ${String.format(Locale.US, "%.1f", avgVibRate)} Hz with ±${String.format(Locale.US, "%.0f", avgVibExtent)} cents extent."
+            avgVibRate < 0.5 -> {
+                "Straight-tone phonation detected. Release jaw and pharyngeal tension " +
+                    "to invite natural 5.2–6.0 Hz oscillation."
+            }
+            hasWobble -> {
+                "Vibrato speed ($vibRateFmt Hz, ±$vibExtentFmt cents) trends wide. " +
+                    "Energize abdominal support."
+            }
+            else -> "Healthy conservatory vibrato at $vibRateFmt Hz with ±$vibExtentFmt cents extent."
         }
 
+        val targetNote = takes.firstOrNull()?.targetNote ?: "A4"
         return AiCoachDiagnostic(
             id = UUID.randomUUID().toString(),
             createdAtMs = System.currentTimeMillis(),
             diagnosisTitle = diagnosisTitle,
-            summary = "Analyzed ${takes.size.coerceAtLeast(1)} recent phrase(s) for ${rangeAnalysis.detectedFach.displayName} (${String.format(Locale.US, "%.0f", avgStability)}% in-band stability).",
+            summary = "Analyzed ${takes.size.coerceAtLeast(1)} recent phrase(s) " +
+                "for $fachName ($stabFmt% in-band stability).",
             scoopFindings = scoopText,
             vibratoAssessment = vibratoText,
             warmupDrillTitle = "5-Minute Conservatory Precision Drill",
             warmupSteps = listOf(
-                "1. Straw phonation sirens across ${rangeAnalysis.primoPassaggioNote} to ${rangeAnalysis.secondoPassaggioNote} (90s).",
+                "1. Straw phonation sirens across $primo to $secondo (90s).",
                 "2. Staccato-to-legato fifths on [gi]-[ga] with ±15c tolerance ribbon active (120s).",
-                "3. Sustained messa di voce on ${takes.firstOrNull()?.targetNote ?: "A4"} matching drone without onset scoop (90s).",
+                "3. Sustained messa di voce on $targetNote matching drone without onset scoop (90s).",
             ),
             isPreviewFallback = true,
         )

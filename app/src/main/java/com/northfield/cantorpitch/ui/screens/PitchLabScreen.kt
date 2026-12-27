@@ -58,7 +58,6 @@ import com.northfield.cantorpitch.ui.theme.TabularTelemetryStyle
 import java.util.Locale
 import kotlin.math.roundToInt
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PitchLabScreen(
     uiState: CantorUiState,
@@ -74,11 +73,8 @@ fun PitchLabScreen(
     onOpenPaywall: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val haptics = LocalHapticFeedback.current
     val stage = uiState.stage
     val prefs = uiState.prefs
-    val centsRounded = stage.latestFrame.smoothedCentsOffset.roundToInt()
-    val centsFormatted = if (centsRounded >= 0) "+$centsRounded" else "$centsRounded"
 
     Column(
         modifier = modifier
@@ -88,135 +84,13 @@ fun PitchLabScreen(
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        // Stage HUD Header Bar
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.app_name),
-                    style = MaterialTheme.typography.headlineSmall,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    text = "A4=${prefs.a4ReferenceHz.toInt()} Hz · ${prefs.temperament.name}",
-                    style = TabularCaptionStyle,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(
-                    selected = stage.isLiveMicActive,
-                    onClick = {
-                        if (stage.isLiveMicActive) {
-                            onSwitchToDemo()
-                        } else {
-                            onRequestMicPermission()
-                        }
-                    },
-                    label = {
-                        Text(
-                            text = if (stage.isLiveMicActive) {
-                                stringResource(R.string.stage_mode_live_mic)
-                            } else {
-                                stringResource(R.string.stage_mode_demo)
-                            },
-                            maxLines = 1,
-                        )
-                    },
-                    leadingIcon = {
-                        Icon(
-                            imageVector = if (stage.isLiveMicActive) Icons.Default.Mic else Icons.Default.GraphicEq,
-                            contentDescription = null,
-                        )
-                    },
-                    modifier = Modifier.testTag("btn_toggle_mic_mode"),
-                )
-
-                Surface(
-                    onClick = onOpenPaywall,
-                    shape = RoundedCornerShape(14.dp),
-                    color = if (uiState.billing.effectiveTier == AppTier.PRO) {
-                        MaterialTheme.colorScheme.tertiaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.primaryContainer
-                    },
-                    modifier = Modifier.testTag("btn_open_paywall"),
-                ) {
-                    Text(
-                        text = if (uiState.billing.effectiveTier == AppTier.PRO) {
-                            stringResource(R.string.studio_pro_active)
-                        } else {
-                            "PRO"
-                        },
-                        style = TabularCaptionStyle,
-                        color = if (uiState.billing.effectiveTier == AppTier.PRO) {
-                            MaterialTheme.colorScheme.onTertiaryContainer
-                        } else {
-                            MaterialTheme.colorScheme.onPrimaryContainer
-                        },
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-                    )
-                }
-            }
-        }
-
-        // Primary Note & Cent Telemetry Banner
-        Card(
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-            shape = RoundedCornerShape(18.dp),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column {
-                    Text(
-                        text = stage.latestFrame.noteName,
-                        style = MaterialTheme.typography.displaySmall,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.testTag("stage_note_name"),
-                    )
-                    Text(
-                        text = stringResource(R.string.stage_hz_readout_fmt, stage.latestFrame.frequencyHz),
-                        style = TabularCaptionStyle,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Column(horizontalAlignment = Alignment.End) {
-                    Text(
-                        text = stringResource(R.string.stage_cent_readout_fmt, centsFormatted),
-                        style = TabularTelemetryStyle,
-                        color = if (stage.latestFrame.inTolerance) {
-                            MaterialTheme.colorScheme.secondary
-                        } else {
-                            MaterialTheme.colorScheme.primary
-                        },
-                        modifier = Modifier.testTag("stage_cents_readout"),
-                    )
-                    val statusText = when {
-                        stage.latestFrame.inTolerance -> stringResource(R.string.stage_status_locked)
-                        centsRounded > 0 -> stringResource(R.string.stage_status_sharp)
-                        else -> stringResource(R.string.stage_status_flat)
-                    }
-                    Text(
-                        text = statusText,
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.testTag("stage_tuning_status"),
-                    )
-                }
-            }
-        }
-
+        PitchLabHeaderBar(
+            uiState = uiState,
+            onRequestMicPermission = onRequestMicPermission,
+            onSwitchToDemo = onSwitchToDemo,
+            onOpenPaywall = onOpenPaywall,
+        )
+        PrimaryNoteTelemetryCard(uiState = uiState)
         if (!hasMicPermission && stage.isLiveMicActive) {
             OutlinedButton(
                 onClick = onRequestMicPermission,
@@ -225,29 +99,10 @@ fun PitchLabScreen(
                 Text(text = stringResource(R.string.stage_grant_mic))
             }
         }
-
-        // Exercise Preset Ribbon
-        LazyRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            items(VocalExercisePreset.entries) { preset ->
-                val labelRes = when (preset) {
-                    VocalExercisePreset.BELTED_SUSTAIN -> R.string.preset_belted_sustain
-                    VocalExercisePreset.PASSAGGIO_GLIDE -> R.string.preset_passaggio_glide
-                    VocalExercisePreset.OPERATIC_VIBRATO -> R.string.preset_operatic_vibrato
-                    VocalExercisePreset.SCOOP_ONSET -> R.string.preset_scoop_onset
-                }
-                FilterChip(
-                    selected = stage.selectedPreset == preset,
-                    onClick = { onSelectPreset(preset) },
-                    label = { Text(text = stringResource(labelRes), maxLines = 1) },
-                    modifier = Modifier.testTag("preset_${preset.name.lowercase()}"),
-                )
-            }
-        }
-
-        // Signature 60 FPS Scrolling Piano-Roll & Vibrato Telemetry Canvas
+        ExercisePresetRibbon(
+            selectedPreset = stage.selectedPreset,
+            onSelectPreset = onSelectPreset,
+        )
         PianoRollVibratoCanvas(
             targetMidi = stage.targetMidi,
             toleranceCents = prefs.toleranceCents,
@@ -255,173 +110,368 @@ fun PitchLabScreen(
             vibrato = stage.vibrato,
             modifier = Modifier.testTag("piano_roll_vibrato_canvas"),
         )
+        VibratoMetricStrip(uiState = uiState)
+        ToleranceBandCard(
+            toleranceCents = prefs.toleranceCents,
+            onToleranceChange = onToleranceChange,
+        )
+        DroneAndTakeDeck(
+            uiState = uiState,
+            onStepDrone = onStepDrone,
+            onToggleDrone = onToggleDrone,
+            onSaveTake = onSaveTake,
+            onClearContour = onClearContour,
+        )
+        Spacer(modifier = Modifier.height(12.dp))
+    }
+}
 
-        // 3-Column Vibrato & Stability Strip
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            MetricMiniTile(
-                label = stringResource(R.string.stage_vibrato_rate_label),
-                value = String.format(Locale.US, "%.1f Hz", stage.vibrato.rateHz),
-                modifier = Modifier.weight(1f).testTag("metric_vibrato_rate"),
+@Composable
+private fun PitchLabHeaderBar(
+    uiState: CantorUiState,
+    onRequestMicPermission: () -> Unit,
+    onSwitchToDemo: () -> Unit,
+    onOpenPaywall: () -> Unit,
+) {
+    val stage = uiState.stage
+    val prefs = uiState.prefs
+    val isPro = uiState.billing.effectiveTier == AppTier.PRO
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(R.string.app_name),
+                style = MaterialTheme.typography.headlineSmall,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
-            MetricMiniTile(
-                label = stringResource(R.string.stage_vibrato_extent_label),
-                value = String.format(Locale.US, "±%.0fc", stage.vibrato.extentCents),
-                modifier = Modifier.weight(1f).testTag("metric_vibrato_extent"),
-            )
-            MetricMiniTile(
-                label = stringResource(R.string.stage_stability_label),
-                value = String.format(Locale.US, "%.0f%%", stage.inBandPercent),
-                modifier = Modifier.weight(1f).testTag("metric_in_band"),
+            Text(
+                text = "A4=${prefs.a4ReferenceHz.toInt()} Hz · ${prefs.temperament.name}",
+                style = TabularCaptionStyle,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-
-        // Adjustable Human-Ear Tolerance Band (10..25 cents)
-        Card(
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-            shape = RoundedCornerShape(16.dp),
-        ) {
-            Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(
+                selected = stage.isLiveMicActive,
+                onClick = {
+                    if (stage.isLiveMicActive) onSwitchToDemo() else onRequestMicPermission()
+                },
+                label = {
                     Text(
-                        text = stringResource(R.string.stage_tolerance_label),
-                        style = MaterialTheme.typography.titleMedium,
+                        text = if (stage.isLiveMicActive) {
+                            stringResource(R.string.stage_mode_live_mic)
+                        } else {
+                            stringResource(R.string.stage_mode_demo)
+                        },
+                        maxLines = 1,
                     )
-                    Text(
-                        text = stringResource(R.string.stage_tolerance_value_fmt, prefs.toleranceCents),
-                        style = TabularCaptionStyle,
-                        color = MaterialTheme.colorScheme.secondary,
-                        modifier = Modifier.testTag("tolerance_band_value"),
+                },
+                leadingIcon = {
+                    Icon(
+                        imageVector = if (stage.isLiveMicActive) Icons.Default.Mic else Icons.Default.GraphicEq,
+                        contentDescription = null,
                     )
-                }
-                Slider(
-                    value = prefs.toleranceCents.toFloat(),
-                    onValueChange = { onToleranceChange(it.roundToInt()) },
-                    valueRange = 10f..25f,
-                    steps = 14,
-                    modifier = Modifier.testTag("slider_tolerance_band"),
+                },
+                modifier = Modifier.testTag("btn_toggle_mic_mode"),
+            )
+            Surface(
+                onClick = onOpenPaywall,
+                shape = RoundedCornerShape(14.dp),
+                color = if (isPro) {
+                    MaterialTheme.colorScheme.tertiaryContainer
+                } else {
+                    MaterialTheme.colorScheme.primaryContainer
+                },
+                modifier = Modifier.testTag("btn_open_paywall"),
+            ) {
+                Text(
+                    text = if (isPro) stringResource(R.string.studio_pro_active) else "PRO",
+                    style = TabularCaptionStyle,
+                    color = if (isPro) {
+                        MaterialTheme.colorScheme.onTertiaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.onPrimaryContainer
+                    },
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
                 )
             }
         }
+    }
+}
 
-        // Low-Latency Reference Drone + Take Save Deck
-        Card(
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-            shape = RoundedCornerShape(16.dp),
+@Composable
+private fun PrimaryNoteTelemetryCard(uiState: CantorUiState) {
+    val frame = uiState.stage.latestFrame
+    val centsRounded = frame.smoothedCentsOffset.roundToInt()
+    val centsFormatted = if (centsRounded >= 0) "+$centsRounded" else "$centsRounded"
+    val statusText = when {
+        frame.inTolerance -> stringResource(R.string.stage_status_locked)
+        centsRounded > 0 -> stringResource(R.string.stage_status_sharp)
+        else -> stringResource(R.string.stage_status_flat)
+    }
+
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        shape = RoundedCornerShape(18.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(
-                modifier = Modifier.padding(14.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column {
-                        Text(
-                            text = stringResource(R.string.stage_drone_title),
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                        val droneFreq = PitchMath.midiToFrequency(
-                            stage.droneMidi,
-                            prefs.a4ReferenceHz,
-                            temperament = prefs.temperament,
-                        )
-                        Text(
-                            text = "${PitchMath.midiToNoteName(stage.droneMidi)} · " +
-                                String.format(Locale.US, "%.1f Hz", droneFreq),
-                            style = TabularCaptionStyle,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.testTag("drone_note_label"),
-                        )
-                    }
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        IconButton(
-                            onClick = {
-                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                onStepDrone(-1)
-                            },
-                            modifier = Modifier.testTag("btn_drone_down"),
-                        ) {
-                            Icon(
-                                Icons.Default.Remove,
-                                contentDescription = stringResource(R.string.stage_drone_note_down),
-                            )
-                        }
-                        IconButton(
-                            onClick = {
-                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                onStepDrone(1)
-                            },
-                            modifier = Modifier.testTag("btn_drone_up"),
-                        ) {
-                            Icon(
-                                Icons.Default.Add,
-                                contentDescription = stringResource(R.string.stage_drone_note_up),
-                            )
-                        }
-                    }
-                }
+            Column {
+                Text(
+                    text = frame.noteName,
+                    style = MaterialTheme.typography.displaySmall,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.testTag("stage_note_name"),
+                )
+                Text(
+                    text = stringResource(R.string.stage_hz_readout_fmt, frame.frequencyHz),
+                    style = TabularCaptionStyle,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Column(horizontalAlignment = Alignment.End) {
+                Text(
+                    text = stringResource(R.string.stage_cent_readout_fmt, centsFormatted),
+                    style = TabularTelemetryStyle,
+                    color = if (frame.inTolerance) {
+                        MaterialTheme.colorScheme.secondary
+                    } else {
+                        MaterialTheme.colorScheme.primary
+                    },
+                    modifier = Modifier.testTag("stage_cents_readout"),
+                )
+                Text(
+                    text = statusText,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.testTag("stage_tuning_status"),
+                )
+            }
+        }
+    }
+}
 
-                FlowRow(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Button(
+@Composable
+private fun ExercisePresetRibbon(
+    selectedPreset: VocalExercisePreset,
+    onSelectPreset: (VocalExercisePreset) -> Unit,
+) {
+    LazyRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        items(VocalExercisePreset.entries) { preset ->
+            val labelRes = when (preset) {
+                VocalExercisePreset.BELTED_SUSTAIN -> R.string.preset_belted_sustain
+                VocalExercisePreset.PASSAGGIO_GLIDE -> R.string.preset_passaggio_glide
+                VocalExercisePreset.OPERATIC_VIBRATO -> R.string.preset_operatic_vibrato
+                VocalExercisePreset.SCOOP_ONSET -> R.string.preset_scoop_onset
+            }
+            FilterChip(
+                selected = selectedPreset == preset,
+                onClick = { onSelectPreset(preset) },
+                label = { Text(text = stringResource(labelRes), maxLines = 1) },
+                modifier = Modifier.testTag("preset_${preset.name.lowercase()}"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun VibratoMetricStrip(uiState: CantorUiState) {
+    val stage = uiState.stage
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        MetricMiniTile(
+            label = stringResource(R.string.stage_vibrato_rate_label),
+            value = String.format(Locale.US, "%.1f Hz", stage.vibrato.rateHz),
+            modifier = Modifier.weight(1f).testTag("metric_vibrato_rate"),
+        )
+        MetricMiniTile(
+            label = stringResource(R.string.stage_vibrato_extent_label),
+            value = String.format(Locale.US, "±%.0fc", stage.vibrato.extentCents),
+            modifier = Modifier.weight(1f).testTag("metric_vibrato_extent"),
+        )
+        MetricMiniTile(
+            label = stringResource(R.string.stage_stability_label),
+            value = String.format(Locale.US, "%.0f%%", stage.inBandPercent),
+            modifier = Modifier.weight(1f).testTag("metric_in_band"),
+        )
+    }
+}
+
+@Composable
+private fun ToleranceBandCard(
+    toleranceCents: Int,
+    onToleranceChange: (Int) -> Unit,
+) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        shape = RoundedCornerShape(16.dp),
+    ) {
+        Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(R.string.stage_tolerance_label),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                Text(
+                    text = stringResource(R.string.stage_tolerance_value_fmt, toleranceCents),
+                    style = TabularCaptionStyle,
+                    color = MaterialTheme.colorScheme.secondary,
+                    modifier = Modifier.testTag("tolerance_band_value"),
+                )
+            }
+            Slider(
+                value = toleranceCents.toFloat(),
+                onValueChange = { onToleranceChange(it.roundToInt()) },
+                valueRange = 10f..25f,
+                steps = 14,
+                modifier = Modifier.testTag("slider_tolerance_band"),
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun DroneAndTakeDeck(
+    uiState: CantorUiState,
+    onStepDrone: (Int) -> Unit,
+    onToggleDrone: () -> Unit,
+    onSaveTake: () -> Unit,
+    onClearContour: () -> Unit,
+) {
+    val haptics = LocalHapticFeedback.current
+    val stage = uiState.stage
+    val prefs = uiState.prefs
+    val droneFreq = PitchMath.midiToFrequency(
+        stage.droneMidi,
+        prefs.a4ReferenceHz,
+        temperament = prefs.temperament,
+    )
+
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        shape = RoundedCornerShape(16.dp),
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column {
+                    Text(
+                        text = stringResource(R.string.stage_drone_title),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                    Text(
+                        text = "${PitchMath.midiToNoteName(stage.droneMidi)} · " +
+                            String.format(Locale.US, "%.1f Hz", droneFreq),
+                        style = TabularCaptionStyle,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.testTag("drone_note_label"),
+                    )
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(
                         onClick = {
-                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                            onToggleDrone()
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onStepDrone(-1)
                         },
-                        colors = if (stage.isDronePlaying) {
-                            ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
-                        } else {
-                            ButtonDefaults.buttonColors()
-                        },
-                        modifier = Modifier.testTag("btn_toggle_drone"),
+                        modifier = Modifier.testTag("btn_drone_down"),
                     ) {
                         Icon(
-                            imageVector = if (stage.isDronePlaying) Icons.Default.Stop else Icons.Default.PlayArrow,
-                            contentDescription = null,
-                        )
-                        Spacer(Modifier.width(6.dp))
-                        Text(
-                            text = if (stage.isDronePlaying) {
-                                stringResource(R.string.stage_drone_stop)
-                            } else {
-                                stringResource(R.string.stage_drone_start)
-                            },
+                            Icons.Default.Remove,
+                            contentDescription = stringResource(R.string.stage_drone_note_down),
                         )
                     }
-
-                    OutlinedButton(
-                        onClick = onSaveTake,
-                        modifier = Modifier.testTag("btn_save_take"),
+                    IconButton(
+                        onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onStepDrone(1)
+                        },
+                        modifier = Modifier.testTag("btn_drone_up"),
                     ) {
-                        Icon(Icons.Default.BookmarkAdd, contentDescription = null)
-                        Spacer(Modifier.width(6.dp))
-                        Text(text = stringResource(R.string.stage_save_take))
-                    }
-
-                    OutlinedButton(
-                        onClick = onClearContour,
-                        modifier = Modifier.testTag("btn_clear_contour"),
-                    ) {
-                        Icon(Icons.Default.Refresh, contentDescription = null)
-                        Spacer(Modifier.width(6.dp))
-                        Text(text = stringResource(R.string.stage_reset_contour))
+                        Icon(
+                            Icons.Default.Add,
+                            contentDescription = stringResource(R.string.stage_drone_note_up),
+                        )
                     }
                 }
             }
+
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Button(
+                    onClick = {
+                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                        onToggleDrone()
+                    },
+                    colors = if (stage.isDronePlaying) {
+                        ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
+                    } else {
+                        ButtonDefaults.buttonColors()
+                    },
+                    modifier = Modifier.testTag("btn_toggle_drone"),
+                ) {
+                    Icon(
+                        imageVector = if (stage.isDronePlaying) Icons.Default.Stop else Icons.Default.PlayArrow,
+                        contentDescription = null,
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        text = if (stage.isDronePlaying) {
+                            stringResource(R.string.stage_drone_stop)
+                        } else {
+                            stringResource(R.string.stage_drone_start)
+                        },
+                    )
+                }
+
+                OutlinedButton(
+                    onClick = onSaveTake,
+                    modifier = Modifier.testTag("btn_save_take"),
+                ) {
+                    Icon(Icons.Default.BookmarkAdd, contentDescription = null)
+                    Spacer(Modifier.width(6.dp))
+                    Text(text = stringResource(R.string.stage_save_take))
+                }
+
+                OutlinedButton(
+                    onClick = onClearContour,
+                    modifier = Modifier.testTag("btn_clear_contour"),
+                ) {
+                    Icon(Icons.Default.Refresh, contentDescription = null)
+                    Spacer(Modifier.width(6.dp))
+                    Text(text = stringResource(R.string.stage_reset_contour))
+                }
+            }
         }
-        Spacer(modifier = Modifier.height(12.dp))
     }
 }
 
