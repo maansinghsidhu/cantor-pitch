@@ -2,12 +2,14 @@ appId: com.northfield.cantorpitch
 ---
 - launchApp:
     clearState: true
+- assertVisible:
+    id: "stage_note_name"
 - scrollUntilVisible:
     element:
-      id: "slider_tolerance_band"
+      id: "tolerance_band_value"
     direction: DOWN
 - assertVisible:
-    id: "tolerance_band_value"
+    id: "slider_tolerance_band"
 - scrollUntilVisible:
     element:
       id: "btn_toggle_drone"

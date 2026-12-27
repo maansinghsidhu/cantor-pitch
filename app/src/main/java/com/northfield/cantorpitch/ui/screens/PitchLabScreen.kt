@@ -1,6 +1,7 @@
 package com.northfield.cantorpitch.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -344,13 +345,19 @@ private fun ToleranceBandCard(
                     modifier = Modifier.testTag("tolerance_band_value"),
                 )
             }
-            Slider(
-                value = toleranceCents.toFloat(),
-                onValueChange = { onToleranceChange(it.roundToInt()) },
-                valueRange = 10f..25f,
-                steps = 14,
-                modifier = Modifier.testTag("slider_tolerance_band"),
-            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("slider_tolerance_band"),
+            ) {
+                Slider(
+                    value = toleranceCents.toFloat(),
+                    onValueChange = { onToleranceChange(it.roundToInt()) },
+                    valueRange = 10f..25f,
+                    steps = 14,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
         }
     }
 }
