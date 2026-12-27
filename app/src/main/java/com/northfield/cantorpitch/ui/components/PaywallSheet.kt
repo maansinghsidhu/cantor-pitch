@@ -38,7 +38,6 @@ import androidx.compose.ui.unit.dp
 import com.northfield.cantorpitch.R
 import com.northfield.cantorpitch.data.billing.BillingNotice
 import com.northfield.cantorpitch.data.billing.BillingUiState
-import com.northfield.cantorpitch.data.billing.PRODUCT_LIFETIME
 import com.northfield.cantorpitch.data.billing.PRODUCT_MONTHLY
 import com.northfield.cantorpitch.data.billing.PRODUCT_YEARLY
 import com.northfield.cantorpitch.ui.theme.TabularTelemetryStyle
