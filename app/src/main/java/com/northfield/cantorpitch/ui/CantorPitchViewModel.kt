@@ -52,7 +52,7 @@ import kotlinx.coroutines.withContext
 import java.util.UUID
 import kotlin.math.abs
 
-class CantorPitchViewModel @JvmOverloads constructor(
+class CantorPitchViewModel(
     application: Application,
 ) : AndroidViewModel(application) {
     private val appContext = application.applicationContext
@@ -205,6 +205,9 @@ class CantorPitchViewModel @JvmOverloads constructor(
     }
 
     fun updateStudioSetting(setting: StudioSetting) {
+        if (setting is StudioSetting.DebugProPreview) {
+            billingRepo.setDebugProPreview(setting.enabled)
+        }
         viewModelScope.launch {
             when (setting) {
                 is StudioSetting.Tolerance -> prefsStore.setToleranceCents(setting.cents)
@@ -226,10 +229,7 @@ class CantorPitchViewModel @JvmOverloads constructor(
                 }
                 is StudioSetting.Theme -> prefsStore.setThemePreference(setting.pref)
                 is StudioSetting.DynamicColor -> prefsStore.setDynamicColorEnabled(setting.enabled)
-                is StudioSetting.DebugProPreview -> {
-                    prefsStore.setDebugProPreview(setting.enabled)
-                    billingRepo.setDebugProPreview(setting.enabled)
-                }
+                is StudioSetting.DebugProPreview -> prefsStore.setDebugProPreview(setting.enabled)
             }
         }
     }

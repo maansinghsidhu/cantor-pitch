@@ -10,82 +10,82 @@ object VocalRangeMapper {
         FachProfile(
             id = "coloratura_soprano",
             displayName = "Coloratura Soprano",
-            lowMidi = 60, // C4
-            highMidi = 89, // F6
-            primoPassaggioMidi = 64, // E4
-            secondoPassaggioMidi = 78, // F#5
+            lowMidi = 60,
+            highMidi = 89,
+            primoPassaggioMidi = 64,
+            secondoPassaggioMidi = 78,
             comfortMidMidi = 73,
         ),
         FachProfile(
             id = "lyric_soprano",
             displayName = "Lyric Soprano",
-            lowMidi = 59, // B3
-            highMidi = 84, // C6
-            primoPassaggioMidi = 64, // E4
-            secondoPassaggioMidi = 77, // F5
+            lowMidi = 59,
+            highMidi = 84,
+            primoPassaggioMidi = 64,
+            secondoPassaggioMidi = 77,
             comfortMidMidi = 71,
         ),
         FachProfile(
             id = "mezzo_soprano",
             displayName = "Dramatic Mezzo-Soprano",
-            lowMidi = 55, // G3
-            highMidi = 81, // A5
-            primoPassaggioMidi = 62, // D4
-            secondoPassaggioMidi = 74, // D5
+            lowMidi = 55,
+            highMidi = 81,
+            primoPassaggioMidi = 62,
+            secondoPassaggioMidi = 74,
             comfortMidMidi = 67,
         ),
         FachProfile(
             id = "contralto",
             displayName = "Contralto",
-            lowMidi = 52, // E3
-            highMidi = 77, // F5
-            primoPassaggioMidi = 60, // C4
-            secondoPassaggioMidi = 72, // C5
+            lowMidi = 52,
+            highMidi = 77,
+            primoPassaggioMidi = 60,
+            secondoPassaggioMidi = 72,
             comfortMidMidi = 64,
         ),
         FachProfile(
             id = "lyric_tenor",
             displayName = "Lyric Tenor",
-            lowMidi = 48, // C3
-            highMidi = 72, // C5
-            primoPassaggioMidi = 60, // C4
-            secondoPassaggioMidi = 65, // F4
+            lowMidi = 48,
+            highMidi = 72,
+            primoPassaggioMidi = 60,
+            secondoPassaggioMidi = 65,
             comfortMidMidi = 61,
         ),
         FachProfile(
             id = "dramatic_tenor",
             displayName = "Dramatic Tenor",
-            lowMidi = 46, // A#2
-            highMidi = 70, // A#4
-            primoPassaggioMidi = 58, // A#3
-            secondoPassaggioMidi = 63, // D#4
+            lowMidi = 46,
+            highMidi = 70,
+            primoPassaggioMidi = 58,
+            secondoPassaggioMidi = 63,
             comfortMidMidi = 59,
         ),
         FachProfile(
             id = "lyric_baritone",
             displayName = "Lyric Baritone",
-            lowMidi = 43, // G2
-            highMidi = 68, // G#4
-            primoPassaggioMidi = 55, // G3
-            secondoPassaggioMidi = 62, // D4
+            lowMidi = 43,
+            highMidi = 68,
+            primoPassaggioMidi = 55,
+            secondoPassaggioMidi = 62,
             comfortMidMidi = 56,
         ),
         FachProfile(
             id = "bass_baritone",
             displayName = "Bass-Baritone",
-            lowMidi = 40, // E2
-            highMidi = 64, // E4
-            primoPassaggioMidi = 53, // F3
-            secondoPassaggioMidi = 59, // B3
+            lowMidi = 40,
+            highMidi = 64,
+            primoPassaggioMidi = 53,
+            secondoPassaggioMidi = 59,
             comfortMidMidi = 52,
         ),
         FachProfile(
             id = "basso_profundo",
             displayName = "Basso Profundo",
-            lowMidi = 36, // C2
-            highMidi = 60, // C4
-            primoPassaggioMidi = 50, // D3
-            secondoPassaggioMidi = 57, // A3
+            lowMidi = 36,
+            highMidi = 60,
+            primoPassaggioMidi = 50,
+            secondoPassaggioMidi = 57,
             comfortMidMidi = 48,
         ),
     )
