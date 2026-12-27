@@ -60,15 +60,13 @@ android {
             ndk {
                 debugSymbolLevel = "FULL"
             }
-            val hasReleaseSigning =
-                !System.getenv("PLAY_KEYSTORE_PATH").isNullOrBlank() ||
-                    rootProject.file("keystore.properties").exists()
-            signingConfig =
-                if (hasReleaseSigning) {
-                    signingConfigs.getByName("release")
-                } else {
-                    signingConfigs.getByName("debug")
-                }
+            val hasReleaseSigning = !System.getenv("PLAY_KEYSTORE_PATH").isNullOrBlank() ||
+                rootProject.file("keystore.properties").exists()
+            signingConfig = if (hasReleaseSigning) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
@@ -125,13 +123,14 @@ detekt {
 }
 
 spotless {
+    lineEndings = com.diffplug.spotless.LineEnding.UNIX
     kotlin {
         target("src/**/*.kt")
-        ktlint()
+        ktlint("1.4.1")
     }
     kotlinGradle {
         target("*.kts")
-        ktlint()
+        ktlint("1.4.1")
     }
 }
 
