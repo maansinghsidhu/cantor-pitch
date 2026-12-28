@@ -1,6 +1,7 @@
 package com.northfield.cantorpitch.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -126,6 +127,7 @@ fun PitchLabScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PitchLabHeaderBar(
     uiState: CantorUiState,
@@ -137,12 +139,12 @@ private fun PitchLabHeaderBar(
     val prefs = uiState.prefs
     val isPro = uiState.billing.effectiveTier == AppTier.PRO
 
-    Row(
+    FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Column(modifier = Modifier.weight(1f)) {
+        Column(modifier = Modifier.padding(end = 8.dp)) {
             Text(
                 text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.headlineSmall,
@@ -155,7 +157,10 @@ private fun PitchLabHeaderBar(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
             FilterChip(
                 selected = stage.isLiveMicActive,
                 onClick = {
@@ -169,6 +174,7 @@ private fun PitchLabHeaderBar(
                             stringResource(R.string.stage_mode_demo)
                         },
                         maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 },
                 leadingIcon = {
@@ -339,13 +345,19 @@ private fun ToleranceBandCard(
                     modifier = Modifier.testTag("tolerance_band_value"),
                 )
             }
-            Slider(
-                value = toleranceCents.toFloat(),
-                onValueChange = { onToleranceChange(it.roundToInt()) },
-                valueRange = 10f..25f,
-                steps = 14,
-                modifier = Modifier.testTag("slider_tolerance_band"),
-            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("slider_tolerance_band"),
+            ) {
+                Slider(
+                    value = toleranceCents.toFloat(),
+                    onValueChange = { onToleranceChange(it.roundToInt()) },
+                    valueRange = 10f..25f,
+                    steps = 14,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
         }
     }
 }
@@ -494,7 +506,7 @@ private fun MetricMiniTile(
                 text = label,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(

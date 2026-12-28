@@ -1,0 +1,44 @@
+appId: com.northfield.cantorpitch
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "stage_note_name"
+- scrollUntilVisible:
+    element:
+      id: "tolerance_band_value"
+    direction: DOWN
+- assertVisible:
+    id: "slider_tolerance_band"
+- scrollUntilVisible:
+    element:
+      id: "btn_toggle_drone"
+    direction: DOWN
+- tapOn:
+    id: "btn_drone_up"
+- tapOn:
+    id: "btn_toggle_drone"
+- takeScreenshot: "03-tolerance-band-drone"
+- tapOn:
+    id: "btn_toggle_drone"
+- tapOn:
+    id: "nav_studio"
+- scrollUntilVisible:
+    element:
+      id: "switch_debug_pro_preview"
+    direction: DOWN
+- tapOn:
+    id: "switch_debug_pro_preview"
+- tapOn:
+    id: "nav_vault"
+- scrollUntilVisible:
+    element:
+      id: "btn_generate_ai_coach"
+    direction: DOWN
+- tapOn:
+    id: "btn_generate_ai_coach"
+- extendedWaitUntil:
+    visible:
+      id: "ai_diagnosis_title"
+    timeout: 10000
+- takeScreenshot: "03-pro-ai-warmup-coach"

@@ -37,7 +37,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -74,7 +74,8 @@ fun TakesVaultScreen(
     onGoToStage: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var pendingDelete by remember { mutableStateOf<PracticeTakeRecord?>(null) }
+    var pendingDeleteId by rememberSaveable { mutableStateOf<String?>(null) }
+    val pendingDelete = takes.firstOrNull { it.id == pendingDeleteId }
 
     Column(
         modifier = modifier
@@ -162,7 +163,7 @@ fun TakesVaultScreen(
                 takes.forEach { take ->
                     TakeRowCard(
                         take = take,
-                        onDeleteClick = { pendingDelete = take },
+                        onDeleteClick = { pendingDeleteId = take.id },
                     )
                 }
             }
@@ -172,7 +173,8 @@ fun TakesVaultScreen(
 
     pendingDelete?.let { target ->
         AlertDialog(
-            onDismissRequest = { pendingDelete = null },
+            onDismissRequest = { pendingDeleteId = null },
+            modifier = Modifier.semantics { testTagsAsResourceId = true },
             title = {
                 Text(
                     text = stringResource(R.string.vault_delete_confirm_title),
@@ -189,7 +191,7 @@ fun TakesVaultScreen(
                 TextButton(
                     onClick = {
                         onDeleteTake(target.id)
-                        pendingDelete = null
+                        pendingDeleteId = null
                     },
                     modifier = Modifier
                         .semantics { testTagsAsResourceId = true }
@@ -200,7 +202,7 @@ fun TakesVaultScreen(
             },
             dismissButton = {
                 TextButton(
-                    onClick = { pendingDelete = null },
+                    onClick = { pendingDeleteId = null },
                     modifier = Modifier
                         .semantics { testTagsAsResourceId = true }
                         .testTag("btn_cancel_delete_take"),

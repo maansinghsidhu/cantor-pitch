@@ -1,0 +1,21 @@
+appId: com.northfield.cantorpitch
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "nav_range"
+- assertVisible:
+    id: "fach_detected_name"
+- tapOn:
+    id: "btn_low_minus"
+- tapOn:
+    id: "btn_high_plus"
+- assertVisible:
+    id: "range_passaggio_text"
+- takeScreenshot: "02-fach-range-calibration"
+- scrollUntilVisible:
+    element:
+      id: "btn_save_range_profile"
+    direction: DOWN
+- tapOn:
+    id: "btn_save_range_profile"

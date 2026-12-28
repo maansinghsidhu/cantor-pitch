@@ -12,6 +12,7 @@ import com.android.billingclient.api.ProductDetails
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
+import com.northfield.cantorpitch.BuildConfig
 import com.northfield.cantorpitch.domain.model.AppTier
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -77,6 +78,7 @@ class PlayBillingRepository(
     }
 
     fun setDebugProPreview(enabled: Boolean) {
+        if (!BuildConfig.DEBUG) return
         _state.update { it.copy(debugProPreview = enabled) }
     }
 
@@ -256,16 +258,9 @@ class PlayBillingRepository(
 
         purchases.forEach { purchase ->
             when (purchase.purchaseState) {
-                com.android.billingclient.api.Purchase.PurchaseState.PENDING -> {
-                    hasPending = true
-                }
+                com.android.billingclient.api.Purchase.PurchaseState.PENDING -> hasPending = true
                 com.android.billingclient.api.Purchase.PurchaseState.PURCHASED -> {
-                    if (!purchase.isAcknowledged) {
-                        val ack = AcknowledgePurchaseParams.newBuilder()
-                            .setPurchaseToken(purchase.purchaseToken)
-                            .build()
-                        billingClient.acknowledgePurchase(ack) { }
-                    }
+                    acknowledgeIfNeeded(purchase)
                     if (purchase.products.any { it == PRODUCT_MONTHLY || it == PRODUCT_YEARLY }) {
                         foundSub = true
                     }
@@ -277,21 +272,63 @@ class PlayBillingRepository(
         }
 
         _state.update { current ->
-            val nextSub = if (isSubType == true || isSubType == null) foundSub else current.hasActiveSub
-            val nextInApp = if (isSubType == false || isSubType == null) foundInApp else current.hasLifetimePurchase
-            val nextNotice = when {
-                hasPending -> BillingNotice.PENDING_CONFIRMATION
-                notifyRestore && (nextSub || nextInApp) -> BillingNotice.PURCHASE_RESTORED
-                else -> current.notice
-            }
-            current.copy(
-                hasActiveSub = nextSub,
-                hasLifetimePurchase = nextInApp,
-                notice = nextNotice,
+            mergePurchaseState(
+                current = current,
+                isSubType = isSubType,
+                summary = PurchaseBatchSummary(
+                    foundSub = foundSub,
+                    foundInApp = foundInApp,
+                    hasPending = hasPending,
+                    notifyRestore = notifyRestore,
+                ),
             )
         }
     }
+
+    private fun acknowledgeIfNeeded(purchase: com.android.billingclient.api.Purchase) {
+        if (!purchase.isAcknowledged) {
+            val ack = AcknowledgePurchaseParams.newBuilder()
+                .setPurchaseToken(purchase.purchaseToken)
+                .build()
+            billingClient.acknowledgePurchase(ack) { }
+        }
+    }
+
+    private fun mergePurchaseState(
+        current: BillingUiState,
+        isSubType: Boolean?,
+        summary: PurchaseBatchSummary,
+    ): BillingUiState {
+        val nextSub = when (isSubType) {
+            true -> summary.foundSub
+            false -> current.hasActiveSub
+            null -> current.hasActiveSub || summary.foundSub
+        }
+        val nextInApp = when (isSubType) {
+            false -> summary.foundInApp
+            true -> current.hasLifetimePurchase
+            null -> current.hasLifetimePurchase || summary.foundInApp
+        }
+        val nextNotice = when {
+            summary.hasPending -> BillingNotice.PENDING_CONFIRMATION
+            summary.notifyRestore && (nextSub || nextInApp) -> BillingNotice.PURCHASE_RESTORED
+            summary.foundSub || summary.foundInApp -> BillingNotice.NONE
+            else -> current.notice
+        }
+        return current.copy(
+            hasActiveSub = nextSub,
+            hasLifetimePurchase = nextInApp,
+            notice = nextNotice,
+        )
+    }
 }
+
+private data class PurchaseBatchSummary(
+    val foundSub: Boolean,
+    val foundInApp: Boolean,
+    val hasPending: Boolean,
+    val notifyRestore: Boolean,
+)
 
 data class PlayProductOffer(
     val productId: String,

@@ -5,7 +5,9 @@ import android.app.Application
 import android.net.Uri
 import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import com.northfield.cantorpitch.BuildConfig
 import com.northfield.cantorpitch.audio.LiveMicCaptureEngine
 import com.northfield.cantorpitch.audio.LowLatencyDroneSynthesizer
 import com.northfield.cantorpitch.data.ai.VocalCoachRepository
@@ -37,6 +39,7 @@ import com.northfield.cantorpitch.domain.model.VibratoMetrics
 import com.northfield.cantorpitch.domain.model.VocalExercisePreset
 import com.northfield.cantorpitch.domain.range.VocalRangeMapper
 import com.northfield.cantorpitch.widget.CantorStreakWidget
+import java.io.ByteArrayOutputStream
 import java.util.UUID
 import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
@@ -54,6 +57,7 @@ import kotlinx.coroutines.withContext
 
 class CantorPitchViewModel(
     application: Application,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
 ) : AndroidViewModel(application) {
     private val appContext = application.applicationContext
     private val database = CantorDatabase.getInstance(appContext)
@@ -66,14 +70,30 @@ class CantorPitchViewModel(
     private val micEngine = LiveMicCaptureEngine()
     private val yinTracker = YinPitchTracker()
 
-    private val activeTabFlow = MutableStateFlow(ConservatoryTab.STAGE)
-    private val stageFlow = MutableStateFlow(StageHudState())
+    private val initialTab = savedStateHandle.get<String>("active_tab")
+        ?.let { runCatching { ConservatoryTab.valueOf(it) }.getOrNull() }
+        ?: ConservatoryTab.STAGE
+    private val initialPreset = savedStateHandle.get<String>("selected_preset")
+        ?.let { runCatching { VocalExercisePreset.valueOf(it) }.getOrNull() }
+        ?: VocalExercisePreset.OPERATIC_VIBRATO
+    private val initialTargetMidi = savedStateHandle.get<Int>("target_midi") ?: initialPreset.targetMidi
+    private val initialDroneMidi = savedStateHandle.get<Int>("drone_midi") ?: initialTargetMidi
+
+    private val activeTabFlow = MutableStateFlow(initialTab)
+    private val stageFlow = MutableStateFlow(
+        StageHudState(
+            selectedPreset = initialPreset,
+            targetMidi = initialTargetMidi,
+            droneMidi = initialDroneMidi,
+        ),
+    )
     private val rangeFlow = MutableStateFlow(RangeCalibrationState())
     private val aiCoachFlow = MutableStateFlow<AiCoachUiState>(AiCoachUiState.Idle)
-    private val showPaywallFlow = MutableStateFlow(false)
+    private val showPaywallFlow = MutableStateFlow(savedStateHandle.get<Boolean>("show_paywall") == true)
     private val pendingExportFlow = MutableStateFlow<ExportResult?>(null)
     private val bannerMessageFlow = MutableStateFlow<String?>(null)
 
+    private val contourLock = Any()
     private val rawCentsRing = ArrayDeque<Double>(128)
     private val smoothedCentsRing = ArrayDeque<Double>(128)
     private var demoLoopJob: Job? = null
@@ -124,14 +144,15 @@ class CantorPitchViewModel(
 
     fun selectTab(tab: ConservatoryTab) {
         activeTabFlow.value = tab
+        savedStateHandle["active_tab"] = tab.name
     }
 
     fun handleLaunchDestination(dest: String?) {
         when (dest) {
-            "range" -> activeTabFlow.value = ConservatoryTab.RANGE
-            "vault" -> activeTabFlow.value = ConservatoryTab.VAULT
-            "studio" -> activeTabFlow.value = ConservatoryTab.STUDIO
-            "stage" -> activeTabFlow.value = ConservatoryTab.STAGE
+            "range" -> selectTab(ConservatoryTab.RANGE)
+            "vault" -> selectTab(ConservatoryTab.VAULT)
+            "studio" -> selectTab(ConservatoryTab.STUDIO)
+            "stage" -> selectTab(ConservatoryTab.STAGE)
         }
     }
 
@@ -143,8 +164,13 @@ class CantorPitchViewModel(
     fun selectExercisePreset(preset: VocalExercisePreset) {
         val transposedTarget = (preset.targetMidi + uiState.value.prefs.transpositionSemitones)
             .coerceIn(PitchMath.MIN_VOCAL_MIDI, PitchMath.MAX_VOCAL_MIDI)
-        rawCentsRing.clear()
-        smoothedCentsRing.clear()
+        synchronized(contourLock) {
+            rawCentsRing.clear()
+            smoothedCentsRing.clear()
+        }
+        savedStateHandle["selected_preset"] = preset.name
+        savedStateHandle["target_midi"] = transposedTarget
+        savedStateHandle["drone_midi"] = transposedTarget
         stageFlow.update {
             it.copy(
                 selectedPreset = preset,
@@ -159,6 +185,8 @@ class CantorPitchViewModel(
     fun stepDroneNote(deltaSemitones: Int) {
         val nextMidi = (stageFlow.value.droneMidi + deltaSemitones)
             .coerceIn(PitchMath.MIN_VOCAL_MIDI, PitchMath.MAX_VOCAL_MIDI)
+        savedStateHandle["target_midi"] = nextMidi
+        savedStateHandle["drone_midi"] = nextMidi
         stageFlow.update { it.copy(droneMidi = nextMidi, targetMidi = nextMidi) }
         updateDroneFrequencyIfPlaying(nextMidi)
     }
@@ -199,13 +227,16 @@ class CantorPitchViewModel(
     }
 
     fun clearContourRibbon() {
-        rawCentsRing.clear()
-        smoothedCentsRing.clear()
+        synchronized(contourLock) {
+            rawCentsRing.clear()
+            smoothedCentsRing.clear()
+        }
         stageFlow.update { it.copy(contourHistory = emptyList()) }
     }
 
     fun updateStudioSetting(setting: StudioSetting) {
         if (setting is StudioSetting.DebugProPreview) {
+            if (!BuildConfig.DEBUG) return
             billingRepo.setDebugProPreview(setting.enabled)
         }
         viewModelScope.launch {
@@ -391,7 +422,17 @@ class CantorPitchViewModel(
             val rawBytes = withContext(Dispatchers.IO) {
                 runCatching {
                     appContext.contentResolver.openInputStream(uri)?.use { stream ->
-                        stream.readBytes()
+                        val out = ByteArrayOutputStream()
+                        val buf = ByteArray(8192)
+                        var total = 0
+                        val limit = CsvAndTextSanitizer.MAX_IMPORT_BYTES + 1
+                        while (total < limit) {
+                            val read = stream.read(buf, 0, minOf(buf.size, limit - total))
+                            if (read <= 0) break
+                            out.write(buf, 0, read)
+                            total += read
+                        }
+                        out.toByteArray()
                     }
                 }.getOrNull()
             }
@@ -411,10 +452,12 @@ class CantorPitchViewModel(
 
     fun openPaywall() {
         showPaywallFlow.value = true
+        savedStateHandle["show_paywall"] = true
     }
 
     fun dismissPaywall() {
         showPaywallFlow.value = false
+        savedStateHandle["show_paywall"] = false
     }
 
     fun launchPurchase(
@@ -498,7 +541,9 @@ class CantorPitchViewModel(
     private fun observeBillingDebugSync() {
         viewModelScope.launch {
             prefsStore.preferencesFlow.collect { prefs ->
-                billingRepo.setDebugProPreview(prefs.debugProPreview)
+                if (BuildConfig.DEBUG) {
+                    billingRepo.setDebugProPreview(prefs.debugProPreview)
+                }
             }
         }
     }
@@ -541,11 +586,15 @@ class CantorPitchViewModel(
             a4Hz = prefs.a4ReferenceHz,
             temperament = prefs.temperament,
         )
-        if (rawCentsRing.size >= 110) rawCentsRing.removeFirst()
-        rawCentsRing.addLast(rawCents)
-        val smoothedCents = ContourAndVibratoEngine.smoothLatestCent(rawCentsRing.toList())
-        if (smoothedCentsRing.size >= 110) smoothedCentsRing.removeFirst()
-        smoothedCentsRing.addLast(smoothedCents)
+        val (smoothedCents, vibrato) = synchronized(contourLock) {
+            if (rawCentsRing.size >= 110) rawCentsRing.removeFirst()
+            rawCentsRing.addLast(rawCents)
+            val smoothed = ContourAndVibratoEngine.smoothLatestCent(rawCentsRing.toList())
+            if (smoothedCentsRing.size >= 110) smoothedCentsRing.removeFirst()
+            smoothedCentsRing.addLast(smoothed)
+            val vib = ContourAndVibratoEngine.extractVibrato(smoothedCentsRing.toList(), frameRateHz = 22.0)
+            smoothed to vib
+        }
 
         val inTolerance = abs(smoothedCents) <= prefs.toleranceCents
         val frame = PitchFrame(
@@ -558,7 +607,6 @@ class CantorPitchViewModel(
             confidence = estimate.confidence,
             inTolerance = inTolerance,
         )
-        val vibrato = ContourAndVibratoEngine.extractVibrato(smoothedCentsRing.toList(), frameRateHz = 22.0)
 
         stageFlow.update { current ->
             val updatedHistory = (current.contourHistory + frame).takeLast(110)

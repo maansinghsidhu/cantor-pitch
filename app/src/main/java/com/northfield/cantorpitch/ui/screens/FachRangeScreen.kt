@@ -255,7 +255,7 @@ private fun BoundaryControlCard(
                 text = title,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
@@ -276,7 +276,7 @@ private fun BoundaryControlCard(
                 onClick = onCapture,
                 modifier = Modifier.fillMaxWidth().testTag(captureTag),
             ) {
-                Text(text = captureLabel, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(text = captureLabel, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }

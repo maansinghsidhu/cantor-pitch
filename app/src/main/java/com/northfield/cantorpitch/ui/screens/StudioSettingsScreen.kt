@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.northfield.cantorpitch.BuildConfig
 import com.northfield.cantorpitch.R
 import com.northfield.cantorpitch.domain.model.AppTier
 import com.northfield.cantorpitch.domain.model.ScaleTemperament
@@ -145,27 +146,29 @@ private fun StudioProBillingCard(
                     Text(text = stringResource(R.string.studio_restore_purchases))
                 }
             }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
-                    Text(
-                        text = stringResource(R.string.studio_pro_preview_toggle),
-                        style = MaterialTheme.typography.bodyLarge,
-                    )
-                    Text(
-                        text = stringResource(R.string.studio_pro_preview_desc),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+            if (BuildConfig.DEBUG) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+                        Text(
+                            text = stringResource(R.string.studio_pro_preview_toggle),
+                            style = MaterialTheme.typography.bodyLarge,
+                        )
+                        Text(
+                            text = stringResource(R.string.studio_pro_preview_desc),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = prefs.debugProPreview,
+                        onCheckedChange = onToggleDebugProPreview,
+                        modifier = Modifier.testTag("switch_debug_pro_preview"),
                     )
                 }
-                Switch(
-                    checked = prefs.debugProPreview,
-                    onCheckedChange = onToggleDebugProPreview,
-                    modifier = Modifier.testTag("switch_debug_pro_preview"),
-                )
             }
         }
     }

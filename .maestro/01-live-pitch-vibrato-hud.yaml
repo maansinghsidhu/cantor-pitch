@@ -1,0 +1,28 @@
+appId: com.northfield.cantorpitch
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "stage_note_name"
+- assertVisible:
+    id: "piano_roll_vibrato_canvas"
+- tapOn:
+    id: "preset_belted_sustain"
+- assertVisible:
+    id: "metric_vibrato_rate"
+- takeScreenshot: "01-live-pitch-vibrato-hud"
+- scrollUntilVisible:
+    element:
+      id: "btn_save_take"
+    direction: DOWN
+- tapOn:
+    id: "btn_save_take"
+- tapOn:
+    id: "nav_vault"
+- scrollUntilVisible:
+    element:
+      id: "vault_takes_list"
+    direction: DOWN
+- assertVisible:
+    id: "vault_takes_list"
+- takeScreenshot: "01-vault-saved-take"
